@@ -1,5 +1,35 @@
 # Blackwing Station (BO7, Kronos)
 
-The Blackwing Station mod menu for Black Ops 7 through the Kronos launcher: 215 custom perks, 735 heroes, Wunderfizz, relics, modes, sandbox. Press F7 in a Zombies match.
+The Blackwing Station mod menu for Black Ops 7 Zombies through the Kronos launcher: 215 custom perks with a Wunderfizz grid and perk HUD, 735 heroes, relics, modes, a sandbox, real bot players and zombie teammates. Press **F7** in a Zombies match.
 
-Install it from the Kronos launcher Workshop. Releases hold the files.
+**Download:** [latest release](https://github.com/matthewgordy5678/blackwing-station-bo7/releases/latest) - [all releases](https://github.com/matthewgordy5678/blackwing-station-bo7/releases)
+
+## Install
+
+### From the Kronos Workshop (easiest)
+1. Open the Kronos launcher and go to the **Workshop** page.
+2. Install **Blackwing Station Menu**.
+3. Turn it on in the **Library** page and fully restart the game.
+
+### By hand (all 3 mods, pictures, music and voices)
+1. Download `blackwing_menu_mod.zip` from the [latest release](https://github.com/matthewgordy5678/blackwing-station-bo7/releases/latest).
+2. **Updating from v1?** Delete the folder `cod25\kronos\mods\blackwing_menu\scripts` first. The scripts are now packed into a few `zm_bwb_` files; old loose files would run twice.
+3. Copy the `kronos` folder from the zip into your `cod25` folder and let it merge.
+4. In the launcher's **Library**, turn on `blackwing_menu`, `blackwing_hud_styles` and `blackwing_rooms`. Turn on **Forge Tools** too if you want computer teammates.
+5. Fully restart the launcher and the game.
+
+## Controls
+- **F7** (or Aim + D-pad Left): the Blackwing menu.
+- **F9**: the Blackwing Pass.
+- HUD themes: the game's own HUD option.
+- Real bots: the **ADD BOT / ADD 4 / FILL BOTS / TEAM SIZE** buttons in the Zombies lobby.
+
+## Good to know
+- Kronos loads at most 64 custom scripts per match. Blackwing uses 12, so leave room if you run many mods.
+- Maps are look-alike rebuilds made from BO7's own props; Kronos cannot load new 3D models.
+
+## Releases
+The files ship as GitHub releases, not in this repository. A release holds at most 1000 files, so each version is split over two tags (for example `v2` and `v2b`). The zip for a by-hand install is on the first one. See the release notes for what changed.
+
+## Credits
+The Kronos team (launcher, Workshop, script loader), the Forge Tools / World Builder authors, the Kyber team (Battlefront III Alpha mod, used for the Map Maker's import test), and the BO3 community packs credited in the Blackwing Station BO3 Workshop mods.
