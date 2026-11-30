@@ -31,5 +31,8 @@ The Blackwing Station mod menu for Black Ops 7 Zombies through the Kronos launch
 ## Releases
 The files ship as GitHub releases, not in this repository. A release holds at most 1000 files, so each version is split over two tags (for example `v2` and `v2b`). The zip for a by-hand install is on the first one. See the release notes for what changed.
 
+## Tools
+The Blackwing tools (Studio, Map Maker, and the perk, hero, weapon, Easter egg, HUD and sound makers) are in [`tools/`](tools). Their source is Python 3.12 and their docs are in [`tools/docs`](tools/docs). The ready-to-run Windows `.exe` builds are on the [tools-v1 release](https://github.com/matthewgordy5678/blackwing-station-bo7/releases/tag/tools-v1). Keep all the .exe files in one folder and start `Blackwing Studio.exe`. To run from source: `py -3.12 -m pip install pillow lupa`, then `py -3.12 tools\tools\blackwing_studio.pyw`. Settings and optional parts are covered in [`tools/TOOLS_EXE_README.txt`](tools/TOOLS_EXE_README.txt), and licences in [`tools/THIRD_PARTY_exe`](tools/THIRD_PARTY_exe). The developer repository with the mod source is [blackwing-station-dev](https://github.com/matthewgordy5678/blackwing-station-dev). [EXCLUDED.md](EXCLUDED.md) lists what was left out and why.
+
 ## Credits
 The Kronos team (launcher, Workshop, script loader), the Forge Tools / World Builder authors, the Kyber team (Battlefront III Alpha mod, used for the Map Maker's import test), and the BO3 community packs credited in the Blackwing Station BO3 Workshop mods.
