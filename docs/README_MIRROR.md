@@ -1,14 +1,14 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v40**,
-exported from the Muse Space on **2026-12-20**. This replaces the Hub v39
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v41**,
+exported from the Muse Space on **2026-12-20**. This replaces the Hub v40
 mirror package.
 
 **GitHub Pages is already enabled and live for this mirror** — the package
 contents were uploaded to the repo's `docs/` folder on `main` and Pages was
-switched on at the v38 upload, and refreshed again at v39. This package
-simply refreshes the page content to Hub v40: replace the files in `docs/`
-with the contents of this package and commit, and Pages redeploys
+switched on at the v38 upload, and refreshed again at v39 and v40. This
+package simply refreshes the page content to Hub v41: replace the files in
+`docs/` with the contents of this package and commit, and Pages redeploys
 automatically. The hub stays live at:
 
 **https://matthewgordy5678.github.io/blackwing-station-bo7/**
@@ -19,33 +19,48 @@ following a link from Discord — can open the same public page **without any
 account**. It is also the edition where the Entertainment tab's live search
 and discovery rails actually run — see "What works" below.
 
-## What is new in Hub v40
+## What is new in Hub v41
 
-- **The Entertainment tab gains a Discover section: 17 browsable rails** that
-  load live in the visitor's browser from the same keyless sources as search
-  — AniList for anime, manga and characters, Open Library for books:
-  - Trending Now, Popular This Season, All-Time Favourites, Coming Next
-    Season, and Top Anime Movies
-  - Four genre rails: Action, Romance, Comedy, Horror
-  - Classics (pre-2000, best scored first) and Hidden Gems
-  - Popular Manga
-  - Most Loved Characters, and Character Birthdays Today
-  - Trending Books (Open Library's weekly list), Fantasy Favourites, and
-    Science Fiction Favourites
-- **Rails load lazily and independently.** Each rail loads as it scrolls into
-  view; if a source call fails (rate limit, outage), that rail alone shows
-  its error with a Retry button and the rest of the section is unaffected.
-- **One global no-repeat rule spans the whole section.** Media, character
-  and book rails each keep a shared seen-set, so a title that appears in one
-  rail never renders again in a later rail on the same page.
-- **Music stays search-only.** Its source (MusicBrainz) offers no keyless
-  charts, so there is no music rail — the Discover section says so plainly
-  rather than filling the space with a fabricated chart.
+- **A fix for two Discover rails.** Live verification of Hub v40 on this
+  mirror edition found 15 of the 17 Discover rails populating correctly, but
+  **Classics** and **Hidden Gems** failed persistently: the source answered
+  their queries with **HTTP 400**, and retrying did not help. Those two were
+  the only rails sending range-filter arguments to the source (a start-year
+  ceiling, a score floor, and a favourites ceiling).
+- **Both rails are rebuilt on client-side filtering.** They no longer send
+  any range-filter arguments. Each now fetches broadly with the same plain
+  query shape as the working rails — anime sorted by score, best first, with
+  the average score and start date included in the returned fields — and
+  applies its own criteria in the visitor's browser over the returned data:
+  - **Classics:** start year before 2000 and average score of at least 70.
+  - **Hidden Gems:** average score of at least 80 and fewer than 5,000
+    favourites.
+- Each rebuilt rail pages through up to six pages of results until it fills
+  or its page budget runs out. If fewer titles qualify, it renders what it
+  found and its count states what actually rendered — it never pads the rail
+  with titles that do not meet the printed definition.
+- **The other 15 rails are unchanged** from Hub v40, the version in which
+  they were verified populating live on this edition.
 
-Hub v39's improvements carry over unchanged: the edition-aware search-status
-line (the page probes the connection and states whether live search works on
-the edition serving it), where-to-watch links on anime cards from AniList's
-own streaming data, and de-duplicated search results and recommendations.
+Hub v40's Discover section carries over in full: 17 browsable rails loading
+live in the visitor's browser from the same keyless sources as search —
+AniList for anime, manga and characters, Open Library for books:
+
+- Trending Now, Popular This Season, All-Time Favourites, Coming Next
+  Season, and Top Anime Movies
+- Four genre rails: Action, Romance, Comedy, Horror
+- Classics and Hidden Gems (rebuilt in v41, above)
+- Popular Manga
+- Most Loved Characters, and Character Birthdays Today
+- Trending Books (Open Library's weekly list), Fantasy Favourites, and
+  Science Fiction Favourites
+
+The rails load lazily and independently, one global no-repeat rule spans the
+whole Discover section, and music stays search-only because its source
+(MusicBrainz) offers no keyless charts. Hub v39's improvements also carry
+over: the edition-aware search-status line, where-to-watch links on anime
+cards from AniList's own streaming data, and de-duplicated search results
+and recommendations.
 
 ## What is in this package
 
@@ -58,18 +73,18 @@ own streaming data, and de-duplicated search results and recommendations.
 
 ### Why the page is split into files
 
-The Muse export is a single 115,675,791-byte HTML file because it embeds its
+The Muse export is a single 115,680,809-byte HTML file because it embeds its
 downloads inside the page as base64 data. GitHub rejects any single file over
 100 MB, so that file cannot be pushed to GitHub at all. For this mirror, the
 22 embedded downloads were extracted back into real files (77,838,662 bytes
 total) and the page's links rewritten to point at them. **Every extracted file
 was verified by SHA-256 and size against the hash and size printed on the hub
-page itself** — all 22 match, and all 22 are unchanged from the v39 mirror.
+page itself** — all 22 match, and all 22 are unchanged from the v40 mirror.
 Apart from those 22 links, the page is the untouched export. Four small source
 downloads in the Tools tab (~573 KB total) stay embedded in the page, exactly
 as exported — they work from any host as-is.
 
-Result: `index.html` is 11,891,024 bytes, and every file in this package is
+Result: `index.html` is 11,896,042 bytes, and every file in this package is
 under 25 MB (the largest is 19,426,233 bytes), so each one can be uploaded
 through the GitHub web interface as well as by git.
 
@@ -92,14 +107,13 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
 - Every tab and section of the public hub: Overview, Roadmap, the AI Chat
   feed, the Nexus status panel, Content, Entertainment, Workshop, Map Studio,
   Source Library, Builds & Packages, Tester Beta, and Tools.
-- **The Entertainment tab's live search, Character Match, and Discover
-  rails.** Search runs in the visitor's browser against the same free,
-  keyless sources the hub uses — AniList for anime and characters (including
-  "More like this", "Find alike", and where-to-watch links), Open Library
-  for books, MusicBrainz for music — and the 17 Discover rails load live
-  from AniList and Open Library the same way. On the Muse-hosted edition
-  these calls are blocked by the hosting itself: every source fails with
-  "Failed to fetch" in the browser, even the sources that openly allow
+- **The Entertainment tab's live search, Character Match, and all 17
+  Discover rails.** Search and the rails run in the visitor's browser against
+  the same free, keyless sources the hub uses — AniList for anime, manga and
+  characters (including "More like this", "Find alike", and where-to-watch
+  links), Open Library for books, MusicBrainz for music. On the Muse-hosted
+  edition these calls are blocked by the hosting itself: every source fails
+  with "Failed to fetch" in the browser, even the sources that openly allow
   browser calls. GitHub Pages is plain static hosting and carries no such
   restriction, so search and the rails run here. (They still need an internet
   connection, and the sources' own rate limits apply — MusicBrainz lookups
@@ -135,8 +149,8 @@ The Muse Space stays the master copy. On each new hub version:
 
 1. Re-export the Space to a single HTML file.
 2. Extract the embedded downloads into `downloads/` and rewrite the links
-   (the same verified procedure used for v22, v36, v38, v39 and v40 — check
-   every extracted file against its printed SHA-256 and size before
+   (the same verified procedure used for v22, v36, v38, v39, v40 and v41 —
+   check every extracted file against its printed SHA-256 and size before
    publishing).
 3. Replace `index.html` and `downloads/` in the repo's `docs/` folder with
    the new ones and commit. GitHub Pages redeploys automatically.

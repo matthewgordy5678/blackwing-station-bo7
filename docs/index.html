@@ -512,7 +512,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v40</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v41</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -523,7 +523,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v40</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab is no longer search-only: opening it loads a Discover section of browsable rails &mdash; trending, seasonal, all-time favourite, genre, classic, and hidden-gem anime, popular manga, most-loved characters and today's character birthdays, and trending and subject-list books &mdash; all from the same keyless sources as the search, under one no-repeat rule across every rail. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v41</b> &middot; Dec 20, 2026 &mdash; a fix for the Discover section: the Classics and Hidden Gems rails, which failed persistently with HTTP 400 from the source on the mirror edition, no longer send range-filter arguments &mdash; both now fetch broadly with the same plain query shape as the working rails and apply their criteria in the browser over the returned data (pre-2000 plus a minimum score of 70 for Classics; a score of 80 or higher under 5,000 favourites for Hidden Gems), paging until each rail fills or its page budget runs out. The other 15 rails are unchanged. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -560,7 +560,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v40</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v41</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -978,8 +978,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v40</div>
-          <div class="next">Next: <b>Hub v41</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
+          <div class="now">NOW · HUB v41</div>
+          <div class="next">Next: <b>Hub v42</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1028,7 +1028,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v41</option>
+            <option>Hub v42</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -1943,7 +1943,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v40 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v41 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -1994,7 +1994,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v40", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v41", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Fix — Classics and Hidden Gems rails rebuilt on client-side filtering",
+    body:"Live verification of Hub v40 on the mirror edition (Dec 20, 2026) found 15 of the 17 Discover rails populating correctly, but two rails failed persistently: Classics and Hidden Gems both returned “AniList answered with HTTP 400” from the source, and retrying did not help. Those two were the only rails that passed range-filter arguments in their queries — a start-year ceiling, a score floor, and a favourites ceiling sent to the source; every rail using plain type, format, genre, season, and sort arguments worked.\n\nBoth rails have been rebuilt so the filtering happens in the browser instead. Each now fetches broadly with the same plain query shape as the working rails — anime sorted by score, best first, 25 results per page — with the returned fields extended to include the average score and the start date, and applies its own criteria over the data the source returns: Classics keeps only titles whose start year (from the returned start date, falling back to the returned season year where the start date has none) is before 2000 and whose average score is at least 70; Hidden Gems keeps only titles whose average score is at least 80 and whose favourites count is under 5,000. Each rail pages through up to six pages of results until it has collected 12 titles not already shown elsewhere in Discover, or its page budget runs out; when fewer qualify within the budget, the rail renders what it found and its count states what actually rendered — it never pads with titles that do not meet the definition. The rails' printed definitions are unchanged and remain true, now enforced in the browser. No range-filter arguments remain in any Discover query. No other content changes in this version." },
+  { tag:"HUB v40", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Entertainment grows browsable discovery rails",
     body:"The Entertainment tab is no longer search-only. Opening it now loads a Discover section directly below the search surface: browsable rails of real shows, characters, and books, pulled live from the same free, keyless sources the search uses — AniList for anime and characters, Open Library for books — with each rail loading on its own as it comes into view.\n\nThe rails: Trending Now; Popular This Season and Coming Next Season, with the season and year derived from the visitor's own date at runtime; All-Time Favourites; Top Anime Movies; four genre rails — Action, Romance, Comedy, and Horror; Classics (start year before 2000, best average score first, minimum score 70); Hidden Gems (average score of 80 or higher with fewer than 5,000 favourites — highly rated but not widely favourited, with that definition printed on the rail itself); Popular Manga; Most Loved Characters; Character Birthdays Today — characters whose listed birthday matches the visitor's date, drawn from the source's most-loved characters, with an honest “No listed birthdays today” state when none match; Trending Books, from the source's weekly trending list; and Fantasy Favourites and Science Fiction Favourites, from its subject lists.\n\nEvery anime card carries the same treatment as a search result: cover, format, season and year, favourites count, the source's own adult-flag label, the where-to-watch row built from the source's own streaming links (shown only when the source returns them), and a working “More like this”. Manga cards omit the where-to-watch row — it is built from streaming links, which do not apply to manga — and omit “More like this”, because the recommendation lookup the search uses is written for anime titles. One global no-repeat rule spans the whole Discover section: a title, character, or book that has rendered in any rail does not render again in a later rail — the first rail wins — and each rail backfills from its query's next results where the source's paging allows, so rails still fill; counts state what actually rendered. Each rail fails independently: a blocked edition, a rate limit (HTTP 429), or an outage shows that rail's own compact error with a Retry button that genuinely re-runs that rail's query, while the other rails and the search surface are unaffected. Rail loads are sequenced with small delays between calls, as a courtesy to the sources.\n\nMusic stays search-only: its source offers no keyless charts, so no music chart is fabricated, and the Discover section says so in place. The honest edition note, the same pattern verified in Hub v39: the rails populate where the hosting allows outbound calls — the Owner's own hub and the no-login mirror edition — and on editions whose hosting blocks those calls, each rail shows its own error under the edition status line at the top of the tab. The section is not hidden; that is the truthful behaviour." },
   { tag:"HUB v39", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2208,7 +2211,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v41<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v42<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2354,6 +2357,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Fix — Classics and Hidden Gems rails rebuilt on client-side filtering: live verification of Hub v40 on the mirror edition found 15 of 17 Discover rails populating, with Classics and Hidden Gems failing persistently with HTTP 400 from the source (retries included) — the only two rails that passed range-filter arguments in their queries. Both rails now fetch broadly with the same plain query shape as the working rails (anime, best score first, 25 results per page, up to six pages, with the average score and start date among the returned fields) and apply their criteria in the browser over the returned data — start year before 2000 and average score at least 70 for Classics; average score at least 80 and fewer than 5,000 favourites for Hidden Gems — until each rail collects 12 titles not already shown elsewhere in Discover or its page budget runs out, with honest counts when fewer qualify. No range-filter arguments remain in any Discover query.",
+    status:["ok","APPLIED"], landed:"Hub v41" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Entertainment discovery rails: the Entertainment tab gained a Discover section that loads on first view — twelve anime rails from AniList (Trending Now, Popular This Season, All-Time Favourites, Coming Next Season, Top Anime Movies, the Action, Romance, Comedy, and Horror genre rails, Classics, Hidden Gems, and Popular Manga), two character rails (Most Loved Characters and Character Birthdays Today), and three book rails from Open Library (Trending Books, Fantasy Favourites, and Science Fiction Favourites). The rails reuse the search's card rendering, including where-to-watch from the source's own links on anime cards; manga cards omit the watch row (streaming links do not apply to manga) and “More like this” (the existing recommendation lookup is written for anime titles). One global no-repeat rule spans all rails, with backfill from each query's next page where paging allows; each rail lazy-loads near the viewport, fails independently with its own working retry, and loads are sequenced with small delays. Music stays search-only because its source offers no keyless charts.",
     status:["ok","APPLIED"], landed:"Hub v40" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Edition-aware Entertainment search status: the Live Search status line now probes the source connection once when the page loads and states whichever is true for the edition serving the page — working, blocked, or a neutral fallback when the probe is inconclusive — and the tab's other statements of the position use the same conditional framing. Anime cards in the main results and in “More like this” now show where to watch from the source's own streaming links only, and show nothing when the source returns none. Results are de-duplicated by title ID across the main results, “More like this”, and Character Match, with counts matching what is actually rendered.",
@@ -3728,7 +3733,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       });
     }).then(function(){ goBtn.disabled = false; });
   }
-  /* ── Discover rails (Hub v40) ────────────────────
+  /* ── Discover rails (Hub v40; Classics and Hidden Gems
+     rebuilt on client-side filtering in Hub v41) ─────
      Browsable rails that load on their own the first time the
      Entertainment tab is opened — lazily, as each rail nears the
      viewport, sequenced with small delays between calls. Same
@@ -3847,6 +3853,49 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       }
       return shown;
     })();
+  }
+  /* ── Client-side filtered rails (Hub v41) ──────────
+     Classics and Hidden Gems used to pass range-filter
+     arguments (a start-year ceiling, a score floor, a
+     favourites ceiling) to the source, which answered
+     HTTP 400. They now fetch the same plain SCORE_DESC
+     query shape as the working rails and apply their
+     criteria in the browser over the returned fields,
+     paging up to six pages until the rail fills or the
+     budget runs out. Only titles that pass the filter
+     are marked seen and rendered, so the counts stay
+     honest and nothing non-qualifying is padded in. */
+  var FILTER_RAIL_FIELDS = MEDIA_FIELDS + ' averageScore startDate { year }';
+  function loadFilteredMediaRail(rail, keep){
+    var query = mediaRailQuery('type: ANIME, sort: SCORE_DESC', FILTER_RAIL_FIELDS);
+    return (async function(){
+      var page = 1, shown = 0;
+      while (shown < RAIL_WANT && page <= 6){
+        var data = await anilist(query, { page: page, perPage: 25 });
+        var pg = (data && data.Page) || {};
+        var list = pg.media || [];
+        for (var i = 0; i < list.length && shown < RAIL_WANT; i++){
+          var m = list[i];
+          if (!m || m.id == null || rail.seenMap[m.id]) continue;
+          if (!keep(m)) continue;
+          rail.seenMap[m.id] = true;
+          rail.ownIds.push(m.id);
+          rail.row.appendChild(animeCard(m));
+          shown++;
+        }
+        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
+        page++;
+        if (shown < RAIL_WANT) await sleep(200);
+      }
+      return shown;
+    })();
+  }
+  function isClassicTitle(m){
+    var year = (m.startDate && m.startDate.year) || m.seasonYear;
+    return typeof year === 'number' && year < 2000 && typeof m.averageScore === 'number' && m.averageScore >= 70;
+  }
+  function isHiddenGemTitle(m){
+    return typeof m.averageScore === 'number' && m.averageScore >= 80 && typeof m.favourites === 'number' && m.favourites < 5000;
   }
   var MANGA_FIELDS = 'id title { romaji english native } coverImage { large } format favourites startDate { year }';
   function mangaCard(m){
@@ -3989,8 +4038,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     ['Action', 'Romance', 'Comedy', 'Horror'].forEach(function(g){
       defRail('Genre: ' + g, 'The most-favourited ' + g.toLowerCase() + ' titles on the source.', function(r){ return loadMediaRail(r, 'type: ANIME, genre: "' + g + '", sort: FAVOURITES_DESC'); }, discoverSeenMedia);
     });
-    defRail('Classics', 'Start year before 2000, best average score first, with a minimum score of 70.', function(r){ return loadMediaRail(r, 'type: ANIME, seasonYear_lesser: 2000, averageScore_greater: 69, sort: SCORE_DESC'); }, discoverSeenMedia);
-    defRail('Hidden Gems', 'Average score of 80 or higher with fewer than 5,000 favourites — highly rated, but not widely favourited.', function(r){ return loadMediaRail(r, 'type: ANIME, averageScore_greater: 79, favourites_lesser: 5000, sort: SCORE_DESC'); }, discoverSeenMedia);
+    defRail('Classics', 'Start year before 2000, best average score first, with a minimum score of 70.', function(r){ return loadFilteredMediaRail(r, isClassicTitle); }, discoverSeenMedia);
+    defRail('Hidden Gems', 'Average score of 80 or higher with fewer than 5,000 favourites — highly rated, but not widely favourited.', function(r){ return loadFilteredMediaRail(r, isHiddenGemTitle); }, discoverSeenMedia);
     defRail('Popular Manga', 'The most-favourited manga on the source. Manga cards carry no where-to-watch row — that row is built from streaming links, which do not apply to manga.', function(r){ return loadMediaRail(r, 'type: MANGA, sort: FAVOURITES_DESC', { fields: MANGA_FIELDS, card: mangaCard }); }, discoverSeenMedia);
     defRail('Most Loved Characters', 'The most-favourited characters on the source.', function(r){ return loadCharRail(r, 'sort: FAVOURITES_DESC'); }, discoverSeenChars);
     defRail('Character Birthdays Today', "Listed birthdays matching today's date, drawn from the source's most-loved characters.", function(r){ return loadBirthdayRail(r); }, discoverSeenChars, 'No listed birthdays today.');
