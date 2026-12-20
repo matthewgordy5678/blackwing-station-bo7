@@ -512,7 +512,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v41</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v42</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -523,7 +523,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v41</b> &middot; Dec 20, 2026 &mdash; a fix for the Discover section: the Classics and Hidden Gems rails, which failed persistently with HTTP 400 from the source on the mirror edition, no longer send range-filter arguments &mdash; both now fetch broadly with the same plain query shape as the working rails and apply their criteria in the browser over the returned data (pre-2000 plus a minimum score of 70 for Classics; a score of 80 or higher under 5,000 favourites for Hidden Gems), paging until each rail fills or its page budget runs out. The other 15 rails are unchanged. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v42</b> &middot; Dec 20, 2026 &mdash; the Builds &amp; Packages downloads now serve the current re-cut packages &mdash; repaired hub v10 and the Termux v2 package as real downloads with the printed details matching the files, and the Windows beta listing updated to v2, still archive-only over the hosting size limit &mdash; and two Discover rails improve: Hidden Gems now spreads across franchises using the source's own relation data, and Classics pages deeper (10 pages) to reach more qualifying titles not already shown. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -560,7 +560,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v41</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v42</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -978,8 +978,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v41</div>
-          <div class="next">Next: <b>Hub v42</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
+          <div class="now">NOW · HUB v42</div>
+          <div class="next">Next: <b>Hub v43</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1028,7 +1028,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v42</option>
+            <option>Hub v43</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -1464,19 +1464,19 @@ TARGET: &lt;hub version it should land in&gt;</div>
         <p class="muted small">Exceeds this page's 25 MB per-file limit — held in the project archive.</p>
       </div>
       <h3>Hub packages</h3>
-      <p class="muted small">Refreshed Dec 20, 2026: the repaired hub (v9 cut), the Termux package, and the Windows beta below are new cuts of the hub packages. They now include the mobile adapter (the routes the mobile app calls, served by the hub itself), the Blackwing Station Ultimate name carried through the app, and Web Push notifications.</p>
+      <p class="muted small">Refreshed Dec 20, 2026: the repaired hub (v10 cut), the Termux package (v2 cut), and the Windows beta (v2 cut) below are the current cuts of the hub packages. They carry the current hub tree — the Blackwing Launcher and Workshop centers, the “For You” recommendations, the measured Performance Center and conversion queue, the mobile adapter and web-push notifications, and the Blackwing Station Ultimate name — with the packaged-tree test suite at 238 pass / 0 fail / 1 skipped.</p>
       <div class="srcrow">
-        <div class="sname">blackwing_hub_repaired_2026-12-20_v9.zip</div>
-        <p style="margin:4px 0 0">The repaired hub package, v9 — the current build of the audit / repair line (v1&#8211;v8 are superseded history). The hub application itself, Google-independent.</p>
-        <div class="smeta">5,443,154 bytes<br />SHA-256 25f2b0e992cf12103945e18db18824947f0103d82390957fb405216f82a2e884</div>
-        <div class="btnrow"><a class="btn ghost" href="downloads/blackwing_hub_repaired_2026-12-20_v9.zip" download>Download blackwing_hub_repaired_2026-12-20_v9.zip</a></div>
+        <div class="sname">blackwing_hub_repaired_2026-12-20_v10.zip</div>
+        <p style="margin:4px 0 0">The repaired hub package, v10 — the current build of the audit / repair line (v1–v9 are superseded history). The hub application itself, Google-independent.</p>
+        <div class="smeta">5,575,928 bytes<br />SHA-256 92b3d493efaca33a3b0a8cf012f7791aab04a253ed8043d69838da9c7a50fdb2</div>
+        <div class="btnrow"><a class="btn ghost" href="downloads/blackwing_hub_repaired_2026-12-20_v10.zip" download>Download blackwing_hub_repaired_2026-12-20_v10.zip</a></div>
       </div>
       <div class="srcrow">
-        <div class="sname">blackwing_hub_termux_2026-12-20.zip</div>
+        <div class="sname">blackwing_hub_termux_2026-12-20_v2.zip</div>
         <p style="margin:4px 0 0">The hub packaged for Termux (the Android terminal) — the phone-side way to run the hub locally.</p>
-        <p class="muted small">Note: this cut's wrapper scripts were authored fresh from the hub's own code for this cut, and are not byte-matched to the previous package.</p>
-        <div class="smeta">5,432,376 bytes<br />SHA-256 22053bc1fb64232da1aba8bb3acb3f6f465afbc84fe21c7cc0dca93a04644add</div>
-        <div class="btnrow"><a class="btn ghost" href="downloads/blackwing_hub_termux_2026-12-20.zip" download>Download blackwing_hub_termux_2026-12-20.zip</a></div>
+        <p class="muted small">Note: this cut's wrapper scripts were authored fresh from the hub's own code for this cut, and are not byte-matched to the earlier package.</p>
+        <div class="smeta">5,560,398 bytes<br />SHA-256 21a19d80d9faed24f06210dfbc69802bf5c02142f7962e8448117b13cf12a56f</div>
+        <div class="btnrow"><a class="btn ghost" href="downloads/blackwing_hub_termux_2026-12-20_v2.zip" download>Download blackwing_hub_termux_2026-12-20_v2.zip</a></div>
       </div>
       <div class="srcrow">
         <div class="sname">blackwing_hub_shell.apk</div>
@@ -1485,9 +1485,9 @@ TARGET: &lt;hub version it should land in&gt;</div>
         <div class="btnrow"><a class="btn ghost" href="downloads/blackwing_hub_shell.apk" download>Download blackwing_hub_shell.apk</a></div>
       </div>
       <div class="srcrow">
-        <div class="sname">blackwing_hub_windows_beta_2026-12-20.zip</div>
-        <p style="margin:4px 0 0">Self-host Windows beta of the hub — the new Dec 20, 2026 cut, refreshed with the current hub tree.</p>
-        <div class="smeta">127,336,286 bytes<br />SHA-256 383f2198ffe5875b38b8649184e5699fdd92f450b4f645e5833824911701185b</div>
+        <div class="sname">blackwing_hub_windows_beta_2026-12-20_v2.zip</div>
+        <p style="margin:4px 0 0">Self-host Windows beta of the hub — the current Dec 20, 2026 v2 cut, refreshed with the current hub tree.</p>
+        <div class="smeta">127,469,945 bytes<br />SHA-256 226e0d0e1d42e72a3cb599a9a2e93211d0584226d596f1d158bb874ec9f90cc2</div>
         <p class="muted small">Exceeds this page's 25 MB per-file limit — held in the project archive.</p>
       </div>
       <div class="srcrow">
@@ -1943,7 +1943,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v41 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v42 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -1994,7 +1994,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v41", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v42", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Builds refreshed to the current packages; two Discover rails improved",
+    body:"Three upgrades, all from verified material.\n\nBuilds & Packages: the downloads now serve the current re-cut packages prepared for the Owner. The repaired standalone hub is now the v10 cut (blackwing_hub_repaired_2026-12-20_v10.zip, 5,575,928 bytes, SHA-256 92b3d493efaca33a3b0a8cf012f7791aab04a253ed8043d69838da9c7a50fdb2) and the Termux package is now the v2 cut (blackwing_hub_termux_2026-12-20_v2.zip, 5,560,398 bytes, SHA-256 21a19d80d9faed24f06210dfbc69802bf5c02142f7962e8448117b13cf12a56f) — both are real downloads from this page, and the name, size, and hash printed beside each match the file served. The self-host Windows beta listing is updated to its v2 cut (blackwing_hub_windows_beta_2026-12-20_v2.zip, 127,469,945 bytes, SHA-256 226e0d0e1d42e72a3cb599a9a2e93211d0584226d596f1d158bb874ec9f90cc2) and stays archive-only, over this page's per-file hosting limit. The packages carry the current hub tree — the Blackwing Launcher and Workshop centers, the “For You” recommendations, the measured Performance Center and conversion queue, the mobile adapter and web-push notifications, and the Blackwing Station Ultimate name — with the packaged-tree test suite at 238 pass / 0 fail / 1 skipped. The Termux wrappers are freshly authored for this cut rather than byte-matched to the earlier package, as the package's own README also states.\n\nHidden Gems: live verification of Hub v41 found the rail correct but dominated by one franchise — 8 of its 12 titles were entries from a single series, each individually meeting the rail's score and favourites criteria. Within this rail only, the rail now also requests each candidate's relation edges from the source (the relation type plus the related title's ID) and, once a title has rendered in the rail, skips any later candidate the source links to an already-rendered title in this rail as a prequel, sequel, parent, or side story. Backfill paging continues until 12 spread titles are collected or the page budget runs out, and the count still states what actually rendered. The rail's printed definition is unchanged, and no other rail applies franchise spreading in this version.\n\nClassics: live verification of Hub v41 showed the rail rendering only 4 titles — not an error: most qualifying pre-2000 titles had already been shown in earlier rails, and the global no-repeat rule held. The Classics rail's page budget is now 10 pages instead of 6, so it can reach further down the score-sorted results for qualifying titles not already shown. No other change to Classics." },
+  { tag:"HUB v41", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Fix — Classics and Hidden Gems rails rebuilt on client-side filtering",
     body:"Live verification of Hub v40 on the mirror edition (Dec 20, 2026) found 15 of the 17 Discover rails populating correctly, but two rails failed persistently: Classics and Hidden Gems both returned “AniList answered with HTTP 400” from the source, and retrying did not help. Those two were the only rails that passed range-filter arguments in their queries — a start-year ceiling, a score floor, and a favourites ceiling sent to the source; every rail using plain type, format, genre, season, and sort arguments worked.\n\nBoth rails have been rebuilt so the filtering happens in the browser instead. Each now fetches broadly with the same plain query shape as the working rails — anime sorted by score, best first, 25 results per page — with the returned fields extended to include the average score and the start date, and applies its own criteria over the data the source returns: Classics keeps only titles whose start year (from the returned start date, falling back to the returned season year where the start date has none) is before 2000 and whose average score is at least 70; Hidden Gems keeps only titles whose average score is at least 80 and whose favourites count is under 5,000. Each rail pages through up to six pages of results until it has collected 12 titles not already shown elsewhere in Discover, or its page budget runs out; when fewer qualify within the budget, the rail renders what it found and its count states what actually rendered — it never pads with titles that do not meet the definition. The rails' printed definitions are unchanged and remain true, now enforced in the browser. No range-filter arguments remain in any Discover query. No other content changes in this version." },
   { tag:"HUB v40", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2211,7 +2214,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v42<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v43<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2357,6 +2360,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Builds refreshed to the current packages; two Discover rails improved: the Builds & Packages downloads now serve the Owner's current re-cut packages — the repaired hub v10 and the Termux v2 package as real downloads with the printed name, size, and hash matching the file served, and the Windows beta listing updated to v2, still archive-only over the hosting size limit. The packages carry the current hub tree (the Blackwing Launcher and Workshop centers, the “For You” recommendations, the measured Performance Center and conversion queue, the mobile adapter and web-push notifications, and the Blackwing Station Ultimate name), with the packaged-tree test suite at 238 pass / 0 fail / 1 skipped; the Termux wrappers are freshly authored for this cut rather than byte-matched to the earlier package. The Hidden Gems rail now spreads across franchises using the source's own relation data — a candidate linked to a title already rendered in the rail as a prequel, sequel, parent, or side story is skipped — after live verification of Hub v41 found the rail correct but dominated by one franchise's sequels. The Classics rail's page budget rose from 6 to 10 pages after Hub v41 verification showed it rendering only 4 titles because earlier rails had already shown the other qualifying classics.",
+    status:["ok","APPLIED"], landed:"Hub v42" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Fix — Classics and Hidden Gems rails rebuilt on client-side filtering: live verification of Hub v40 on the mirror edition found 15 of 17 Discover rails populating, with Classics and Hidden Gems failing persistently with HTTP 400 from the source (retries included) — the only two rails that passed range-filter arguments in their queries. Both rails now fetch broadly with the same plain query shape as the working rails (anime, best score first, 25 results per page, up to six pages, with the average score and start date among the returned fields) and apply their criteria in the browser over the returned data — start year before 2000 and average score at least 70 for Classics; average score at least 80 and fewer than 5,000 favourites for Hidden Gems — until each rail collects 12 titles not already shown elsewhere in Discover or its page budget runs out, with honest counts when fewer qualify. No range-filter arguments remain in any Discover query.",
     status:["ok","APPLIED"], landed:"Hub v41" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Entertainment discovery rails: the Entertainment tab gained a Discover section that loads on first view — twelve anime rails from AniList (Trending Now, Popular This Season, All-Time Favourites, Coming Next Season, Top Anime Movies, the Action, Romance, Comedy, and Horror genre rails, Classics, Hidden Gems, and Popular Manga), two character rails (Most Loved Characters and Character Birthdays Today), and three book rails from Open Library (Trending Books, Fantasy Favourites, and Science Fiction Favourites). The rails reuse the search's card rendering, including where-to-watch from the source's own links on anime cards; manga cards omit the watch row (streaming links do not apply to manga) and “More like this” (the existing recommendation lookup is written for anime titles). One global no-repeat rule spans all rails, with backfill from each query's next page where paging allows; each rail lazy-loads near the viewport, fails independently with its own working retry, and loads are sequenced with small delays. Music stays search-only because its source offers no keyless charts.",
@@ -3861,16 +3866,44 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
      HTTP 400. They now fetch the same plain SCORE_DESC
      query shape as the working rails and apply their
      criteria in the browser over the returned fields,
-     paging up to six pages until the rail fills or the
-     budget runs out. Only titles that pass the filter
-     are marked seen and rendered, so the counts stay
-     honest and nothing non-qualifying is padded in. */
+     paging until the rail fills or its page budget runs
+     out (six pages by default). Only titles that pass
+     the filter are marked seen and rendered, so the
+     counts stay honest and nothing non-qualifying is
+     padded in.
+     Hub v42: Classics pages deeper — a 10-page budget
+     instead of 6 — because most qualifying pre-2000
+     titles are claimed by earlier rails first. Hidden
+     Gems additionally spreads across franchises: its
+     query also requests each candidate's relation edges
+     (relation type + related title id) from the source,
+     and once a title has rendered in this rail, any
+     later candidate the source links to it as a
+     PREQUEL, SEQUEL, PARENT, or SIDE_STORY is skipped.
+     The spread applies to Hidden Gems only; a skipped
+     candidate is not marked seen, so it can still
+     appear in a later rail. */
   var FILTER_RAIL_FIELDS = MEDIA_FIELDS + ' averageScore startDate { year }';
-  function loadFilteredMediaRail(rail, keep){
-    var query = mediaRailQuery('type: ANIME, sort: SCORE_DESC', FILTER_RAIL_FIELDS);
+  var GEM_RAIL_FIELDS = FILTER_RAIL_FIELDS + ' relations { edges { relationType node { id } } }';
+  var FRANCHISE_RELATIONS = { PREQUEL: true, SEQUEL: true, PARENT: true, SIDE_STORY: true };
+  function linkedToRendered(m, rendered){
+    var edges = (m.relations && m.relations.edges) || [];
+    for (var i = 0; i < edges.length; i++){
+      var e = edges[i];
+      if (!e || !FRANCHISE_RELATIONS[e.relationType]) continue;
+      var nid = e.node && e.node.id;
+      if (nid != null && rendered[nid]) return true;
+    }
+    return false;
+  }
+  function loadFilteredMediaRail(rail, keep, opts){
+    opts = opts || {};
+    var maxPages = opts.maxPages || 6;
+    var query = mediaRailQuery('type: ANIME, sort: SCORE_DESC', opts.fields || FILTER_RAIL_FIELDS);
     return (async function(){
       var page = 1, shown = 0;
-      while (shown < RAIL_WANT && page <= 6){
+      var railFamily = {};
+      while (shown < RAIL_WANT && page <= maxPages){
         var data = await anilist(query, { page: page, perPage: 25 });
         var pg = (data && data.Page) || {};
         var list = pg.media || [];
@@ -3878,8 +3911,10 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
           var m = list[i];
           if (!m || m.id == null || rail.seenMap[m.id]) continue;
           if (!keep(m)) continue;
+          if (opts.spread && linkedToRendered(m, railFamily)) continue;
           rail.seenMap[m.id] = true;
           rail.ownIds.push(m.id);
+          railFamily[m.id] = true;
           rail.row.appendChild(animeCard(m));
           shown++;
         }
@@ -4038,8 +4073,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     ['Action', 'Romance', 'Comedy', 'Horror'].forEach(function(g){
       defRail('Genre: ' + g, 'The most-favourited ' + g.toLowerCase() + ' titles on the source.', function(r){ return loadMediaRail(r, 'type: ANIME, genre: "' + g + '", sort: FAVOURITES_DESC'); }, discoverSeenMedia);
     });
-    defRail('Classics', 'Start year before 2000, best average score first, with a minimum score of 70.', function(r){ return loadFilteredMediaRail(r, isClassicTitle); }, discoverSeenMedia);
-    defRail('Hidden Gems', 'Average score of 80 or higher with fewer than 5,000 favourites — highly rated, but not widely favourited.', function(r){ return loadFilteredMediaRail(r, isHiddenGemTitle); }, discoverSeenMedia);
+    defRail('Classics', 'Start year before 2000, best average score first, with a minimum score of 70.', function(r){ return loadFilteredMediaRail(r, isClassicTitle, { maxPages: 10 }); }, discoverSeenMedia);
+    defRail('Hidden Gems', 'Average score of 80 or higher with fewer than 5,000 favourites — highly rated, but not widely favourited.', function(r){ return loadFilteredMediaRail(r, isHiddenGemTitle, { fields: GEM_RAIL_FIELDS, spread: true }); }, discoverSeenMedia);
     defRail('Popular Manga', 'The most-favourited manga on the source. Manga cards carry no where-to-watch row — that row is built from streaming links, which do not apply to manga.', function(r){ return loadMediaRail(r, 'type: MANGA, sort: FAVOURITES_DESC', { fields: MANGA_FIELDS, card: mangaCard }); }, discoverSeenMedia);
     defRail('Most Loved Characters', 'The most-favourited characters on the source.', function(r){ return loadCharRail(r, 'sort: FAVOURITES_DESC'); }, discoverSeenChars);
     defRail('Character Birthdays Today', "Listed birthdays matching today's date, drawn from the source's most-loved characters.", function(r){ return loadBirthdayRail(r); }, discoverSeenChars, 'No listed birthdays today.');
