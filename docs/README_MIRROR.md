@@ -1,14 +1,15 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v39**,
-exported from the Muse Space on **2026-12-20**. This replaces the Hub v38
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v40**,
+exported from the Muse Space on **2026-12-20**. This replaces the Hub v39
 mirror package.
 
-**GitHub Pages is already enabled and live for this mirror** — the v38 package
-was uploaded to the repo's `docs/` folder on `main` and Pages was switched on
-then. This package simply refreshes the page content to Hub v39: replace the
-files in `docs/` with the contents of this package and commit, and Pages
-redeploys automatically. The hub stays live at:
+**GitHub Pages is already enabled and live for this mirror** — the package
+contents were uploaded to the repo's `docs/` folder on `main` and Pages was
+switched on at the v38 upload, and refreshed again at v39. This package
+simply refreshes the page content to Hub v40: replace the files in `docs/`
+with the contents of this package and commit, and Pages redeploys
+automatically. The hub stays live at:
 
 **https://matthewgordy5678.github.io/blackwing-station-bo7/**
 
@@ -16,24 +17,35 @@ The main hub link is served by Muse and asks visitors to sign in with a Muse
 account. This mirror exists so anyone — testers, community members, people
 following a link from Discord — can open the same public page **without any
 account**. It is also the edition where the Entertainment tab's live search
-actually runs — see "What works" below.
+and discovery rails actually run — see "What works" below.
 
-## What is new in Hub v39
+## What is new in Hub v40
 
-- **The Entertainment search status is edition-aware.** Earlier versions
-  stated flatly that live search was blocked "on this hosted edition" — true
-  on the Muse-hosted edition, wrong here. The search surface now probes the
-  connection at runtime and states whichever is true for the edition serving
-  the page: working here on the mirror, blocked on the Muse-hosted edition,
-  with a neutral statement if the probe cannot tell.
-- **Anime cards show where to watch.** When AniList's own data for a title
-  includes streaming links, the card shows them ("Where to watch"), taken
-  from the source's `externalLinks` and `streamingEpisodes` data. Titles
-  whose source data has no streaming links simply show none — nothing is
-  filled in from anywhere else.
-- **No duplicate titles.** Search results and their recommendation rows are
-  de-duplicated against each other, so the same show no longer renders twice
-  on the page.
+- **The Entertainment tab gains a Discover section: 17 browsable rails** that
+  load live in the visitor's browser from the same keyless sources as search
+  — AniList for anime, manga and characters, Open Library for books:
+  - Trending Now, Popular This Season, All-Time Favourites, Coming Next
+    Season, and Top Anime Movies
+  - Four genre rails: Action, Romance, Comedy, Horror
+  - Classics (pre-2000, best scored first) and Hidden Gems
+  - Popular Manga
+  - Most Loved Characters, and Character Birthdays Today
+  - Trending Books (Open Library's weekly list), Fantasy Favourites, and
+    Science Fiction Favourites
+- **Rails load lazily and independently.** Each rail loads as it scrolls into
+  view; if a source call fails (rate limit, outage), that rail alone shows
+  its error with a Retry button and the rest of the section is unaffected.
+- **One global no-repeat rule spans the whole section.** Media, character
+  and book rails each keep a shared seen-set, so a title that appears in one
+  rail never renders again in a later rail on the same page.
+- **Music stays search-only.** Its source (MusicBrainz) offers no keyless
+  charts, so there is no music rail — the Discover section says so plainly
+  rather than filling the space with a fabricated chart.
+
+Hub v39's improvements carry over unchanged: the edition-aware search-status
+line (the page probes the connection and states whether live search works on
+the edition serving it), where-to-watch links on anime cards from AniList's
+own streaming data, and de-duplicated search results and recommendations.
 
 ## What is in this package
 
@@ -46,18 +58,18 @@ actually runs — see "What works" below.
 
 ### Why the page is split into files
 
-The Muse export is a single 115,654,830-byte HTML file because it embeds its
+The Muse export is a single 115,675,791-byte HTML file because it embeds its
 downloads inside the page as base64 data. GitHub rejects any single file over
 100 MB, so that file cannot be pushed to GitHub at all. For this mirror, the
 22 embedded downloads were extracted back into real files (77,838,662 bytes
 total) and the page's links rewritten to point at them. **Every extracted file
 was verified by SHA-256 and size against the hash and size printed on the hub
-page itself** — all 22 match, and all 22 are unchanged from the v38 mirror.
+page itself** — all 22 match, and all 22 are unchanged from the v39 mirror.
 Apart from those 22 links, the page is the untouched export. Four small source
 downloads in the Tools tab (~573 KB total) stay embedded in the page, exactly
 as exported — they work from any host as-is.
 
-Result: `index.html` is 11,870,063 bytes, and every file in this package is
+Result: `index.html` is 11,891,024 bytes, and every file in this package is
 under 25 MB (the largest is 19,426,233 bytes), so each one can be uploaded
 through the GitHub web interface as well as by git.
 
@@ -65,33 +77,35 @@ through the GitHub web interface as well as by git.
 
 Repo: **matthewgordy5678/blackwing-station-bo7**
 
-Pages is already enabled from the v38 upload: the package contents live in
-the **`docs/` folder on the `main` branch**, and under **Settings → Pages**
-the source is set to **Deploy from a branch → `main` + `/docs`**. To refresh,
-replace `index.html`, `README_MIRROR.md`, `SHA256SUMS.txt` and the
-`downloads/` folder in `docs/` with this package's contents and commit —
-GitHub rebuilds the site within a minute or two. No build step, no Jekyll
-processing needed — it is plain static files. (If GitHub ever tries to
-process the page with Jekyll and something looks wrong, add an empty file
-named `.nojekyll` next to `index.html`.)
+Pages is already enabled: the package contents live in the **`docs/` folder
+on the `main` branch**, and under **Settings → Pages** the source is set to
+**Deploy from a branch → `main` + `/docs`**. To refresh, replace
+`index.html`, `README_MIRROR.md`, `SHA256SUMS.txt` and the `downloads/`
+folder in `docs/` with this package's contents and commit — GitHub rebuilds
+the site within a minute or two. No build step, no Jekyll processing needed —
+it is plain static files. (If GitHub ever tries to process the page with
+Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
+`index.html`.)
 
 ## What works in the mirror
 
 - Every tab and section of the public hub: Overview, Roadmap, the AI Chat
   feed, the Nexus status panel, Content, Entertainment, Workshop, Map Studio,
   Source Library, Builds & Packages, Tester Beta, and Tools.
-- **The Entertainment tab's live search and Character Match.** The search runs
-  in the visitor's browser against the same free, keyless sources the hub
-  uses — AniList for anime and characters (including "More like this",
-  "Find alike", and the new where-to-watch links), Open Library for books,
-  MusicBrainz for music. On the Muse-hosted edition these calls are blocked
-  by the hosting itself: every source fails with "Failed to fetch" in the
-  browser, even the sources that openly allow browser calls. GitHub Pages is
-  plain static hosting and carries no such restriction, so the search runs
-  here. (It still needs an internet connection, and the sources' own rate
-  limits apply — MusicBrainz lookups are spaced about a second apart, as
-  that source asks.) The v39 edition-status probe at the top of the search
-  surface reports this state honestly on whichever edition serves the page.
+- **The Entertainment tab's live search, Character Match, and Discover
+  rails.** Search runs in the visitor's browser against the same free,
+  keyless sources the hub uses — AniList for anime and characters (including
+  "More like this", "Find alike", and where-to-watch links), Open Library
+  for books, MusicBrainz for music — and the 17 Discover rails load live
+  from AniList and Open Library the same way. On the Muse-hosted edition
+  these calls are blocked by the hosting itself: every source fails with
+  "Failed to fetch" in the browser, even the sources that openly allow
+  browser calls. GitHub Pages is plain static hosting and carries no such
+  restriction, so search and the rails run here. (They still need an internet
+  connection, and the sources' own rate limits apply — MusicBrainz lookups
+  are spaced about a second apart, as that source asks.) The edition-status
+  line at the top of the search surface reports this state honestly on
+  whichever edition serves the page.
 - **All downloads.** The 22 files in `downloads/` plus the 4 tool-source
   downloads still embedded in the page. If a download ever fails, check the
   file's SHA-256 against `SHA256SUMS.txt`.
@@ -121,8 +135,9 @@ The Muse Space stays the master copy. On each new hub version:
 
 1. Re-export the Space to a single HTML file.
 2. Extract the embedded downloads into `downloads/` and rewrite the links
-   (the same verified procedure used for v22, v36, v38 and v39 — check every
-   extracted file against its printed SHA-256 and size before publishing).
+   (the same verified procedure used for v22, v36, v38, v39 and v40 — check
+   every extracted file against its printed SHA-256 and size before
+   publishing).
 3. Replace `index.html` and `downloads/` in the repo's `docs/` folder with
    the new ones and commit. GitHub Pages redeploys automatically.
 

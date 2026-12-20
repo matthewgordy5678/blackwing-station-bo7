@@ -485,6 +485,19 @@
   .ent-watch{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.88rem; margin-top:2px; }
   .ent-watch .wl{ font-weight:600; color:var(--ink); }
   .ent-watch a{ border:1px solid var(--line); border-radius:999px; padding:2px 10px; text-decoration:none; background:var(--panel2); color:var(--info); font-weight:600; }
+  .rail{ margin-top:26px; }
+  .rail-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .rail-head h3{ margin:0; }
+  .rail-note{ color:var(--muted); font-size:.88rem; }
+  .rail-sub{ color:var(--muted); font-size:.92rem; margin:4px 0 0; }
+  .rail-status{ color:var(--muted); font-size:.92rem; margin-top:10px; }
+  .rail-row{ display:flex; gap:12px; overflow-x:auto; padding:12px 2px 10px; }
+  .rail-row .ent-card{ flex:0 0 218px; max-width:218px; }
+  .ent-rail-err{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; border:1px solid var(--bad); background:var(--bad-bg); border-radius:8px; padding:10px 12px; margin-top:10px; font-size:.92rem; }
+  @media (max-width:640px){
+    .rail-row{ flex-wrap:wrap; overflow-x:visible; }
+    .rail-row .ent-card{ flex:1 1 148px; max-width:none; }
+  }
 
   footer{ margin-top:26px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:14px; }
   code{ font-family:"IBM Plex Mono",monospace; font-size:.88em; background:var(--chip); padding:1px 5px; border-radius:4px; }
@@ -499,7 +512,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v39</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v40</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -510,7 +523,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v39</b> &middot; Dec 20, 2026 &mdash; the Entertainment search status now matches the edition you are reading: the page checks the connection when it loads and states whichever is true for the edition serving it. Anime cards now show where to watch from the source's own links, and no title is shown twice across the results and recommendations. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v40</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab is no longer search-only: opening it loads a Discover section of browsable rails &mdash; trending, seasonal, all-time favourite, genre, classic, and hidden-gem anime, popular manga, most-loved characters and today's character birthdays, and trending and subject-list books &mdash; all from the same keyless sources as the search, under one no-repeat rule across every rail. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -547,7 +560,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v39</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v40</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -771,6 +784,13 @@
       <p class="muted small" style="margin-top:14px">Spoiler tags never enter the scoring. The browser gathers a shallower candidate pool than the Owner's hub engine, so matches here are a strong sample, not the hub's deepest pass.</p>
     </div>
 
+    <div class="card" id="ent-discover">
+      <h2>Discover</h2>
+      <p>Browse what the sources are surfacing right now. These rails load on their own the first time this tab is opened, from the same free, keyless sources as the search above — AniList for anime and characters, Open Library for books — and each rail loads as it comes into view. One no-repeat rule spans the whole section: a title, character, or book appears in one rail only — the first rail that shows it wins, and later rails backfill from their next results instead of repeating it. If a rail's call fails, that rail alone shows the error with its own retry; the rest keep working.</p>
+      <p class="muted small">Music stays search-only: its source offers no keyless charts, so there is no music rail — nothing is charted that the source did not chart.</p>
+      <div id="ent-rails"></div>
+    </div>
+
     <div class="card">
       <h2>Entertainment Center</h2>
       <p class="lede">A personal entertainment center inside the Owner's hub — discovery and matching across <b>anime</b>, <b>books</b>, and <b>music</b>, all from free keyless sources: <b>AniList</b> and <b>Jikan</b> for anime and characters, <b>Open Library</b> for books, and <b>MusicBrainz</b> for music.</p>
@@ -958,8 +978,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v39</div>
-          <div class="next">Next: <b>Hub v40</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
+          <div class="now">NOW · HUB v40</div>
+          <div class="next">Next: <b>Hub v41</b> — its slot is already reserved at the top of the Update Log. Approved changes land there.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1008,7 +1028,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v40</option>
+            <option>Hub v41</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -1923,7 +1943,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v39 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v40 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -1974,7 +1994,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v39", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v40", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Entertainment grows browsable discovery rails",
+    body:"The Entertainment tab is no longer search-only. Opening it now loads a Discover section directly below the search surface: browsable rails of real shows, characters, and books, pulled live from the same free, keyless sources the search uses — AniList for anime and characters, Open Library for books — with each rail loading on its own as it comes into view.\n\nThe rails: Trending Now; Popular This Season and Coming Next Season, with the season and year derived from the visitor's own date at runtime; All-Time Favourites; Top Anime Movies; four genre rails — Action, Romance, Comedy, and Horror; Classics (start year before 2000, best average score first, minimum score 70); Hidden Gems (average score of 80 or higher with fewer than 5,000 favourites — highly rated but not widely favourited, with that definition printed on the rail itself); Popular Manga; Most Loved Characters; Character Birthdays Today — characters whose listed birthday matches the visitor's date, drawn from the source's most-loved characters, with an honest “No listed birthdays today” state when none match; Trending Books, from the source's weekly trending list; and Fantasy Favourites and Science Fiction Favourites, from its subject lists.\n\nEvery anime card carries the same treatment as a search result: cover, format, season and year, favourites count, the source's own adult-flag label, the where-to-watch row built from the source's own streaming links (shown only when the source returns them), and a working “More like this”. Manga cards omit the where-to-watch row — it is built from streaming links, which do not apply to manga — and omit “More like this”, because the recommendation lookup the search uses is written for anime titles. One global no-repeat rule spans the whole Discover section: a title, character, or book that has rendered in any rail does not render again in a later rail — the first rail wins — and each rail backfills from its query's next results where the source's paging allows, so rails still fill; counts state what actually rendered. Each rail fails independently: a blocked edition, a rate limit (HTTP 429), or an outage shows that rail's own compact error with a Retry button that genuinely re-runs that rail's query, while the other rails and the search surface are unaffected. Rail loads are sequenced with small delays between calls, as a courtesy to the sources.\n\nMusic stays search-only: its source offers no keyless charts, so no music chart is fabricated, and the Discover section says so in place. The honest edition note, the same pattern verified in Hub v39: the rails populate where the hosting allows outbound calls — the Owner's own hub and the no-login mirror edition — and on editions whose hosting blocks those calls, each rail shows its own error under the edition status line at the top of the tab. The section is not hidden; that is the truthful behaviour." },
+  { tag:"HUB v39", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"The Entertainment search status now matches the edition you are reading",
     body:"The v35–v38 wording claimed the live search was blocked on “this hosted edition” as a blanket statement. The search was then verified working live on the no-login mirror edition — an Anime search returned 9 real results on Dec 20, 2026 — while remaining blocked on the Muse-hosted edition. The status line at the top of the Entertainment tab now probes the connection at runtime and states whichever is true for the edition serving the page, with a neutral fallback when the probe is inconclusive. The three restatements of the position elsewhere on the tab — the Entertainment Center introduction, the Discovery section, and the Character Match section — now use the same conditional framing.\n\nTwo search improvements the Owner asked for after testing the live search on the mirror edition also land here. Where to watch: anime result cards — in the main results and in “More like this” — now show where the show can be watched, from the source's own data only: the streaming services the source itself returns for that title, each linking to the address the source provides. When the source returns no streaming links for a title, the card shows nothing — no placeholder, no guessed service, and no invented address. No repeats: results are de-duplicated by the source's title ID — a title renders at most once in any list, “More like this” excludes every title already shown in the main results and de-duplicates within itself, Character Match does the same for candidates already on screen, and the result counts count what is actually rendered after de-duplication. No other content changes in this version." },
   { tag:"HUB v38", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2185,7 +2208,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v40<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v41<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2331,6 +2354,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Entertainment discovery rails: the Entertainment tab gained a Discover section that loads on first view — twelve anime rails from AniList (Trending Now, Popular This Season, All-Time Favourites, Coming Next Season, Top Anime Movies, the Action, Romance, Comedy, and Horror genre rails, Classics, Hidden Gems, and Popular Manga), two character rails (Most Loved Characters and Character Birthdays Today), and three book rails from Open Library (Trending Books, Fantasy Favourites, and Science Fiction Favourites). The rails reuse the search's card rendering, including where-to-watch from the source's own links on anime cards; manga cards omit the watch row (streaming links do not apply to manga) and “More like this” (the existing recommendation lookup is written for anime titles). One global no-repeat rule spans all rails, with backfill from each query's next page where paging allows; each rail lazy-loads near the viewport, fails independently with its own working retry, and loads are sequenced with small delays. Music stays search-only because its source offers no keyless charts.",
+    status:["ok","APPLIED"], landed:"Hub v40" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Edition-aware Entertainment search status: the Live Search status line now probes the source connection once when the page loads and states whichever is true for the edition serving the page — working, blocked, or a neutral fallback when the probe is inconclusive — and the tab's other statements of the position use the same conditional framing. Anime cards in the main results and in “More like this” now show where to watch from the source's own streaming links only, and show nothing when the source returns none. Results are de-duplicated by title ID across the main results, “More like this”, and Character Match, with counts matching what is actually rendered.",
     status:["ok","APPLIED"], landed:"Hub v39" },
   { lane:"Coordination & Verification lane", change:"Dec 20, 2026 — Verification and correction: the Independent Edition Phase 1 inventory document was found truncated; it was rebuilt in full and re-verified against the project files. The re-verification confirmed the per-system counts exactly and showed the inventory's summary line carried an arithmetic slip — the corrected totals are 14 exist, 25 partial, 8 missing of 47 components, not the 24 partial / 9 missing the Hub v37 headline stated. The headline figures on the Overview and the Roadmap and the inventory figures in the Community and Social posts now match the per-system breakdown; the per-system table itself is unchanged.",
@@ -3336,6 +3361,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     }
     var b = el('div', 'eb');
     b.appendChild(el('div', 'et2', c.name ? c.name.full : 'Unknown'));
+    if (typeof c.favourites === 'number') b.appendChild(el('div', 'em', c.favourites.toLocaleString('en-US') + ' favourites'));
     if (action){
       var row = el('div', 'btnrow');
       var btn = el('button', 'btn ghost', actionLabel);
@@ -3702,6 +3728,305 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       });
     }).then(function(){ goBtn.disabled = false; });
   }
+  /* ── Discover rails (Hub v40) ────────────────────
+     Browsable rails that load on their own the first time the
+     Entertainment tab is opened — lazily, as each rail nears the
+     viewport, sequenced with small delays between calls. Same
+     sources and same card rendering as the search above. One
+     no-repeat rule spans the whole section: an item rendered in
+     any rail never renders in a later one (first rail wins), and
+     AniList rails backfill from the next page of their query
+     where paging allows. Each rail fails on its own, with a
+     retry that genuinely re-runs that rail's query. */
+  var railsHost = document.getElementById('ent-rails');
+  var discoverSeenMedia = {}, discoverSeenChars = {}, discoverSeenBooks = {};
+  var RAIL_WANT = 12;
+
+  function seasonOf(date){
+    var m = date.getMonth();
+    if (m === 11) return { season: 'WINTER', year: date.getFullYear() + 1 };
+    if (m <= 1) return { season: 'WINTER', year: date.getFullYear() };
+    if (m <= 4) return { season: 'SPRING', year: date.getFullYear() };
+    if (m <= 7) return { season: 'SUMMER', year: date.getFullYear() };
+    return { season: 'FALL', year: date.getFullYear() };
+  }
+  function seasonAfter(s){
+    if (s.season === 'WINTER') return { season: 'SPRING', year: s.year };
+    if (s.season === 'SPRING') return { season: 'SUMMER', year: s.year };
+    if (s.season === 'SUMMER') return { season: 'FALL', year: s.year };
+    return { season: 'WINTER', year: s.year + 1 };
+  }
+  function seasonName(s){ return s.season.charAt(0) + s.season.slice(1).toLowerCase() + ' ' + s.year; }
+
+  function makeRail(title, sub){
+    var wrap = el('div', 'rail');
+    var head = el('div', 'rail-head');
+    head.appendChild(el('h3', null, title));
+    var note = el('span', 'rail-note', '');
+    head.appendChild(note);
+    wrap.appendChild(head);
+    if (sub) wrap.appendChild(el('p', 'rail-sub', sub));
+    var status = el('p', 'rail-status', 'Loading…');
+    wrap.appendChild(status);
+    var row = el('div', 'rail-row');
+    row.style.display = 'none';
+    wrap.appendChild(row);
+    railsHost.appendChild(wrap);
+    return { wrap: wrap, note: note, status: status, row: row, ownIds: [], queued: false };
+  }
+  function railReset(rail){
+    rail.ownIds.forEach(function(id){ delete rail.seenMap[id]; });
+    rail.ownIds = [];
+    rail.row.innerHTML = '';
+  }
+  function railBegin(rail){
+    var old = rail.wrap.querySelector('.ent-rail-err');
+    if (old) old.remove();
+    rail.status.textContent = 'Loading…';
+  }
+  function railDone(rail, count){
+    rail.status.textContent = '';
+    if (count > 0){
+      rail.row.style.display = '';
+      rail.note.textContent = count + ' shown';
+    } else {
+      rail.row.style.display = 'none';
+      rail.status.textContent = rail.emptyText || 'Nothing new to show here — everything this rail returned is already shown in a rail above.';
+    }
+  }
+  function railError(rail, msg){
+    rail.status.textContent = '';
+    var old = rail.wrap.querySelector('.ent-rail-err');
+    if (old) old.remove();
+    var box = el('div', 'ent-rail-err');
+    box.appendChild(el('span', null, msg));
+    var b = el('button', 'btn ghost', 'Retry');
+    b.type = 'button';
+    b.addEventListener('click', function(){ railReset(rail); enqueueRail(rail); });
+    box.appendChild(b);
+    rail.wrap.appendChild(box);
+  }
+  function runRail(rail){
+    railBegin(rail);
+    return rail.loader(rail).then(function(count){
+      railDone(rail, count);
+    }).catch(function(e){
+      railError(rail, (e && e.message) || 'This rail could not be loaded.');
+    });
+  }
+  var railChain = Promise.resolve();
+  function enqueueRail(rail){
+    railChain = railChain.then(function(){ return sleep(300); }).then(function(){ return runRail(rail); });
+  }
+
+  function mediaRailQuery(args, fields){
+    return 'query ($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { pageInfo { hasNextPage } media(' + args + ') { ' + fields + ' } } }';
+  }
+  function loadMediaRail(rail, args, opts){
+    opts = opts || {};
+    var query = mediaRailQuery(args, opts.fields || MEDIA_FIELDS);
+    var cardFn = opts.card || animeCard;
+    return (async function(){
+      var page = 1, guard = 0, shown = 0;
+      while (shown < RAIL_WANT && guard < 3){
+        guard++;
+        var data = await anilist(query, { page: page, perPage: 25 });
+        var pg = (data && data.Page) || {};
+        var list = pg.media || [];
+        for (var i = 0; i < list.length && shown < RAIL_WANT; i++){
+          var m = list[i];
+          if (!m || m.id == null || rail.seenMap[m.id]) continue;
+          rail.seenMap[m.id] = true;
+          rail.ownIds.push(m.id);
+          rail.row.appendChild(cardFn(m));
+          shown++;
+        }
+        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
+        page++;
+        if (shown < RAIL_WANT) await sleep(200);
+      }
+      return shown;
+    })();
+  }
+  var MANGA_FIELDS = 'id title { romaji english native } coverImage { large } format favourites startDate { year }';
+  function mangaCard(m){
+    var card = el('div', 'ent-card');
+    if (m.coverImage && m.coverImage.large){
+      var img = document.createElement('img');
+      img.className = 'cover'; img.src = m.coverImage.large;
+      img.alt = 'Cover artwork for ' + titleOf(m); img.loading = 'lazy';
+      card.appendChild(img);
+    } else {
+      card.appendChild(placeholder('book'));
+    }
+    var b = el('div', 'eb');
+    b.appendChild(el('div', 'et2', titleOf(m)));
+    var meta = [];
+    if (m.format) meta.push(m.format === 'MANGA' ? 'Manga' : fmtLabel(m.format));
+    if (m.startDate && m.startDate.year) meta.push(String(m.startDate.year));
+    if (typeof m.favourites === 'number') meta.push(m.favourites.toLocaleString('en-US') + ' favourites');
+    if (meta.length) b.appendChild(el('div', 'em', meta.join(' · ')));
+    card.appendChild(b);
+    return card;
+  }
+  var RAIL_CHAR_FIELDS = 'id name { full } image { large } favourites';
+  function loadCharRail(rail, args){
+    var query = 'query ($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { pageInfo { hasNextPage } characters(' + args + ') { ' + RAIL_CHAR_FIELDS + ' } } }';
+    return (async function(){
+      var page = 1, guard = 0, shown = 0;
+      while (shown < RAIL_WANT && guard < 3){
+        guard++;
+        var data = await anilist(query, { page: page, perPage: 25 });
+        var pg = (data && data.Page) || {};
+        var list = pg.characters || [];
+        for (var i = 0; i < list.length && shown < RAIL_WANT; i++){
+          var c = list[i];
+          if (!c || c.id == null || rail.seenMap[c.id]) continue;
+          rail.seenMap[c.id] = true;
+          rail.ownIds.push(c.id);
+          rail.row.appendChild(characterCard(c, 'Find alike', runFindAlike));
+          shown++;
+        }
+        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
+        page++;
+        if (shown < RAIL_WANT) await sleep(200);
+      }
+      return shown;
+    })();
+  }
+  function loadBirthdayRail(rail){
+    var now = new Date();
+    var month = now.getMonth() + 1, day = now.getDate();
+    var query = 'query ($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { pageInfo { hasNextPage } characters(sort: FAVOURITES_DESC) { id name { full } image { large } favourites dateOfBirth { month day } } } }';
+    return (async function(){
+      var page = 1, shown = 0;
+      while (page <= 2 && shown < RAIL_WANT){
+        var data = await anilist(query, { page: page, perPage: 50 });
+        var pg = (data && data.Page) || {};
+        var list = pg.characters || [];
+        for (var i = 0; i < list.length && shown < RAIL_WANT; i++){
+          var c = list[i];
+          if (!c || c.id == null || rail.seenMap[c.id]) continue;
+          var dob = c.dateOfBirth || {};
+          if (dob.month !== month || dob.day !== day) continue;
+          rail.seenMap[c.id] = true;
+          rail.ownIds.push(c.id);
+          rail.row.appendChild(characterCard(c, 'Find alike', runFindAlike));
+          shown++;
+        }
+        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
+        page++;
+        if (shown < RAIL_WANT) await sleep(200);
+      }
+      return shown;
+    })();
+  }
+  function olFetch(url){
+    return fetch(url).then(function(res){
+      if (!res.ok) throw httpError('Open Library', res);
+      return res.json();
+    }).catch(function(e){
+      if (e && e.message && e.message.indexOf('Open Library answered') === 0) throw e;
+      throw netError('Open Library', e);
+    });
+  }
+  function railBookCard(w){
+    var card = el('div', 'ent-card');
+    var coverId = w.cover_i || w.cover_id;
+    if (coverId){
+      var img = document.createElement('img');
+      img.className = 'cover';
+      img.src = 'https://covers.openlibrary.org/b/id/' + coverId + '-M.jpg';
+      img.alt = 'Cover of ' + (w.title || 'book'); img.loading = 'lazy';
+      card.appendChild(img);
+    } else {
+      card.appendChild(placeholder('book'));
+    }
+    var b = el('div', 'eb');
+    b.appendChild(el('div', 'et2', w.title || 'Untitled'));
+    var authors = [];
+    if (w.author_name && w.author_name.length) authors = w.author_name;
+    else if (w.authors) w.authors.forEach(function(a){ if (a && a.name) authors.push(a.name); });
+    if (authors.length) b.appendChild(el('div', 'em', 'by ' + authors.join(', ')));
+    if (w.first_publish_year) b.appendChild(el('div', 'em', 'First published ' + w.first_publish_year));
+    card.appendChild(b);
+    return card;
+  }
+  function loadBookRail(rail, url){
+    return olFetch(url).then(function(json){
+      var works = (json && json.works) || [];
+      var shown = 0;
+      works.forEach(function(w){
+        if (shown >= RAIL_WANT || !w) return;
+        var key = w.key || w.title;
+        if (!key || rail.seenMap[key]) return;
+        rail.seenMap[key] = true;
+        rail.ownIds.push(key);
+        rail.row.appendChild(railBookCard(w));
+        shown++;
+      });
+      return shown;
+    });
+  }
+
+  var railDefs = [];
+  function defRail(title, sub, loader, seenMap, emptyText){
+    var rail = makeRail(title, sub);
+    rail.loader = loader;
+    rail.seenMap = seenMap;
+    rail.emptyText = emptyText || null;
+    railDefs.push(rail);
+    return rail;
+  }
+  function buildRails(){
+    var now = new Date();
+    var cur = seasonOf(now), nxt = seasonAfter(cur);
+    defRail('Trending Now', 'What the anime source is surfacing right now.', function(r){ return loadMediaRail(r, 'type: ANIME, sort: TRENDING_DESC'); }, discoverSeenMedia);
+    defRail('Popular This Season', 'The most popular titles of ' + seasonName(cur) + '.', function(r){ return loadMediaRail(r, 'type: ANIME, season: ' + cur.season + ', seasonYear: ' + cur.year + ', sort: POPULARITY_DESC'); }, discoverSeenMedia);
+    defRail('All-Time Favourites', 'The most-favourited anime on the source, across all years.', function(r){ return loadMediaRail(r, 'type: ANIME, sort: FAVOURITES_DESC'); }, discoverSeenMedia);
+    defRail('Coming Next Season', 'Popular titles lined up for ' + seasonName(nxt) + '.', function(r){ return loadMediaRail(r, 'type: ANIME, season: ' + nxt.season + ', seasonYear: ' + nxt.year + ', sort: POPULARITY_DESC'); }, discoverSeenMedia);
+    defRail('Top Anime Movies', 'Feature films, most favourited first.', function(r){ return loadMediaRail(r, 'type: ANIME, format: MOVIE, sort: FAVOURITES_DESC'); }, discoverSeenMedia);
+    ['Action', 'Romance', 'Comedy', 'Horror'].forEach(function(g){
+      defRail('Genre: ' + g, 'The most-favourited ' + g.toLowerCase() + ' titles on the source.', function(r){ return loadMediaRail(r, 'type: ANIME, genre: "' + g + '", sort: FAVOURITES_DESC'); }, discoverSeenMedia);
+    });
+    defRail('Classics', 'Start year before 2000, best average score first, with a minimum score of 70.', function(r){ return loadMediaRail(r, 'type: ANIME, seasonYear_lesser: 2000, averageScore_greater: 69, sort: SCORE_DESC'); }, discoverSeenMedia);
+    defRail('Hidden Gems', 'Average score of 80 or higher with fewer than 5,000 favourites — highly rated, but not widely favourited.', function(r){ return loadMediaRail(r, 'type: ANIME, averageScore_greater: 79, favourites_lesser: 5000, sort: SCORE_DESC'); }, discoverSeenMedia);
+    defRail('Popular Manga', 'The most-favourited manga on the source. Manga cards carry no where-to-watch row — that row is built from streaming links, which do not apply to manga.', function(r){ return loadMediaRail(r, 'type: MANGA, sort: FAVOURITES_DESC', { fields: MANGA_FIELDS, card: mangaCard }); }, discoverSeenMedia);
+    defRail('Most Loved Characters', 'The most-favourited characters on the source.', function(r){ return loadCharRail(r, 'sort: FAVOURITES_DESC'); }, discoverSeenChars);
+    defRail('Character Birthdays Today', "Listed birthdays matching today's date, drawn from the source's most-loved characters.", function(r){ return loadBirthdayRail(r); }, discoverSeenChars, 'No listed birthdays today.');
+    defRail('Trending Books', "Open Library's weekly trending list.", function(r){ return loadBookRail(r, 'https://openlibrary.org/trending/weekly.json'); }, discoverSeenBooks);
+    defRail('Fantasy Favourites', "Open Library's fantasy subject list, in the order the source returns it.", function(r){ return loadBookRail(r, 'https://openlibrary.org/subjects/fantasy.json?limit=50'); }, discoverSeenBooks);
+    defRail('Science Fiction Favourites', "Open Library's science fiction subject list, in the order the source returns it.", function(r){ return loadBookRail(r, 'https://openlibrary.org/subjects/science_fiction.json?limit=50'); }, discoverSeenBooks);
+  }
+
+  var discoverStarted = false;
+  function startDiscover(){
+    if (discoverStarted || !railsHost) return;
+    discoverStarted = true;
+    buildRails();
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var rail = en.target._rail;
+          if (rail && !rail.queued){ rail.queued = true; enqueueRail(rail); }
+        });
+      }, { rootMargin: '500px 0px' });
+      railDefs.forEach(function(rail){ rail.wrap._rail = rail; io.observe(rail.wrap); });
+    } else {
+      railDefs.forEach(function(rail){ rail.queued = true; enqueueRail(rail); });
+    }
+  }
+  var entPage = document.getElementById('page-entertainment');
+  function maybeStartDiscover(){
+    if (entPage && entPage.classList.contains('active')) startDiscover();
+  }
+  if (entPage && 'MutationObserver' in window){
+    new MutationObserver(maybeStartDiscover).observe(entPage, { attributes: true, attributeFilter: ['class'] });
+  }
+  maybeStartDiscover();
+
   form.addEventListener('submit', function(ev){ ev.preventDefault(); runSearch(); });
 })();
 </script>
