@@ -1,14 +1,14 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v51**,
-exported from the Muse Space on **2026-12-20**. This replaces the Hub v50
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v53**,
+exported from the Muse Space on **2026-12-20**. This replaces the Hub v52
 mirror package.
 
 **GitHub Pages is already enabled and live for this mirror** — the package
 contents were uploaded to the repo's `docs/` folder on `main` and Pages was
 switched on at the v38 upload, and refreshed again at v39, v40, v41, v42,
-v45, v46, v47, v48, v49 and v50. This package simply refreshes the page
-content to Hub v51: replace the files in `docs/` with the contents of this
+v45, v46, v47, v48, v49, v50, v51 and v52. This package simply refreshes the
+page content to Hub v53: replace the files in `docs/` with the contents of this
 package and commit, and Pages redeploys automatically. The hub stays live at:
 
 **https://matthewgordy5678.github.io/blackwing-station-bo7/**
@@ -20,7 +20,77 @@ account**. It is also the edition where the Entertainment tab's live search,
 discovery rails and For You recommendations actually run — see "What works"
 below.
 
-## What is new since Hub v49 (the last version pushed to Pages)
+## What is new in this package
+
+### Hub v53 — Repair: the dedicated Anime search returns results again
+
+Hub v53 is a repair, not a new feature. Since the search controls arrived
+in Hub v49, the dedicated Anime search sent its sort, format, and adult
+settings to AniList as query variables — with the unset format and adult
+filters passed as explicit nulls — and AniList answers that query shape
+with an empty page, even for titles with many matches. Every other lookup
+on the tab (the rails, Everything mode, More like this) kept working,
+because those write their values into the query itself.
+
+- The dedicated Anime search now builds its query in the same shape as the
+  tab's working lookups: the sort order is written into the query as a
+  literal, the format filter is written in only when one is selected, and
+  the adult exclusion is written in only while Hide adult is on. An unset
+  filter is left out of the query entirely rather than sent as a null
+  variable.
+- Nothing else about the search changes: the controls themselves, the
+  franchise spread, the main-entry ranking, and Load more all behave
+  exactly as they did — they were never the problem; the query shape was.
+
+Everything else on the page is unchanged from Hub v52, and **the download
+set is byte-for-byte identical to the v52 mirror's** — all 22 files,
+including `blackwing_hub_repaired_2026-12-20_v10.zip` and
+`blackwing_hub_termux_2026-12-20_v2.zip`.
+
+## What was new in Hub v52, v51 and v50
+
+### Hub v52 — Search results now lead with the main entry
+
+The Entertainment tab's Live Search covers one more item of the Owner's
+search-completeness push: **main-entry ranking** — a tidy of the order
+results render in, applied in the browser to the results the source
+actually returned.
+
+- Within one query's **Anime** results, the fetched results are re-ranked
+  after fetching and after the existing franchise spread and no-repeat
+  rule, before anything renders. Three tiers, with the existing order
+  preserved inside each tier, so this is a tidy and not a replacement
+  sort: (1) an entry whose displayed title — the English or romaji title
+  the card shows — matches the query exactly, compared trimmed and without
+  regard to letter case, comes first; (2) among the rest, main formats
+  come before side formats — TV series and Movie entries rank above OVA,
+  Special, TV Short, Music, and the other non-main formats; (3)
+  everything else keeps the order it already had — the source order, or
+  the order from the visitor's chosen Anime sort control. The point,
+  plainly: a character-name or franchise search should lead with the main
+  series or movie rather than a special or OVA side entry.
+- The tidy runs everywhere Anime results render from a search: the
+  dedicated Anime mode, each batch of results a Load more click appends
+  (cards already on screen are never re-ordered — each new batch is
+  tidied as it arrives), and the Anime group inside Everything mode.
+  Because the tidy runs before the "go deeper" strip is built, that
+  strip's "Shows like …" button now names the tidied top result.
+- **Manga gets the same tidy**, because the manga data the source returns
+  already carries the same format field the anime data does — no new data
+  is invented for it. Manga formats distinguish the long-form entries
+  (Manga and Novel) from the one-shot side entries, so within a Manga
+  query's results — the dedicated Manga mode, its Load more pages, and
+  the Manga group inside Everything — an exact title match comes first,
+  then the long-form entries ahead of one-shot entries, with the existing
+  order kept inside each tier.
+- Nothing else about search changes in this version: the six modes with
+  Anime as the default, Everything's grouped rendering with its per-kind
+  errors, Manga cards without where-to-watch or "More like this", the
+  Anime controls sent as real source parameters, Load more on Anime,
+  Manga, and Characters only with repeats skipped by source ID and page 1
+  on a new search, and the manual Retry behaviour all stay exactly as they
+  were. Still to come in the search-completeness push, and not claimed
+  shipped here: recent searches and rate-limit resilience.
 
 ### Hub v51 — Nacht der Untoten status, from a reviewed handoff
 
@@ -104,7 +174,7 @@ the whole Discover section, and music stays search-only because its source
 over: the edition-aware search-status line, where-to-watch links on anime
 cards from AniList's own streaming data, and de-duplicated search results
 and recommendations. **The download set is byte-for-byte identical to the
-v50 mirror's** — all 22 files, including
+v52 mirror's** — all 22 files, including
 `blackwing_hub_repaired_2026-12-20_v10.zip` and
 `blackwing_hub_termux_2026-12-20_v2.zip`.
 
@@ -119,19 +189,19 @@ v50 mirror's** — all 22 files, including
 
 ### Why the page is split into files
 
-The Muse export is a single 116,119,193-byte HTML file because it embeds its
+The Muse export is a single 116,131,969-byte HTML file because it embeds its
 downloads inside the page as base64 data. GitHub rejects any single file over
 100 MB, so that file cannot be pushed to GitHub at all. For this mirror, the
 22 embedded downloads were extracted back into real files (78,099,458 bytes
 total) and the page's links rewritten to point at them. **Every extracted file
 was verified by SHA-256 and size against the hash and size printed on the hub
-page itself** — all 22 match, and the set is identical to the v50 mirror's
+page itself** — all 22 match, and the set is identical to the v52 mirror's
 download set (0 added, 0 removed, 0 changed). Apart from those 22 links, the
 page is the untouched export. Four small source downloads in the Tools tab
 stay embedded in the page, exactly as exported — they work from any host
 as-is.
 
-Result: `index.html` is 11,986,702 bytes, and every file in this package is
+Result: `index.html` is 11,999,478 bytes, and every file in this package is
 under 25 MB (the largest is 19,426,233 bytes), so each one can be uploaded
 through the GitHub web interface as well as by git.
 
@@ -158,24 +228,24 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
   Credits, and Bug Reports & Tester Applications, with its working link to
   the project's GitHub issue tracker).
 - **The Entertainment tab's live search in all modes — Everything, Anime
-  (with the sort, format and hide-adult controls, the franchise spread and
-  Load more), Manga (with Load more), Characters (with Load more), Books
-  and Music — Character Match, For You recommendations, and all 17
-  Discover rails.** Search, For You and the rails run in the visitor's
-  browser against the same free, keyless sources the hub uses — AniList for
-  anime, manga and characters (including "More like this", "Find alike",
-  and where-to-watch links), Open Library for books, MusicBrainz for music.
-  On the Muse-hosted edition these calls are blocked by the hosting itself:
-  every source fails with "Failed to fetch" in the browser, even the
-  sources that openly allow browser calls. GitHub Pages is plain static
-  hosting and carries no such restriction, so search and the rails run
-  here. (They still need an internet connection, and the sources' own rate
-  limits apply — MusicBrainz lookups are spaced about a second apart, as
-  that source asks.) The edition-status line at the top of the search
-  surface reports this state honestly on whichever edition serves the
-  page, and since Hub v47 the Entertainment error states on the hosted
-  edition point visitors here. For You's taste profile never leaves the
-  visitor's browser, on either edition.
+  (with the sort, format and hide-adult controls, the franchise spread,
+  main-entry ranking and Load more), Manga (with main-entry ranking and
+  Load more), Characters (with Load more), Books and Music — Character
+  Match, For You recommendations, and all 17 Discover rails.** Search, For
+  You and the rails run in the visitor's browser against the same free,
+  keyless sources the hub uses — AniList for anime, manga and characters
+  (including "More like this", "Find alike", and where-to-watch links),
+  Open Library for books, MusicBrainz for music. On the Muse-hosted edition
+  these calls are blocked by the hosting itself: every source fails with
+  "Failed to fetch" in the browser, even the sources that openly allow
+  browser calls. GitHub Pages is plain static hosting and carries no such
+  restriction, so search and the rails run here. (They still need an
+  internet connection, and the sources' own rate limits apply — MusicBrainz
+  lookups are spaced about a second apart, as that source asks.) The
+  edition-status line at the top of the search surface reports this state
+  honestly on whichever edition serves the page, and since Hub v47 the
+  Entertainment error states on the hosted edition point visitors here. For
+  You's taste profile never leaves the visitor's browser, on either edition.
 - **All downloads.** The 22 files in `downloads/` plus the 4 tool-source
   downloads still embedded in the page. If a download ever fails, check the
   file's SHA-256 against `SHA256SUMS.txt`.
@@ -206,8 +276,8 @@ The Muse Space stays the master copy. On each new hub version:
 1. Re-export the Space to a single HTML file.
 2. Extract the embedded downloads into `downloads/` and rewrite the links
    (the same verified procedure used for v22, v36, v38, v39, v40, v41, v42,
-   v45, v46, v47, v48, v49 and v50 — check every extracted file against its
-   printed SHA-256 and size before publishing).
+   v45, v46, v47, v48, v49, v50, v51 and v52 — check every extracted file against
+   its printed SHA-256 and size before publishing).
 3. Replace `index.html` and `downloads/` in the repo's `docs/` folder with
    the new ones and commit. GitHub Pages redeploys automatically.
 
