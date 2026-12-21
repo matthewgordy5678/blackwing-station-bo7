@@ -469,6 +469,8 @@
   .ent-err{ background:var(--bad-bg); border:1px solid var(--bad); border-radius:8px; padding:12px 14px; margin-top:12px; }
   .ent-err .ee-t{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1.05rem; text-transform:uppercase; letter-spacing:.04em; }
   .ent-err p{ margin:4px 0 0; font-size:.95rem; }
+  .ent-mirror-hint{ margin:10px 0 0; font-size:.95rem; }
+  .ent-rail-err .ent-mirror-hint{ flex-basis:100%; margin:0; font-size:.92rem; }
   .ent-results{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
   @media (min-width:640px){ .ent-results{ grid-template-columns:repeat(2,1fr); } }
   @media (min-width:980px){ .ent-results{ grid-template-columns:repeat(3,1fr); } }
@@ -537,7 +539,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v46</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v47</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -548,7 +550,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v46</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab gains <b>For You — based on your taste</b>: build a taste profile from shows you love and shows you have watched, kept only in your own browser with nothing uploaded or shared, and get recommendations drawn from the source&rsquo;s own recommendation data, each one naming the favourites that led to it. Anime search results now spread across franchises, with a &ldquo;go deeper&rdquo; strip under them. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v47</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s error states now point to the working edition: when a live call fails on this hosted edition, the error adds one line linking to the no-login mirror edition, where live features run. On the mirror itself the line never appears, and Retry works exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -585,7 +587,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v46</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v47</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -1038,8 +1040,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v46</div>
-          <div class="next">Next: <b>Hub v47</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v47</div>
+          <div class="next">Next: <b>Hub v48</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1088,7 +1090,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v47</option>
+            <option>Hub v48</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -2087,7 +2089,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v46 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v47 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -2138,7 +2140,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v46", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v47", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Error states now point to the working edition",
+    body:"One small fix, driven by live use of this hosted edition.\n\nA search in the For You section on this hosted edition failed the way outbound calls on this hosting do — the source could not be reached from the browser — and the error said nothing about where the feature actually works. A visitor hitting that error had the Retry button and nothing else.\n\nThe Entertainment error states now add one line in that case. The Live Search error box, each Discover rail's error state, the For You section's error states, and the character alike lookups — all of which render through the tab's shared error paths — append a single line, built in one shared place so the wording cannot drift: “Live features run on the no-login mirror edition:” followed by a link labelled “Open the mirror edition” pointing to the mirror edition, where live features run.\n\nThe line is gated by the same edition check the tab already runs when the page loads: it appears only when this edition is the blocked, hosted one. On the mirror edition itself the check succeeds, so the line never appears there — it would point at the page the visitor is already reading. The existing error wording and the Retry button are unchanged, and Retry behaviour is exactly as before. Nothing else changed in this version." },
+  { tag:"HUB v46", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"For You — recommendations from your own taste, kept in your browser",
     body:"The Entertainment tab gains a new section, “For You — based on your taste”, placed directly below Live Search and above Discover.\n\nIn the new section, visitors build a taste profile from shows they love and shows they have watched. Picks are stored only in the visitor's own browser, on their own device — nothing is uploaded and nothing is shared — and clearing them is one tap. The section carries its own search box against the same anime source as the rest of the tab: each result can be added as a Favourite or as Watched, and both lists render as removable chips with the cover and title. Favourites are capped at 10 and Watched at 30, and reaching a cap says so plainly. On load, both lists are restored from the browser's storage and the recommendations rebuild; if the browser will not keep them — for example in a private browsing window — the section still works for the visit and says the picks will not be remembered on that device.\n\nRecommendations rebuild whenever the Favourites list changes. For each Favourite, the section fetches the source's own recommendation data for that title — the same data behind “More like this” — and aggregates it across all Favourites: a candidate's score is how many Favourites recommend it, with ties broken by the source's own rating weight. Anything already in Favourites, anything in Watched, and anything already rendered on the tab is excluded, and the top 12 render as standard anime cards — cover, format, season and year, favourites count, the source's adult-flag label, and the where-to-watch row from the source's own links — each with a Why line in the form “Because you like: X, Y”, naming the Favourite or Favourites that led to it. With no Favourites yet, the section shows a short instruction line instead of picks; with Favourites set but nothing returned, it says plainly that no recommendations came back for these picks. No picks, defaults, or sample recommendations are fabricated for any visitor. If the source cannot be reached — on editions whose hosting blocks outbound calls, for example — the section shows that plainly, the same way the Discover rails do.\n\nThe standing separation holds. The Owner's full version of this feature — seeded from the Owner's private library, ratings, and history across all media kinds — lives in the Owner's local hub and stays private. This public version holds no one's data but the visitor's own, on the visitor's own device.\n\nAlso in this version, from live use of the search: the Owner searched a character name in the Anime search and got back only that franchise's own entries — specials and films of the same series. Anime search results now spread across franchises: using the source's own relation links (prequel, sequel, parent, and side story), at most 2 entries from one franchise render, and the search pages deeper — up to 3 pages — to backfill the grid with other matches the source returns. When the source returns only that franchise's entries, the grid renders what the spread leaves and the count states what actually rendered; nothing is invented. Under the Anime results, a “go deeper” strip now offers two real routes built from the actual search: “Characters named ‘…’”, which runs the same words against the Characters source — where “Find alike” gives similar characters and their shows — and “Shows like …”, naming the actual top result, which runs that title's own “More like this” recommendation lookup. Books, Music, and Characters searches are unchanged, and the Discover rails and the new For You section's own logic are untouched by the spread." },
   { tag:"HUB v45", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2370,7 +2375,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v47<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v48<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2519,6 +2524,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Error states now point to the working edition: from live use, a For You search on this hosted edition failed the way outbound calls on this hosting do, and the error named no place where the feature works. The Entertainment error states — Live Search, each Discover rail, For You, and the character alike lookups, all rendering through the tab's shared error paths — now append one line on this hosted edition only, pointing to the no-login mirror edition where live features run; the line is built in one shared place, never appears on the mirror itself, and Retry behaviour is unchanged. Nothing else changed.",
+    status:["ok","APPLIED"], landed:"Hub v47" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — For You — recommendations from your own taste, kept in your browser: the Entertainment tab gains a For You section below Live Search. Visitors keep Favourites (at most 10) and Watched (at most 30) as removable chips, stored only in their own browser with nothing uploaded or shared, restored on load, with a one-tap Clear everything. Recommendations aggregate the source's own recommendation data across all Favourites — scored by how many Favourites point to a title, ties broken by the source's rating weight — excluding Favourites, Watched, and anything already rendered; the top 12 render as standard cards, each with a “Because you like: X, Y” Why line. The Owner's full version, seeded from the private library, ratings, and history across all media kinds, stays in the Owner's local hub only. The same build spreads Anime search results across franchises (at most 2 per franchise, backfilled from up to 3 pages, with honest counts) and adds a “go deeper” strip under Anime results routing to the Characters search for the same words and to the top result's own “More like this” lookup.",
     status:["ok","APPLIED"], landed:"Hub v46" },
   { lane:"Community & Social lane", change:"Dec 20, 2026 — Community tab completed: the Community tab gains the six missing public support sections from the project's requirements list — FAQ, Compatibility, Installation (the supported route, step by step), Known Issues (the honest ledger, each with its status), Community Credits (by role only), and Bug Reports & Tester Applications (through the project's public issue tracker) — written only from verified project facts, with limits stated where they exist. This build also carries the Hub v44 Hidden Gems fix; v44 was built but never published standalone.",
@@ -3354,6 +3361,9 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
      wordings are kept together here so the tab never states a case that
      is not true for the edition serving the page. */
   var editionEl = document.getElementById('ent-edition-status');
+  var editionState = 'unknown';
+  var MIRROR_URL = 'https://matthewgordy5678.github.io/blackwing-station-bo7/';
+  var ON_MIRROR = !!(window.location && window.location.hostname === 'matthewgordy5678.github.io');
   var ENT_NEUTRAL = 'Live search runs live against the sources from your browser. Editions whose hosting blocks outbound calls will show an error when you search. This line is checked when the page loads, and it states whichever is true for the edition serving the page you are reading. The Owner\u2019s library, ratings, and recommendations stay in the Owner\u2019s hub only \u2014 public matching is not filtered by anyone\u2019s personal history.';
   var ENT_WORKING = 'Live search works on this edition. The check run when this page loaded reached the anime source from this page, and the search was verified working on the no-login mirror edition on Dec 20, 2026 \u2014 an Anime search returned 9 real results there. The Owner\u2019s library, ratings, and recommendations stay in the Owner\u2019s hub only \u2014 public matching is not filtered by anyone\u2019s personal history.';
   var ENT_BLOCKED = 'Live search is blocked on this hosted edition. This page\u2019s hosting does not allow calls out to the sources: Anime, Books, and Music searches all fail the same way here \u2014 \u201ccould not be reached from this browser\u201d \u2014 verified in two separate browsers on Dec 20, 2026, including two sources independently confirmed to answer browser calls openly. The block is this page\u2019s hosting environment, not the sources and not your connection. The search box and its error state stay in place \u2014 that is the truthful behaviour on this edition, and the same code works unblocked elsewhere. The search does work in two places: the Owner\u2019s own hub, and the no-login mirror edition of this hub \u2014 a plain static page, where the same search runs against the same sources. The Owner\u2019s library, ratings, and recommendations stay in the Owner\u2019s hub only \u2014 public matching is not filtered by anyone\u2019s personal history.';
@@ -3368,7 +3378,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     if (!editionEl) return;
     setEditionStatus(ENT_NEUTRAL);
     var done = false;
-    function finish(t){ if (!done){ done = true; setEditionStatus(t); } }
+    function finish(t){ if (!done){ done = true; editionState = (t === ENT_BLOCKED) ? 'blocked' : (t === ENT_WORKING ? 'working' : 'neutral'); setEditionStatus(t); } }
     fetch('https://graphql.anilist.co', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -3388,6 +3398,24 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function setStatus(t){ statusEl.textContent = t || ''; }
   function clearError(){ errEl.innerHTML = ''; }
+  /* ── Mirror-edition pointer (Hub v47) ────────────
+     One shared line for the Entertainment fetch-failure error
+     states on this tab, built in exactly this one place so the
+     wording cannot drift between error states. It is returned
+     only when the edition probe above found this edition
+     blocked — the hosted edition — and never when the page is
+     itself served from the mirror host, where the line would
+     point at the page the visitor is already reading. */
+  function mirrorHint(){
+    if (ON_MIRROR || editionState !== 'blocked') return null;
+    var p = el('p', 'ent-mirror-hint');
+    p.appendChild(document.createTextNode('Live features run on the no-login mirror edition: '));
+    var a = document.createElement('a');
+    a.href = MIRROR_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Open the mirror edition';
+    p.appendChild(a);
+    return p;
+  }
   function errorBox(msg, retry){
     var box = el('div', 'ent-err');
     box.appendChild(el('div', 'ee-t', 'Something went wrong'));
@@ -3400,6 +3428,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       row.appendChild(b);
       box.appendChild(row);
     }
+    var hint = mirrorHint();
+    if (hint) box.appendChild(hint);
     return box;
   }
   function showError(msg, retry){ clearError(); errEl.appendChild(errorBox(msg, retry)); }
@@ -4342,6 +4372,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     b.type = 'button';
     b.addEventListener('click', function(){ railReset(rail); enqueueRail(rail); });
     box.appendChild(b);
+    var hint = mirrorHint();
+    if (hint) box.appendChild(hint);
     rail.wrap.appendChild(box);
   }
   function runRail(rail){
