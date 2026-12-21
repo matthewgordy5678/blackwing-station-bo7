@@ -499,6 +499,31 @@
     .rail-row .ent-card{ flex:1 1 148px; max-width:none; }
   }
 
+  /* ── Go deeper strip (Hub v46) ───────────────── */
+  .ent-deeper{ display:none; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .ent-deeper.open{ display:flex; }
+  .ent-deeper .dl{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:.04em; }
+  .ent-deeper .dnote{ width:100%; color:var(--muted); font-size:.9rem; margin:0; }
+
+  /* ── For You — based on your taste (Hub v46) ─── */
+  .fy-why{ font-size:.92rem; background:var(--info-bg); color:var(--ink); border-radius:6px; padding:7px 10px; }
+  .fy-why b{ color:var(--info); }
+  .fy-lists{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+  @media (min-width:760px){ .fy-lists{ grid-template-columns:1fr 1fr; } }
+  .fy-listbox{ background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .fy-listbox .fl-t{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1.05rem; text-transform:uppercase; letter-spacing:.03em; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .fy-listbox .fl-t .fl-n{ font-family:"IBM Plex Mono",monospace; font-size:.82rem; color:var(--muted); font-weight:500; }
+  .fy-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .fy-chip{ display:inline-flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 6px 4px 4px; max-width:100%; }
+  .fy-chip img{ width:26px; height:36px; object-fit:cover; border-radius:999px 4px 4px 999px; display:block; flex:none; background:var(--chip); }
+  .fy-chip .ct{ font-size:.9rem; font-weight:600; line-height:1.2; overflow-wrap:anywhere; }
+  .fy-chip button{ appearance:none; border:none; background:var(--chip); color:var(--ink); width:26px; height:26px; min-height:26px; border-radius:50%; cursor:pointer; font-size:1rem; line-height:1; flex:none; display:flex; align-items:center; justify-content:center; }
+  .fy-empty{ color:var(--muted); font-size:.92rem; margin-top:8px; }
+  .fy-msg{ margin-top:10px; font-size:.95rem; min-height:1.4em; }
+  .fy-addrow{ display:flex; flex-wrap:wrap; gap:8px; }
+  .fy-add{ appearance:none; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font:inherit; font-weight:600; font-size:.88rem; padding:6px 12px; border-radius:999px; cursor:pointer; min-height:2.25rem; }
+  .fy-add[disabled]{ opacity:.55; cursor:default; }
+
   footer{ margin-top:26px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:14px; }
   code{ font-family:"IBM Plex Mono",monospace; font-size:.88em; background:var(--chip); padding:1px 5px; border-radius:4px; }
 </style>
@@ -512,7 +537,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v45</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v46</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -523,7 +548,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v45</b> &middot; Dec 20, 2026 &mdash; the <b>Community tab is completed</b>: FAQ, Compatibility, Installation, Known Issues, Community Credits, and Bug Reports &amp; Tester Applications join it, written only from verified project facts, with limits stated where they exist. This build also carries the Hub v44 fix that makes the Hidden Gems rail spread across franchises through season chains. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v46</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab gains <b>For You — based on your taste</b>: build a taste profile from shows you love and shows you have watched, kept only in your own browser with nothing uploaded or shared, and get recommendations drawn from the source&rsquo;s own recommendation data, each one naming the favourites that led to it. Anime search results now spread across franchises, with a &ldquo;go deeper&rdquo; strip under them. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -560,7 +585,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v45</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v46</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -780,8 +805,43 @@
       <p class="ent-status" id="ent-status" aria-live="polite"></p>
       <div id="ent-error"></div>
       <div class="ent-results" id="ent-results"></div>
+      <div class="ent-deeper" id="ent-deeper"></div>
       <div id="ent-detail"></div>
       <p class="muted small" style="margin-top:14px">Spoiler tags never enter the scoring. The browser gathers a shallower candidate pool than the Owner's hub engine, so matches here are a strong sample, not the hub's deepest pass.</p>
+    </div>
+
+    <div class="card" id="ent-foryou">
+      <h2>For You — based on your taste</h2>
+      <p>Build a small taste profile from the shows you love and the shows you have already watched, and this section builds recommendations from it — drawn live from the same anime source as the search above, using the same recommendation data behind &ldquo;More like this&rdquo;.</p>
+      <p><b>Your picks are stored only in this browser, on this device.</b> Nothing is uploaded and nothing is shared. Your Favourites seed the recommendations; anything on your Watched list is kept out of them. Clearing everything takes one tap — use the <b>Clear everything</b> button below.</p>
+      <p class="muted small" id="fy-storage-note" style="display:none">This browser is not keeping picks between visits — for example, in a private browsing window — so your picks will not be remembered on this device. The section still works for this visit.</p>
+      <form class="ent-searchbar" id="fy-form">
+        <input type="text" id="fy-q" placeholder="Search a show you love…" aria-label="Search anime to add to your taste profile" autocomplete="off" />
+        <button class="btn" type="submit" id="fy-go">Search</button>
+      </form>
+      <p class="ent-status" id="fy-status" aria-live="polite"></p>
+      <div id="fy-error"></div>
+      <div class="ent-results" id="fy-results"></div>
+      <p class="fy-msg" id="fy-msg" aria-live="polite"></p>
+      <div class="fy-lists">
+        <div class="fy-listbox">
+          <div class="fl-t"><span>Favourites</span><span class="fl-n" id="fy-favs-count"></span></div>
+          <div class="fy-chips" id="fy-favs"></div>
+          <p class="fy-empty" id="fy-favs-empty">No favourites yet. Search for a show you love above and tap + Favourite.</p>
+        </div>
+        <div class="fy-listbox">
+          <div class="fl-t"><span>Watched</span><span class="fl-n" id="fy-watched-count"></span></div>
+          <div class="fy-chips" id="fy-watched"></div>
+          <p class="fy-empty" id="fy-watched-empty">Nothing marked watched yet. Watched shows are kept out of your recommendations.</p>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="fy-clear">Clear everything</button>
+      </div>
+      <h3 style="margin-top:20px">Recommended for you</h3>
+      <p class="rail-status" id="fy-rec-status" aria-live="polite">Search for a show you love above, tap + Favourite, and recommendations appear here.</p>
+      <div id="fy-rec-error"></div>
+      <div class="ent-results" id="fy-recs"></div>
     </div>
 
     <div class="card" id="ent-discover">
@@ -978,8 +1038,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v45</div>
-          <div class="next">Next: <b>Hub v46</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v46</div>
+          <div class="next">Next: <b>Hub v47</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1028,7 +1088,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v46</option>
+            <option>Hub v47</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -2027,7 +2087,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v45 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v46 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -2078,7 +2138,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v45", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v46", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"For You — recommendations from your own taste, kept in your browser",
+    body:"The Entertainment tab gains a new section, “For You — based on your taste”, placed directly below Live Search and above Discover.\n\nIn the new section, visitors build a taste profile from shows they love and shows they have watched. Picks are stored only in the visitor's own browser, on their own device — nothing is uploaded and nothing is shared — and clearing them is one tap. The section carries its own search box against the same anime source as the rest of the tab: each result can be added as a Favourite or as Watched, and both lists render as removable chips with the cover and title. Favourites are capped at 10 and Watched at 30, and reaching a cap says so plainly. On load, both lists are restored from the browser's storage and the recommendations rebuild; if the browser will not keep them — for example in a private browsing window — the section still works for the visit and says the picks will not be remembered on that device.\n\nRecommendations rebuild whenever the Favourites list changes. For each Favourite, the section fetches the source's own recommendation data for that title — the same data behind “More like this” — and aggregates it across all Favourites: a candidate's score is how many Favourites recommend it, with ties broken by the source's own rating weight. Anything already in Favourites, anything in Watched, and anything already rendered on the tab is excluded, and the top 12 render as standard anime cards — cover, format, season and year, favourites count, the source's adult-flag label, and the where-to-watch row from the source's own links — each with a Why line in the form “Because you like: X, Y”, naming the Favourite or Favourites that led to it. With no Favourites yet, the section shows a short instruction line instead of picks; with Favourites set but nothing returned, it says plainly that no recommendations came back for these picks. No picks, defaults, or sample recommendations are fabricated for any visitor. If the source cannot be reached — on editions whose hosting blocks outbound calls, for example — the section shows that plainly, the same way the Discover rails do.\n\nThe standing separation holds. The Owner's full version of this feature — seeded from the Owner's private library, ratings, and history across all media kinds — lives in the Owner's local hub and stays private. This public version holds no one's data but the visitor's own, on the visitor's own device.\n\nAlso in this version, from live use of the search: the Owner searched a character name in the Anime search and got back only that franchise's own entries — specials and films of the same series. Anime search results now spread across franchises: using the source's own relation links (prequel, sequel, parent, and side story), at most 2 entries from one franchise render, and the search pages deeper — up to 3 pages — to backfill the grid with other matches the source returns. When the source returns only that franchise's entries, the grid renders what the spread leaves and the count states what actually rendered; nothing is invented. Under the Anime results, a “go deeper” strip now offers two real routes built from the actual search: “Characters named ‘…’”, which runs the same words against the Characters source — where “Find alike” gives similar characters and their shows — and “Shows like …”, naming the actual top result, which runs that title's own “More like this” recommendation lookup. Books, Music, and Characters searches are unchanged, and the Discover rails and the new For You section's own logic are untouched by the spread." },
+  { tag:"HUB v45", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Community tab completed — FAQ, compatibility, installation, known issues, credits, bug reports",
     body:"The Community tab gains the six support sections the public hub was still missing from the project's own requirements list.\n\n- FAQ — the plain answers: what Blackwing Station is, what a player needs to play it, that it is free, where updates appear, that Survival: Original is verified live, and that not all maps are finished — each map carries its honest status, and nothing is labelled playable that has not been played.\n- Compatibility — Black Ops 7 on PC with the Kronos launcher, the Stock Mod Zones loading route and its zone-list limit, and the performance target of 60+ FPS on an RTX 3060, with FPS figures stated only when actually measured.\n- Installation — the supported route, step by step, from installing Kronos to reading the loader's log when a zone does not load, with the standing cautions stated in place: never install while the game is running, and back up first.\n- Known Issues — the honest current ledger, each item with its status: the Survival kill and session counters, Kino's zone-cap consolidation, Nacht NOT READY, the Giant compiled but not live-validated, native loading still unproven, this hosted edition's Entertainment limits with the no-login mirror edition named as the working edition, and the project's AI coordination link not yet connected.\n- Community Credits — by role only: the Owner, the AI development lanes credited collectively, community testers, and the makers of the Kronos launcher and the Stock Mod Zones loader, whose platforms Blackwing builds on.\n- Bug Reports & Tester Applications — through the project's public issue tracker, with what a useful bug report includes and how the controlled tester beta takes applications.\n\nEvery section is written only from verified project facts already recorded on this hub, with limits stated where they exist. This build also carries the Hub v44 Hidden Gems fix — that version was built but never published on its own, and its entry sits directly below, marked superseded. No other content changes in this version." },
   { tag:"HUB v44", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2307,7 +2370,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v46<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v47<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2456,6 +2519,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — For You — recommendations from your own taste, kept in your browser: the Entertainment tab gains a For You section below Live Search. Visitors keep Favourites (at most 10) and Watched (at most 30) as removable chips, stored only in their own browser with nothing uploaded or shared, restored on load, with a one-tap Clear everything. Recommendations aggregate the source's own recommendation data across all Favourites — scored by how many Favourites point to a title, ties broken by the source's rating weight — excluding Favourites, Watched, and anything already rendered; the top 12 render as standard cards, each with a “Because you like: X, Y” Why line. The Owner's full version, seeded from the private library, ratings, and history across all media kinds, stays in the Owner's local hub only. The same build spreads Anime search results across franchises (at most 2 per franchise, backfilled from up to 3 pages, with honest counts) and adds a “go deeper” strip under Anime results routing to the Characters search for the same words and to the top result's own “More like this” lookup.",
+    status:["ok","APPLIED"], landed:"Hub v46" },
   { lane:"Community & Social lane", change:"Dec 20, 2026 — Community tab completed: the Community tab gains the six missing public support sections from the project's requirements list — FAQ, Compatibility, Installation (the supported route, step by step), Known Issues (the honest ledger, each with its status), Community Credits (by role only), and Bug Reports & Tester Applications (through the project's public issue tracker) — written only from verified project facts, with limits stated where they exist. This build also carries the Hub v44 Hidden Gems fix; v44 was built but never published standalone.",
     status:["ok","APPLIED"], landed:"Hub v45" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Fix — Hidden Gems franchise spread now follows season chains: live verification of Hub v42 on the mirror edition found the rail improved from 8 of 12 to 5 of 12 from one franchise, but chain-linked seasons still passed because the check only looked at direct links to rendered titles. The rail now keeps a family set — a rendered title plus every title the source links to it as a prequel, sequel, parent, or side story — and skips any candidate in that set or linked into it, so spreading follows season chains transitively. No other rail changes.",
@@ -3278,7 +3343,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       statusEl = document.getElementById('ent-status'),
       errEl = document.getElementById('ent-error'),
       resEl = document.getElementById('ent-results'),
-      detEl = document.getElementById('ent-detail');
+      detEl = document.getElementById('ent-detail'),
+      deeperEl = document.getElementById('ent-deeper');
   var lastSearch = null;
   var renderedMediaIds = {};
   var renderedCharIds = {};
@@ -3379,7 +3445,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     });
   }
   var MEDIA_FIELDS = 'id title { romaji english native } coverImage { large } format season seasonYear favourites isAdult externalLinks { site url type } streamingEpisodes { site url }';
-  var ANIME_SEARCH_Q = 'query ($search: String) { Page(page: 1, perPage: 12) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { ' + MEDIA_FIELDS + ' } } }';
+  var ANIME_SEARCH_Q = 'query ($search: String, $page: Int) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } media(search: $search, type: ANIME, sort: SEARCH_MATCH) { ' + MEDIA_FIELDS + ' relations { edges { relationType node { id } } } } } }';
   var REC_Q = 'query ($id: Int) { Media(id: $id, type: ANIME) { id recommendations(perPage: 25, sort: RATING_DESC) { nodes { rating mediaRecommendation { ' + MEDIA_FIELDS + ' } } } } }';
   var CHAR_SEARCH_Q = 'query ($search: String) { Page(page: 1, perPage: 12) { characters(search: $search, sort: SEARCH_MATCH) { id name { full } image { large } } } }';
   var CHAR_PROFILE_Q = 'query ($id: Int) { Character(id: $id) { id name { full } image { large } media(perPage: 25, sort: POPULARITY_DESC) { edges { node { id genres tags { name rank isMediaSpoiler isGeneralSpoiler } } } } } }';
@@ -3493,21 +3559,106 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     return p;
   }
 
-  /* ── Anime search ──────────────────────────────── */
+  /* ── Anime search (Hub v46: franchise spread + go deeper) ──
+     Results are spread across franchises using the source's own
+     relation edges (prequel / sequel / parent / side story — the
+     same family idea the Hidden Gems rail uses): at most 2 entries
+     from one franchise render. Candidates are grouped with a
+     union-find over their relation links, so specials and films
+     that link to the same parent series count as one franchise
+     even when that series is not itself in the results. The
+     search pages deeper (up to 3 pages) to backfill the grid
+     with other matches the source returns; when the source
+     returns only one franchise's entries, the grid renders what
+     the spread leaves and the count states what actually
+     rendered — nothing is invented to fill it. */
   function searchAnime(q){
-    return anilist(ANIME_SEARCH_Q, { search: q }).then(function(data){
-      var list = (data && data.Page && data.Page.media) || [];
-      if (!list.length){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.'; }
-      var shown = 0;
-      list.forEach(function(m){
-        if (!m || m.id == null || renderedMediaIds[m.id]) return; /* no repeats: a title renders at most once */
+    /* Selection runs over the whole pool gathered so far, so the
+       franchise grouping is built from every relation link in the
+       pool at once and stays stable as deeper pages arrive. */
+    function selectFromPool(pool){
+      var parent = {};
+      function reg(x){ if (parent[x] == null) parent[x] = x; }
+      function find(x){ reg(x); while (parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+      pool.forEach(function(m){
+        reg(m.id);
+        ((m.relations && m.relations.edges) || []).forEach(function(e){
+          if (!e || !FRANCHISE_RELATIONS[e.relationType]) return;
+          var nid = e.node && e.node.id;
+          if (nid == null) return;
+          reg(nid);
+          var ra = find(m.id), rb = find(nid);
+          if (ra !== rb) parent[rb] = ra;
+        });
+      });
+      var groupCount = {}, picked = [], heldBack = 0;
+      pool.forEach(function(m){
+        if (renderedMediaIds[m.id]) return; /* no repeats: a title renders at most once */
+        if (picked.length >= 12) return;
+        var root = find(m.id);
+        if ((groupCount[root] || 0) >= 2){ heldBack++; return; }
+        groupCount[root] = (groupCount[root] || 0) + 1;
+        picked.push(m);
+      });
+      return { picked: picked, heldBack: heldBack };
+    }
+    return (async function(){
+      var pool = [], total = 0, sel = { picked: [], heldBack: 0 };
+      var page = 1;
+      while (page <= 3){
+        var data = await anilist(ANIME_SEARCH_Q, { search: q, page: page });
+        var pg = (data && data.Page) || {};
+        var list = pg.media || [];
+        total += list.length;
+        list.forEach(function(m){ if (m && m.id != null) pool.push(m); });
+        sel = selectFromPool(pool);
+        if (sel.picked.length >= 12) break;
+        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
+        page++;
+        if (page <= 3) await sleep(200); /* polite pacing between pages */
+      }
+      if (!total){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.'; }
+      if (!sel.picked.length){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.'; }
+      sel.picked.forEach(function(m){
         renderedMediaIds[m.id] = true;
         resEl.appendChild(animeCard(m));
-        shown++;
       });
-      if (!shown){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.'; }
-      return shown + (shown === 1 ? ' result' : ' results') + ' from AniList.';
+      renderDeeperStrip(q, sel.picked[0]);
+      var summary = sel.picked.length + (sel.picked.length === 1 ? ' result' : ' results') + ' from AniList.';
+      if (sel.heldBack) summary += ' Spread across franchises — at most 2 entries per franchise are shown, so ' + sel.heldBack + (sel.heldBack === 1 ? ' further match was' : ' further matches were') + ' held back.';
+      return summary;
+    })();
+  }
+
+  /* ── “Go deeper” strip (Hub v46) ─────────────────
+     Rendered under Anime search results only, built from the
+     actual query and the actual top rendered result. Both
+     buttons run the existing flows: the first re-runs the
+     search against the Characters source with the same words
+     (where “Find alike” gives similar characters and their
+     shows); the second runs the top result's own “More like
+     this” recommendation lookup. With no top result, the
+     strip does not render. */
+  function renderDeeperStrip(q, top){
+    if (!deeperEl) return;
+    deeperEl.innerHTML = '';
+    deeperEl.classList.remove('open');
+    if (!top) return;
+    deeperEl.appendChild(el('span', 'dl', 'Go deeper'));
+    var b1 = el('button', 'btn ghost', 'Characters named ‘' + q + '’');
+    b1.type = 'button';
+    b1.addEventListener('click', function(){
+      qEl.value = q;
+      srcEl.value = 'characters';
+      runSearch();
     });
+    deeperEl.appendChild(b1);
+    var b2 = el('button', 'btn ghost', 'Shows like ' + titleOf(top));
+    b2.type = 'button';
+    b2.addEventListener('click', function(){ runMoreLikeThis(top); });
+    deeperEl.appendChild(b2);
+    deeperEl.appendChild(el('p', 'dnote', 'Looking for a character, or for other shows like this one? The first button searches characters with the same words — use “Find alike” on a character there for similar characters and their shows. The second runs this top result’s own recommendation lookup.'));
+    deeperEl.classList.add('open');
   }
 
   /* ── “More like this” — the title's own AniList recommendations ── */
@@ -3822,6 +3973,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     lastSearch = { q: q, source: source };
     detEl.innerHTML = '';
     resEl.innerHTML = '';
+    if (deeperEl){ deeperEl.innerHTML = ''; deeperEl.classList.remove('open'); }
     renderedMediaIds = {};
     renderedCharIds = {};
     clearError();
@@ -3843,6 +3995,276 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       });
     }).then(function(){ goBtn.disabled = false; });
   }
+  /* ── For You — based on your taste (Hub v46) ─────
+     The public page's own taste-based recommendations. The
+     visitor builds two lists — Favourites (at most 10) and
+     Watched (at most 30) — held only in this browser's own
+     storage on this device; nothing is uploaded or shared.
+     On load both lists are restored from that storage and
+     the rail is rebuilt. Whenever Favourites (or Watched)
+     changes, the rail rebuilds: for each Favourite the
+     source's own recommendation data for that title is
+     fetched (the same REC_Q lookup “More like this” uses),
+     sequenced with the same polite pacing as the rest of
+     this tab. A candidate's score is how many Favourites
+     recommend it; ties are broken by the summed
+     recommendation rating the source returns for it.
+     Anything in Favourites, anything in Watched, and
+     anything already rendered elsewhere on this tab is
+     excluded; the top 12 render as standard anime cards,
+     each with a Why line in the exact form
+     “Because you like: X, Y” naming the Favourite(s) that
+     led to it. If storage is unavailable (for example a
+     private browsing window), the section still works for
+     the visit and says plainly that picks will not be
+     remembered on this device. No picks, defaults, or
+     sample recommendations are ever fabricated. */
+  var fyForm = document.getElementById('fy-form');
+  var fyQ = document.getElementById('fy-q'),
+      fyGo = document.getElementById('fy-go'),
+      fyStatus = document.getElementById('fy-status'),
+      fyErr = document.getElementById('fy-error'),
+      fyResults = document.getElementById('fy-results'),
+      fyMsg = document.getElementById('fy-msg'),
+      fyFavsEl = document.getElementById('fy-favs'),
+      fyWatchedEl = document.getElementById('fy-watched'),
+      fyFavsCount = document.getElementById('fy-favs-count'),
+      fyWatchedCount = document.getElementById('fy-watched-count'),
+      fyFavsEmpty = document.getElementById('fy-favs-empty'),
+      fyWatchedEmpty = document.getElementById('fy-watched-empty'),
+      fyRecStatus = document.getElementById('fy-rec-status'),
+      fyRecErr = document.getElementById('fy-rec-error'),
+      fyRecs = document.getElementById('fy-recs'),
+      fyClearBtn = document.getElementById('fy-clear'),
+      fyStorageNote = document.getElementById('fy-storage-note');
+  var FY_FAV_CAP = 10, FY_WATCH_CAP = 30;
+  var FY_FAV_KEY = 'bw-foryou-favourites', FY_WATCH_KEY = 'bw-foryou-watched';
+  var fyFavs = [], fyWatched = [], fyLastResults = [], fyOwnIds = [], fySeq = 0;
+  var fyStorageOk = true;
+  try {
+    localStorage.setItem('bw-foryou-probe', '1');
+    localStorage.removeItem('bw-foryou-probe');
+  } catch (e) { fyStorageOk = false; }
+  function fyShowStorageNote(){ if (fyStorageNote) fyStorageNote.style.display = ''; }
+  function fyStoreLoad(key, cap){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      arr.forEach(function(p){
+        if (p && p.id != null && p.title) out.push({ id: p.id, title: String(p.title), cover: p.cover ? String(p.cover) : null });
+      });
+      return out.slice(0, cap);
+    } catch (e) { fyStorageOk = false; return []; }
+  }
+  function fyStoreSave(){
+    if (!fyStorageOk) return;
+    try {
+      localStorage.setItem(FY_FAV_KEY, JSON.stringify(fyFavs));
+      localStorage.setItem(FY_WATCH_KEY, JSON.stringify(fyWatched));
+    } catch (e) { fyStorageOk = false; fyShowStorageNote(); }
+  }
+  function fyHas(list, id){
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return true;
+    return false;
+  }
+  function fySetMsg(t){ if (fyMsg) fyMsg.textContent = t || ''; }
+  function fyChip(pick, which){
+    var chip = el('span', 'fy-chip');
+    if (pick.cover){
+      var img = document.createElement('img');
+      img.src = pick.cover; img.alt = ''; img.loading = 'lazy';
+      chip.appendChild(img);
+    }
+    chip.appendChild(el('span', 'ct', pick.title));
+    var x = el('button', null, '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Remove ' + pick.title + (which === 'fav' ? ' from Favourites' : ' from Watched'));
+    x.addEventListener('click', function(){ fyRemove(which, pick.id); });
+    chip.appendChild(x);
+    return chip;
+  }
+  function fyRenderLists(){
+    fyFavsEl.innerHTML = '';
+    fyFavs.forEach(function(p){ fyFavsEl.appendChild(fyChip(p, 'fav')); });
+    fyFavsEmpty.style.display = fyFavs.length ? 'none' : '';
+    fyFavsCount.textContent = fyFavs.length + ' / ' + FY_FAV_CAP;
+    fyWatchedEl.innerHTML = '';
+    fyWatched.forEach(function(p){ fyWatchedEl.appendChild(fyChip(p, 'watched')); });
+    fyWatchedEmpty.style.display = fyWatched.length ? 'none' : '';
+    fyWatchedCount.textContent = fyWatched.length + ' / ' + FY_WATCH_CAP;
+  }
+  function fyRenderSearchResults(){
+    fyResults.innerHTML = '';
+    fyLastResults.forEach(function(m){
+      var card = el('div', 'ent-card');
+      if (m.coverImage && m.coverImage.large){
+        var img = document.createElement('img');
+        img.className = 'cover'; img.src = m.coverImage.large;
+        img.alt = 'Cover artwork for ' + titleOf(m); img.loading = 'lazy';
+        card.appendChild(img);
+      } else {
+        card.appendChild(placeholder('book'));
+      }
+      var b = el('div', 'eb');
+      b.appendChild(el('div', 'et2', titleOf(m)));
+      var meta = [];
+      if (m.format) meta.push(fmtLabel(m.format));
+      var sl = seasonLabel(m); if (sl) meta.push(sl);
+      if (typeof m.favourites === 'number') meta.push(m.favourites.toLocaleString('en-US') + ' favourites');
+      if (meta.length) b.appendChild(el('div', 'em', meta.join(' · ')));
+      b.appendChild(el('div', 'em', adultLabel(m)));
+      var wr = watchRow(m); if (wr) b.appendChild(wr);
+      var addRow = el('div', 'fy-addrow');
+      var inFav = fyHas(fyFavs, m.id), inWatched = fyHas(fyWatched, m.id);
+      var bf = el('button', 'fy-add', inFav ? 'In Favourites' : '+ Favourite');
+      bf.type = 'button';
+      if (inFav) bf.disabled = true;
+      bf.addEventListener('click', function(){ fyAdd('fav', m); });
+      addRow.appendChild(bf);
+      var bw = el('button', 'fy-add', inWatched ? 'In Watched' : '+ Watched');
+      bw.type = 'button';
+      if (inWatched) bw.disabled = true;
+      bw.addEventListener('click', function(){ fyAdd('watched', m); });
+      addRow.appendChild(bw);
+      var row = el('div', 'btnrow');
+      row.appendChild(addRow);
+      b.appendChild(row);
+      card.appendChild(b);
+      fyResults.appendChild(card);
+    });
+  }
+  function fyAdd(which, m){
+    var list = which === 'fav' ? fyFavs : fyWatched;
+    var cap = which === 'fav' ? FY_FAV_CAP : FY_WATCH_CAP;
+    var label = which === 'fav' ? 'Favourites' : 'Watched';
+    if (fyHas(list, m.id)){ fySetMsg('“' + titleOf(m) + '” is already in your ' + label + '.'); return; }
+    if (list.length >= cap){
+      fySetMsg(label + ' is full — it holds at most ' + cap + ' shows. Remove one to add another.');
+      return;
+    }
+    list.push({ id: m.id, title: titleOf(m), cover: (m.coverImage && m.coverImage.large) || null });
+    fyStoreSave();
+    fyRenderLists();
+    fyRenderSearchResults();
+    fySetMsg('Added “' + titleOf(m) + '” to your ' + label + '.');
+    fyRebuild();
+  }
+  function fyRemove(which, id){
+    if (which === 'fav') fyFavs = fyFavs.filter(function(p){ return p.id !== id; });
+    else fyWatched = fyWatched.filter(function(p){ return p.id !== id; });
+    fyStoreSave();
+    fyRenderLists();
+    fyRenderSearchResults();
+    fySetMsg('');
+    fyRebuild();
+  }
+  function fySearch(){
+    var q = fyQ.value.trim();
+    if (!q){ fyStatus.textContent = 'Type a show name to search for first.'; fyQ.focus(); return; }
+    fyErr.innerHTML = '';
+    fyResults.innerHTML = '';
+    fyGo.disabled = true;
+    fyStatus.textContent = 'Searching AniList…';
+    anilist(ANIME_SEARCH_Q, { search: q, page: 1 }).then(function(data){
+      var list = (data && data.Page && data.Page.media) || [];
+      fyLastResults = list;
+      if (!list.length){
+        fyResults.appendChild(emptyNote('AniList returned no anime for “' + q + '”.'));
+        fyStatus.textContent = 'No results from AniList.';
+        return;
+      }
+      fyRenderSearchResults();
+      fyStatus.textContent = list.length + (list.length === 1 ? ' result' : ' results') + ' from AniList. Add the ones you love as Favourites and the ones you have seen as Watched.';
+    }).catch(function(e){
+      fyStatus.textContent = '';
+      var box = errorBox((e && e.message) || 'The search could not be completed.', function(){ fySearch(); });
+      fyErr.appendChild(box);
+    }).then(function(){ fyGo.disabled = false; });
+  }
+  function fyRebuild(){
+    var seq = ++fySeq;
+    fyRecErr.innerHTML = '';
+    fyRecs.innerHTML = '';
+    fyOwnIds.forEach(function(id){ delete renderedMediaIds[id]; });
+    fyOwnIds = [];
+    if (!fyFavs.length){
+      fyRecStatus.textContent = 'Search for a show you love above, tap + Favourite, and recommendations appear here.';
+      return;
+    }
+    fyRecStatus.textContent = 'Building your recommendations from AniList…';
+    (async function(){
+      var cand = {};
+      var failed = 0;
+      for (var i = 0; i < fyFavs.length; i++){
+        if (seq !== fySeq) return;
+        var fav = fyFavs[i];
+        fyRecStatus.textContent = 'Building your recommendations — favourite ' + (i + 1) + ' of ' + fyFavs.length + '…';
+        try {
+          var data = await anilist(REC_Q, { id: fav.id });
+          var nodes = (data && data.Media && data.Media.recommendations && data.Media.recommendations.nodes) || [];
+          nodes.forEach(function(n){
+            var rec = n && n.mediaRecommendation;
+            if (!rec || rec.id == null) return;
+            var c = cand[rec.id];
+            if (!c){ c = cand[rec.id] = { media: rec, count: 0, weight: 0, sources: [] }; }
+            c.count++;
+            if (typeof n.rating === 'number') c.weight += n.rating;
+            if (c.sources.indexOf(fav.title) === -1) c.sources.push(fav.title);
+          });
+        } catch (e) { failed++; }
+        if (i < fyFavs.length - 1) await sleep(200); /* polite pacing, same as the rest of this tab */
+      }
+      if (seq !== fySeq) return;
+      if (failed && failed === fyFavs.length){
+        fyRecStatus.textContent = '';
+        fyRecErr.appendChild(errorBox('AniList could not be reached from this browser, so no recommendations could be built. On editions whose hosting blocks outbound calls this is the expected state — the same limit the rails above show. Nothing was filled in; retry when the connection allows it.', function(){ fyRebuild(); }));
+        return;
+      }
+      var favIds = {}, watchedIds = {};
+      fyFavs.forEach(function(p){ favIds[p.id] = true; });
+      fyWatched.forEach(function(p){ watchedIds[p.id] = true; });
+      var list = Object.keys(cand).map(function(k){ return cand[k]; }).filter(function(c){
+        return !favIds[c.media.id] && !watchedIds[c.media.id] && !renderedMediaIds[c.media.id];
+      });
+      list.sort(function(a, b){ return (b.count - a.count) || (b.weight - a.weight); });
+      list = list.slice(0, 12);
+      if (!list.length){
+        fyRecStatus.textContent = 'No recommendations came back for these picks.';
+        return;
+      }
+      list.forEach(function(c){
+        renderedMediaIds[c.media.id] = true;
+        fyOwnIds.push(c.media.id);
+        var why = el('div', 'fy-why');
+        why.appendChild(el('b', null, 'Because you like: '));
+        why.appendChild(document.createTextNode(c.sources.join(', ')));
+        fyRecs.appendChild(animeCard(c.media, why));
+      });
+      var msg = list.length + (list.length === 1 ? ' recommendation' : ' recommendations') + ' from AniList, ranked by how many of your favourites point to them.';
+      if (failed) msg += ' ' + failed + (failed === 1 ? ' favourite' : ' favourites') + ' could not be loaded, so these picks come from the rest.';
+      fyRecStatus.textContent = msg;
+    })();
+  }
+  if (fyForm){
+    fyFavs = fyStoreLoad(FY_FAV_KEY, FY_FAV_CAP);
+    fyWatched = fyStoreLoad(FY_WATCH_KEY, FY_WATCH_CAP);
+    if (!fyStorageOk) fyShowStorageNote();
+    fyRenderLists();
+    fyForm.addEventListener('submit', function(ev){ ev.preventDefault(); fySearch(); });
+    if (fyClearBtn) fyClearBtn.addEventListener('click', function(){
+      fyFavs = []; fyWatched = [];
+      fyStoreSave();
+      fyRenderLists();
+      fyRenderSearchResults();
+      fySetMsg('Cleared — your favourites, your watched list, and your recommendations are gone.');
+      fyRebuild();
+    });
+    if (fyFavs.length) fyRebuild();
+  }
+
   /* ── Discover rails (Hub v40; Classics and Hidden Gems
      rebuilt on client-side filtering in Hub v41) ─────
      Browsable rails that load on their own the first time the

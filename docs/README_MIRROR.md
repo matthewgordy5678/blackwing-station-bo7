@@ -1,65 +1,75 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v45**,
-exported from the Muse Space on **2026-12-20**. This replaces the Hub v42
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v46**,
+exported from the Muse Space on **2026-12-20**. This replaces the Hub v45
 mirror package.
 
 **GitHub Pages is already enabled and live for this mirror** — the package
 contents were uploaded to the repo's `docs/` folder on `main` and Pages was
-switched on at the v38 upload, and refreshed again at v39, v40, v41 and v42.
-This package simply refreshes the page content to Hub v45: replace the files
-in `docs/` with the contents of this package and commit, and Pages redeploys
-automatically. The hub stays live at:
+switched on at the v38 upload, and refreshed again at v39, v40, v41, v42
+and v45. This package simply refreshes the page content to Hub v46: replace
+the files in `docs/` with the contents of this package and commit, and
+Pages redeploys automatically. The hub stays live at:
 
 **https://matthewgordy5678.github.io/blackwing-station-bo7/**
 
 The main hub link is served by Muse and asks visitors to sign in with a Muse
 account. This mirror exists so anyone — testers, community members, people
 following a link from Discord — can open the same public page **without any
-account**. It is also the edition where the Entertainment tab's live search
-and discovery rails actually run — see "What works" below.
+account**. It is also the edition where the Entertainment tab's live search,
+discovery rails and For You recommendations actually run — see "What works"
+below.
 
-## What is new since Hub v42
+## What is new in Hub v46
 
-- **Hub v45 — the Community tab is completed.** Six sections were added to
-  the Community tab, finishing the public community surface:
-  - **Frequently Asked Questions** — what the project is, what a visitor
-    needs to run it, and where updates appear.
-  - **Compatibility** — the supported game/launcher combination and PC
-    notes, stated as verified.
-  - **Installation** — the real supported install route for the public
-    packages, in order.
-  - **Known Issues** — the honest public list (including the Survival
-    S1/S2 counters, the Kino consolidation still owed, Nacht not ready,
-    and native loading still RED), each with its current status.
-  - **Community Credits** — credited by role, per the hub's cleaning rules.
-  - **Bug Reports & Tester Applications** — wired to the project's real
-    issue tracker on GitHub
-    (https://github.com/matthewgordy5678/blackwing-station-bo7/issues),
-    with the controlled-beta route for tester applications.
-- **Hub v44 — Hidden Gems franchise spread now follows season chains**
-  (shipped inside this v45 package). Hub v42's spread check only skipped a
-  candidate directly linked to an already-rendered title; live verification
-  of v42 showed one franchise still taking 5 of the rail's 12 slots,
-  because franchise seasons chain — a later season links to the season
-  before it, which may never have rendered. The rail now keeps a **family
-  set**: when a title renders, its own ID and the IDs of everything the
-  source links to it as a prequel, sequel, parent, or side story enter the
-  set, and any later candidate whose own ID is in the set — or that links
-  into it — is skipped, so the spread follows the chain transitively. The
-  rail's printed definition and its score/favourites criteria are
-  unchanged, backfill paging still runs to 12 spread titles or the page
-  budget, the count still states what actually rendered, and a skipped
-  candidate is not marked as shown, so it can still appear in another rail.
+- **For You — based on your taste.** The Entertainment tab gains a
+  recommendation section built from the visitor's own taste. A visitor
+  builds a small taste profile — shows they love (**Favourites**) and shows
+  they have already seen (**Watched**) — using the section's own search,
+  with small "+ Favourite" and "+ Watched" buttons on each result. The
+  profile is stored **only in the visitor's own browser** (local storage on
+  their device): nothing is uploaded, shared, or visible to anyone else,
+  and a "Clear everything" button wipes it in one tap. Recommendations are
+  aggregated from the source's own recommendation data across **all** of
+  the visitor's Favourites — a candidate ranks by how many Favourites point
+  to it — and anything in Favourites, anything in Watched, and anything
+  already on screen is excluded. Each of the top 12 renders as a standard
+  anime card (cover, format, season/year, favourites count, the source's
+  adult-flag label, and the where-to-watch row from the source's own
+  links) plus a Why line in the form **"Because you like: X, Y"**, naming
+  the Favourite or Favourites that led to it. Caps are honest (at most 10
+  Favourites and 30 Watched, stated in place), and if the browser will not
+  store anything (private mode, storage disabled) the section still works
+  for the session and says the picks will not be remembered on that
+  device. The Owner's full version — seeded from the private library,
+  ratings and history across all media kinds — stays in the Owner's local
+  hub only; this public version holds no one's data but the visitor's own,
+  on their own device.
+- **Anime search results now spread across franchises.** Searching a
+  character or series name in the Anime search used to return mostly that
+  franchise's own entries — specials and films of the same series. Results
+  now spread: using the source's own relation links (prequel, sequel,
+  parent, and side story), **at most 2 entries per franchise** are shown,
+  backfilled from deeper result pages (up to 3 pages), and the count
+  states what actually rendered — nothing is invented.
+- **A "go deeper" strip under the Anime results.** Two real routes built
+  from the actual search: **"Characters named '…'"**, which runs the
+  character search with the same words, and a shows-like route built from
+  the top result, which opens that result's "More like this"
+  recommendations.
 
-Everything from v42 and earlier carries over unchanged: Builds & Packages
-serving the current re-cut owner packages (repaired hub v10 and Termux v2
-as real downloads, the Windows beta v2 cut as an archive-only listing),
-Classics and Hidden Gems running on client-side filtering over plain
-queries (Hub v41's fix for the source's HTTP 400 rejections), the Discover
-section's 17 browsable rails loading live in the visitor's browser from
-the same keyless sources as search — AniList for anime, manga and
-characters, Open Library for books:
+Everything from v45 and earlier carries over unchanged: the completed
+Community tab (FAQ, Compatibility, Installation, Known Issues, Community
+Credits, and Bug Reports & Tester Applications with its working link to
+the project's GitHub issue tracker), Hub v44's transitive family-set
+franchise spread in the Hidden Gems rail, Builds & Packages serving the
+current re-cut owner packages (repaired hub v10 and Termux v2 as real
+downloads, the Windows beta v2 cut as an archive-only listing), Classics
+and Hidden Gems running on client-side filtering over plain queries (Hub
+v41's fix for the source's HTTP 400 rejections), the Discover section's 17
+browsable rails loading live in the visitor's browser from the same
+keyless sources as search — AniList for anime, manga and characters, Open
+Library for books:
 
 - Trending Now, Popular This Season, All-Time Favourites, Coming Next
   Season, and Top Anime Movies
@@ -77,7 +87,7 @@ the whole Discover section, and music stays search-only because its source
 over: the edition-aware search-status line, where-to-watch links on anime
 cards from AniList's own streaming data, and de-duplicated search results
 and recommendations. **The download set is byte-for-byte identical to the
-v42 mirror's** — all 22 files, including
+v45 mirror's** — all 22 files, including
 `blackwing_hub_repaired_2026-12-20_v10.zip` and
 `blackwing_hub_termux_2026-12-20_v2.zip`.
 
@@ -92,19 +102,19 @@ v42 mirror's** — all 22 files, including
 
 ### Why the page is split into files
 
-The Muse export is a single 116,049,770-byte HTML file because it embeds its
+The Muse export is a single 116,077,369-byte HTML file because it embeds its
 downloads inside the page as base64 data. GitHub rejects any single file over
 100 MB, so that file cannot be pushed to GitHub at all. For this mirror, the
 22 embedded downloads were extracted back into real files (78,099,458 bytes
 total) and the page's links rewritten to point at them. **Every extracted file
 was verified by SHA-256 and size against the hash and size printed on the hub
-page itself** — all 22 match, and the set is identical to the v42 mirror's
+page itself** — all 22 match, and the set is identical to the v45 mirror's
 download set (0 added, 0 removed, 0 changed). Apart from those 22 links, the
 page is the untouched export. Four small source downloads in the Tools tab
-(~573 KB total) stay embedded in the page, exactly as exported — they work
-from any host as-is.
+(572,879 bytes total) stay embedded in the page, exactly as exported — they
+work from any host as-is.
 
-Result: `index.html` is 11,917,279 bytes, and every file in this package is
+Result: `index.html` is 11,944,878 bytes, and every file in this package is
 under 25 MB (the largest is 19,426,233 bytes), so each one can be uploaded
 through the GitHub web interface as well as by git.
 
@@ -130,19 +140,21 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
   Community tab (FAQ, Compatibility, Installation, Known Issues, Community
   Credits, and Bug Reports & Tester Applications, with its working link to
   the project's GitHub issue tracker).
-- **The Entertainment tab's live search, Character Match, and all 17
-  Discover rails.** Search and the rails run in the visitor's browser against
-  the same free, keyless sources the hub uses — AniList for anime, manga and
-  characters (including "More like this", "Find alike", and where-to-watch
-  links), Open Library for books, MusicBrainz for music. On the Muse-hosted
-  edition these calls are blocked by the hosting itself: every source fails
-  with "Failed to fetch" in the browser, even the sources that openly allow
-  browser calls. GitHub Pages is plain static hosting and carries no such
-  restriction, so search and the rails run here. (They still need an internet
-  connection, and the sources' own rate limits apply — MusicBrainz lookups
-  are spaced about a second apart, as that source asks.) The edition-status
-  line at the top of the search surface reports this state honestly on
-  whichever edition serves the page.
+- **The Entertainment tab's live search, Character Match, For You
+  recommendations, and all 17 Discover rails.** Search, For You and the
+  rails run in the visitor's browser against the same free, keyless sources
+  the hub uses — AniList for anime, manga and characters (including "More
+  like this", "Find alike", and where-to-watch links), Open Library for
+  books, MusicBrainz for music. On the Muse-hosted edition these calls are
+  blocked by the hosting itself: every source fails with "Failed to fetch"
+  in the browser, even the sources that openly allow browser calls. GitHub
+  Pages is plain static hosting and carries no such restriction, so search
+  and the rails run here. (They still need an internet connection, and the
+  sources' own rate limits apply — MusicBrainz lookups are spaced about a
+  second apart, as that source asks.) The edition-status line at the top of
+  the search surface reports this state honestly on whichever edition serves
+  the page. For You's taste profile never leaves the visitor's browser, on
+  either edition.
 - **All downloads.** The 22 files in `downloads/` plus the 4 tool-source
   downloads still embedded in the page. If a download ever fails, check the
   file's SHA-256 against `SHA256SUMS.txt`.
