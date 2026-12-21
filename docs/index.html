@@ -465,6 +465,14 @@
   .ent-searchbar{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .ent-searchbar input{ flex:1 1 200px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; min-height:2.6rem; }
   .ent-searchbar select{ padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; min-height:2.6rem; }
+
+  /* ── Anime search controls (Hub v49) ─────────── */
+  .ent-controls{ display:flex; flex-wrap:wrap; gap:10px 20px; align-items:flex-end; margin-top:12px; }
+  .ent-ctl{ display:flex; flex-direction:column; gap:4px; }
+  .ent-ctl > label{ font-weight:600; font-size:.92rem; }
+  .ent-ctl select{ padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; min-height:2.6rem; }
+  .ent-ctl.ent-check{ flex-direction:row; align-items:center; gap:8px; font-weight:600; font-size:.95rem; min-height:2.6rem; cursor:pointer; padding-bottom:2px; }
+  .ent-ctl.ent-check input{ width:20px; height:20px; min-height:20px; accent-color:var(--accent); flex:none; margin:0; }
   .ent-status{ margin-top:10px; font-size:.95rem; min-height:1.4em; }
   .ent-err{ background:var(--bad-bg); border:1px solid var(--bad); border-radius:8px; padding:12px 14px; margin-top:12px; }
   .ent-err .ee-t{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1.05rem; text-transform:uppercase; letter-spacing:.04em; }
@@ -546,7 +554,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v48</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v49</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -557,7 +565,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v48</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s Live Search gains an Everything mode: one query runs across all five sources &mdash; Anime, Manga, Characters, Books, and Music &mdash; with results grouped by kind, the real totals stated at the top, an honest line for any kind with no matches, and each kind able to fail on its own without sinking the rest. The dedicated per-kind modes work exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v49</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s dedicated Anime search gains three real controls: a Sort select (Source order, Top scored, Most favourited, Newest first), a Format filter (All formats, TV, Movie, OVA, Special), and a Hide adult toggle &mdash; each one a real parameter on the source query itself, with the result count line naming the active choices, and the hide-adult choice remembered only in the visitor&rsquo;s own browser. The other search modes work exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -594,7 +602,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v48</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v49</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -812,6 +820,31 @@
         </select>
         <button class="btn" type="submit" id="ent-go">Search</button>
       </form>
+      <div class="ent-controls" id="ent-anime-controls">
+        <div class="ent-ctl">
+          <label for="ent-sort">Sort</label>
+          <select id="ent-sort">
+            <option value="source" selected>Source order</option>
+            <option value="score">Top scored</option>
+            <option value="favourites">Most favourited</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </div>
+        <div class="ent-ctl">
+          <label for="ent-format">Format</label>
+          <select id="ent-format">
+            <option value="" selected>All formats</option>
+            <option value="TV">TV</option>
+            <option value="MOVIE">Movie</option>
+            <option value="OVA">OVA</option>
+            <option value="SPECIAL">Special</option>
+          </select>
+        </div>
+        <label class="ent-ctl ent-check" for="ent-hide-adult">
+          <input type="checkbox" id="ent-hide-adult" />
+          <span>Hide adult titles</span>
+        </label>
+      </div>
       <p class="ent-status" id="ent-status" aria-live="polite"></p>
       <div id="ent-error"></div>
       <div class="ent-results" id="ent-results"></div>
@@ -1048,8 +1081,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v48</div>
-          <div class="next">Next: <b>Hub v49</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v49</div>
+          <div class="next">Next: <b>Hub v50</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1098,7 +1131,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v49</option>
+            <option>Hub v50</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -2097,7 +2130,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v48 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v49 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -2148,7 +2181,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v48", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v49", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Search controls: sort, format, and an adult filter",
+    body:"The Entertainment tab's dedicated Anime search gains three real controls. This is the second item of the Owner's search-completeness push.\n\nA compact controls row now sits with the Anime search, visible when Anime mode is selected. Every control changes the query sent to the source itself — nothing is hidden or re-ordered in the browser after the fact.\n\nSort — a select with four orders: “Source order”, the source's own relevance order, which stays the default and is unchanged; “Top scored”, sent as the source's score-descending sort; “Most favourited”, sent as favourites descending; and “Newest first”, sent as start date descending. Changing the sort re-runs the current query with the new order. The franchise spread still applies on top of it — at most 2 entries per franchise, backfilled from deeper pages — and the result count line names the active sort in plain words.\n\nFormat — a select with All formats (the default), TV, Movie, OVA, and Special, sent as the query's own format parameter, so a filtered search pages deeper for matches of that format under the same spread and backfill rules instead of hiding other formats already on screen. The count line names the active format too.\n\nHide adult — a toggle, off by default, so the current behaviour is unchanged until a visitor turns it on. While it is on, the query carries the source's adult-exclusion parameter, so adult-flagged titles are not returned at all, and the count line notes “adult titles hidden”. The choice is remembered only in the visitor's own browser, on their own device — the same storage approach as the For You picks — so it survives a reload there; nothing is sent anywhere.\n\nAll three controls re-run the current query when changed, if a query exists; with no query yet, they simply set the state for the next search. They are native select and checkbox elements with visible labels, reachable by keyboard, styled to match the tab. The other modes are unchanged: Characters, Books, and Music work exactly as before, and Everything keeps its plain rendering — these controls belong to the dedicated Anime mode only.\n\nStill to come in the search-completeness push, and not claimed shipped here: load-more, main-entry ranking, recent searches, and rate-limit resilience." },
+  { tag:"HUB v48", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Search everything at once",
     body:"The Entertainment tab's Live Search gains a fifth mode: Everything. This is the first item of the Owner's search-completeness push.\n\nOne query in Everything mode runs against all five of the tab's sources — Anime, Manga, Characters, Books, and Music — reusing each kind's existing lookup and card rendering. The five lookups run one after another with small delays between them, the same polite pacing the rest of the tab uses, rather than all at once. Results render grouped by kind, in that order — Anime, Manga, Characters, Books, Music — under their own headings, with up to 6 results in each group. A summary line at the top states what actually rendered, in the form “Everything for '…': Anime 6 · Manga 2 · Characters 6 · Books 0 · Music 3”, counting the cards in each group.\n\nThe honesty rules hold per kind. A kind with no matches shows a one-line “No … matches.” under its heading — it is never dropped silently and never padded. A kind whose lookup fails shows that kind's own error state, rendered through the tab's shared error path — so the mirror-edition pointer line applies there on editions where it applies — with its own Retry that re-runs only that kind, while the other kinds still render: one source failing does not fail the whole search.\n\nEverything is not the default: the search still opens on Anime, and Everything is one tap on the same source selector as the other modes. In Everything mode the Anime group uses the plain result cards, without the franchise spread and without the “go deeper” strip — those belong to the dedicated Anime mode — and Manga cards carry no where-to-watch row and no “More like this”, exactly as the manga rail renders them. The dedicated per-kind modes are unchanged: Anime keeps its franchise spread and its go-deeper strip, Characters keeps “Find alike”, and Books and Music work exactly as before.\n\nThe remaining items of the search-completeness push follow in later versions: result controls, load-more, main-entry ranking, recent searches, and rate-limit resilience. Manga as a dedicated mode is already covered by this grouping. Nothing beyond the Everything mode is claimed shipped in this version." },
   { tag:"HUB v47", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2386,7 +2422,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v49<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v50<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2535,6 +2571,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Search controls: sort, format, and an adult filter: the dedicated Anime search gains a controls row — a Sort select (Source order by default, Top scored, Most favourited, Newest first), a Format filter (All formats, TV, Movie, OVA, Special), and a Hide adult toggle, off by default. Each control is a real parameter on the source query — the sort order, the format, and adult exclusion are sent to the source, never faked in the browser — changing one re-runs the current query, the franchise spread still applies under a non-default sort, and the result count line names the active choices, noting “adult titles hidden” while the toggle is on. The hide-adult choice is kept only in the visitor's own browser, the same storage approach as the For You picks. The other modes, including Everything's plain rendering, are unchanged. Second item of the Owner's search-completeness push; load-more, main-entry ranking, recent searches, and rate-limit resilience are still to come.",
+    status:["ok","APPLIED"], landed:"Hub v49" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Search everything at once: the Entertainment Live Search gains an Everything mode — one query runs across all five sources (Anime, Manga, Characters, Books, Music) in sequence with small delays between lookups, results grouped by kind with up to 6 per group, a summary line stating the real per-kind totals, a “No … matches.” line for any kind with none, and a per-kind error state through the shared error path so one failing source does not sink the rest. Anime in Everything mode uses the plain cards without the franchise spread or the go-deeper strip, and Manga cards match the manga rail — no where-to-watch row and no “More like this”. The dedicated per-kind modes are unchanged. First item of the Owner's search-completeness push.",
     status:["ok","APPLIED"], landed:"Hub v48" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Error states now point to the working edition: from live use, a For You search on this hosted edition failed the way outbound calls on this hosting do, and the error named no place where the feature works. The Entertainment error states — Live Search, each Discover rail, For You, and the character alike lookups, all rendering through the tab's shared error paths — now append one line on this hosted edition only, pointing to the no-login mirror edition where live features run; the line is built in one shared place, never appears on the mirror itself, and Retry behaviour is unchanged. Nothing else changed.",
@@ -3369,6 +3407,68 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   var renderedMediaIds = {};
   var renderedCharIds = {};
 
+  /* ── Anime search controls (Hub v49) ─────────────
+     A compact row on the dedicated Anime search only: a Sort
+     select, a Format select, and a Hide adult checkbox. Every
+     control is a real parameter on the AniList query the
+     dedicated search sends (see ANIME_CTRL_Q) — nothing is
+     hidden or re-ordered in the browser after the fact.
+     Changing any control re-runs the current Anime query if
+     one exists; with no query yet it simply sets the state
+     for the next search. The Hide adult choice is kept only
+     in this browser's own storage, the same approach as the
+     For You picks: it survives a reload on this device and
+     nothing is sent anywhere. */
+  var ctlRow = document.getElementById('ent-anime-controls'),
+      sortEl = document.getElementById('ent-sort'),
+      formatEl = document.getElementById('ent-format'),
+      hideAdultEl = document.getElementById('ent-hide-adult');
+  var ANIME_SORTS = {
+    source:     { api: 'SEARCH_MATCH',    label: 'Source order' },
+    score:      { api: 'SCORE_DESC',      label: 'Top scored' },
+    favourites: { api: 'FAVOURITES_DESC', label: 'Most favourited' },
+    newest:     { api: 'START_DATE_DESC', label: 'Newest first' }
+  };
+  var ANIME_FORMAT_LABELS = { '': 'All formats', TV: 'TV', MOVIE: 'Movie', OVA: 'OVA', SPECIAL: 'Special' };
+  var HIDE_ADULT_KEY = 'bw-anime-hide-adult';
+  function animeSortKey(){ return (sortEl && ANIME_SORTS[sortEl.value]) ? sortEl.value : 'source'; }
+  function animeFormatVal(){ return formatEl ? formatEl.value : ''; }
+  function animeHideAdult(){ return !!(hideAdultEl && hideAdultEl.checked); }
+  /* The count-line note naming the active choices, appended to
+     the dedicated Anime search's result count: the sort in plain
+     words, the format, and the exact words “adult titles hidden”
+     while the toggle is on. Empty when everything is default. */
+  function animeControlsNote(){
+    var parts = [];
+    var sk = animeSortKey();
+    if (sk !== 'source') parts.push('sorted by: ' + ANIME_SORTS[sk].label);
+    var fv = animeFormatVal();
+    if (fv) parts.push('format: ' + (ANIME_FORMAT_LABELS[fv] || fv));
+    if (animeHideAdult()) parts.push('adult titles hidden');
+    return parts.length ? ' (' + parts.join(' · ') + ')' : '';
+  }
+  function syncAnimeControls(){
+    if (ctlRow) ctlRow.style.display = (srcEl.value === 'anime') ? '' : 'none';
+  }
+  function persistHideAdult(){
+    try { localStorage.setItem(HIDE_ADULT_KEY, animeHideAdult() ? '1' : '0'); } catch (e) { /* storage unavailable: the choice lasts for this visit only */ }
+  }
+  function animeControlsChanged(){
+    if (lastSearch && lastSearch.source === 'anime'){
+      qEl.value = lastSearch.q;
+      srcEl.value = 'anime';
+      runSearch();
+    }
+  }
+  if (hideAdultEl){
+    try { hideAdultEl.checked = localStorage.getItem(HIDE_ADULT_KEY) === '1'; } catch (e) { /* storage unavailable: starts off, the current behaviour */ }
+    hideAdultEl.addEventListener('change', function(){ persistHideAdult(); animeControlsChanged(); });
+  }
+  if (sortEl) sortEl.addEventListener('change', animeControlsChanged);
+  if (formatEl) formatEl.addEventListener('change', animeControlsChanged);
+  if (srcEl) srcEl.addEventListener('change', syncAnimeControls);
+  syncAnimeControls();
+
   /* ── Edition status: which case applies to the page you are reading ──
      Set once, at load, by a single lightweight probe (below). The three
      wordings are kept together here so the tab never states a case that
@@ -3489,6 +3589,14 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   }
   var MEDIA_FIELDS = 'id title { romaji english native } coverImage { large } format season seasonYear favourites isAdult externalLinks { site url type } streamingEpisodes { site url }';
   var ANIME_SEARCH_Q = 'query ($search: String, $page: Int) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } media(search: $search, type: ANIME, sort: SEARCH_MATCH) { ' + MEDIA_FIELDS + ' relations { edges { relationType node { id } } } } } }';
+  /* Dedicated Anime search with the Hub v49 controls applied: the
+     sort, the format, and the adult exclusion are all real
+     parameters on this query — $sort is a one-item MediaSort list,
+     $format is a MediaFormat (null = all formats), and $isAdult is
+     false while Hide adult is on (null = no exclusion). Used only
+     by the dedicated Anime mode; ANIME_SEARCH_Q above stays as the
+     plain lookup the For You search uses. */
+  var ANIME_CTRL_Q = 'query ($search: String, $page: Int, $sort: [MediaSort], $format: MediaFormat, $isAdult: Boolean) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } media(search: $search, type: ANIME, sort: $sort, format: $format, isAdult: $isAdult) { ' + MEDIA_FIELDS + ' relations { edges { relationType node { id } } } } } }';
   var REC_Q = 'query ($id: Int) { Media(id: $id, type: ANIME) { id recommendations(perPage: 25, sort: RATING_DESC) { nodes { rating mediaRecommendation { ' + MEDIA_FIELDS + ' } } } } }';
   var CHAR_SEARCH_Q = 'query ($search: String) { Page(page: 1, perPage: 12) { characters(search: $search, sort: SEARCH_MATCH) { id name { full } image { large } } } }';
   var CHAR_PROFILE_Q = 'query ($id: Int) { Character(id: $id) { id name { full } image { large } media(perPage: 25, sort: POPULARITY_DESC) { edges { node { id genres tags { name rank isMediaSpoiler isGeneralSpoiler } } } } } }';
@@ -3647,9 +3755,19 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     }
     return (async function(){
       var pool = [], total = 0, sel = { picked: [], heldBack: 0 };
+      /* Hub v49 controls, read once per search and sent as real
+         query parameters on every page: the sort order, the
+         format filter, and adult exclusion (isAdult: false while
+         Hide adult is on; null otherwise, so the source applies
+         no exclusion). The franchise spread below runs over
+         whatever pool these parameters return, unchanged. */
+      var sortApi = ANIME_SORTS[animeSortKey()].api;
+      var formatVar = animeFormatVal() || null;
+      var adultVar = animeHideAdult() ? false : null;
+      var note = animeControlsNote();
       var page = 1;
       while (page <= 3){
-        var data = await anilist(ANIME_SEARCH_Q, { search: q, page: page });
+        var data = await anilist(ANIME_CTRL_Q, { search: q, page: page, sort: [sortApi], format: formatVar, isAdult: adultVar });
         var pg = (data && data.Page) || {};
         var list = pg.media || [];
         total += list.length;
@@ -3660,8 +3778,8 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
         page++;
         if (page <= 3) await sleep(200); /* polite pacing between pages */
       }
-      if (!total){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.'; }
-      if (!sel.picked.length){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.'; }
+      if (!total){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.' + note; }
+      if (!sel.picked.length){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.' + note; }
       sel.picked.forEach(function(m){
         renderedMediaIds[m.id] = true;
         resEl.appendChild(animeCard(m));
@@ -3669,7 +3787,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       renderDeeperStrip(q, sel.picked[0]);
       var summary = sel.picked.length + (sel.picked.length === 1 ? ' result' : ' results') + ' from AniList.';
       if (sel.heldBack) summary += ' Spread across franchises — at most 2 entries per franchise are shown, so ' + sel.heldBack + (sel.heldBack === 1 ? ' further match was' : ' further matches were') + ' held back.';
-      return summary;
+      return summary + note;
     })();
   }
 
@@ -4181,6 +4299,7 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
 
   /* ── Search dispatch ───────────────────────────── */
   function runSearch(){
+    syncAnimeControls();
     var q = qEl.value.trim();
     if (!q){ setStatus('Type something to search for first.'); qEl.focus(); return; }
     var source = srcEl.value;
