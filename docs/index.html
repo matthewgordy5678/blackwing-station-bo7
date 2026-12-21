@@ -507,6 +507,13 @@
   .ent-deeper .dl{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:.04em; }
   .ent-deeper .dnote{ width:100%; color:var(--muted); font-size:.9rem; margin:0; }
 
+  /* ── Everything search groups (Hub v48) ──────── */
+  .ent-ev-summary{ grid-column:1 / -1; font-weight:600; font-size:1rem; margin:2px 0 0; }
+  .ent-group{ grid-column:1 / -1; margin-top:22px; }
+  .ent-group > h3{ margin:0; font-size:1.25rem; }
+  .ent-group .ent-results{ margin-top:10px; }
+  .ent-none{ color:var(--muted); margin:8px 0 0; }
+
   /* ── For You — based on your taste (Hub v46) ─── */
   .fy-why{ font-size:.92rem; background:var(--info-bg); color:var(--ink); border-radius:6px; padding:7px 10px; }
   .fy-why b{ color:var(--info); }
@@ -539,7 +546,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v47</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v48</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -550,7 +557,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v47</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s error states now point to the working edition: when a live call fails on this hosted edition, the error adds one line linking to the no-login mirror edition, where live features run. On the mirror itself the line never appears, and Retry works exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v48</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s Live Search gains an Everything mode: one query runs across all five sources &mdash; Anime, Manga, Characters, Books, and Music &mdash; with results grouped by kind, the real totals stated at the top, an honest line for any kind with no matches, and each kind able to fail on its own without sinking the rest. The dedicated per-kind modes work exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -587,7 +594,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v47</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v48</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -801,6 +808,7 @@
           <option value="characters">Characters</option>
           <option value="books">Books</option>
           <option value="music">Music</option>
+          <option value="everything">Everything</option>
         </select>
         <button class="btn" type="submit" id="ent-go">Search</button>
       </form>
@@ -1040,8 +1048,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v47</div>
-          <div class="next">Next: <b>Hub v48</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v48</div>
+          <div class="next">Next: <b>Hub v49</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1090,7 +1098,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v48</option>
+            <option>Hub v49</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -2089,7 +2097,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v47 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v48 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -2140,7 +2148,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v47", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v48", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Search everything at once",
+    body:"The Entertainment tab's Live Search gains a fifth mode: Everything. This is the first item of the Owner's search-completeness push.\n\nOne query in Everything mode runs against all five of the tab's sources — Anime, Manga, Characters, Books, and Music — reusing each kind's existing lookup and card rendering. The five lookups run one after another with small delays between them, the same polite pacing the rest of the tab uses, rather than all at once. Results render grouped by kind, in that order — Anime, Manga, Characters, Books, Music — under their own headings, with up to 6 results in each group. A summary line at the top states what actually rendered, in the form “Everything for '…': Anime 6 · Manga 2 · Characters 6 · Books 0 · Music 3”, counting the cards in each group.\n\nThe honesty rules hold per kind. A kind with no matches shows a one-line “No … matches.” under its heading — it is never dropped silently and never padded. A kind whose lookup fails shows that kind's own error state, rendered through the tab's shared error path — so the mirror-edition pointer line applies there on editions where it applies — with its own Retry that re-runs only that kind, while the other kinds still render: one source failing does not fail the whole search.\n\nEverything is not the default: the search still opens on Anime, and Everything is one tap on the same source selector as the other modes. In Everything mode the Anime group uses the plain result cards, without the franchise spread and without the “go deeper” strip — those belong to the dedicated Anime mode — and Manga cards carry no where-to-watch row and no “More like this”, exactly as the manga rail renders them. The dedicated per-kind modes are unchanged: Anime keeps its franchise spread and its go-deeper strip, Characters keeps “Find alike”, and Books and Music work exactly as before.\n\nThe remaining items of the search-completeness push follow in later versions: result controls, load-more, main-entry ranking, recent searches, and rate-limit resilience. Manga as a dedicated mode is already covered by this grouping. Nothing beyond the Everything mode is claimed shipped in this version." },
+  { tag:"HUB v47", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Error states now point to the working edition",
     body:"One small fix, driven by live use of this hosted edition.\n\nA search in the For You section on this hosted edition failed the way outbound calls on this hosting do — the source could not be reached from the browser — and the error said nothing about where the feature actually works. A visitor hitting that error had the Retry button and nothing else.\n\nThe Entertainment error states now add one line in that case. The Live Search error box, each Discover rail's error state, the For You section's error states, and the character alike lookups — all of which render through the tab's shared error paths — append a single line, built in one shared place so the wording cannot drift: “Live features run on the no-login mirror edition:” followed by a link labelled “Open the mirror edition” pointing to the mirror edition, where live features run.\n\nThe line is gated by the same edition check the tab already runs when the page loads: it appears only when this edition is the blocked, hosted one. On the mirror edition itself the check succeeds, so the line never appears there — it would point at the page the visitor is already reading. The existing error wording and the Retry button are unchanged, and Retry behaviour is exactly as before. Nothing else changed in this version." },
   { tag:"HUB v46", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2375,7 +2386,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v48<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v49<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2524,6 +2535,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Search everything at once: the Entertainment Live Search gains an Everything mode — one query runs across all five sources (Anime, Manga, Characters, Books, Music) in sequence with small delays between lookups, results grouped by kind with up to 6 per group, a summary line stating the real per-kind totals, a “No … matches.” line for any kind with none, and a per-kind error state through the shared error path so one failing source does not sink the rest. Anime in Everything mode uses the plain cards without the franchise spread or the go-deeper strip, and Manga cards match the manga rail — no where-to-watch row and no “More like this”. The dedicated per-kind modes are unchanged. First item of the Owner's search-completeness push.",
+    status:["ok","APPLIED"], landed:"Hub v48" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Error states now point to the working edition: from live use, a For You search on this hosted edition failed the way outbound calls on this hosting do, and the error named no place where the feature works. The Entertainment error states — Live Search, each Discover rail, For You, and the character alike lookups, all rendering through the tab's shared error paths — now append one line on this hosted edition only, pointing to the no-login mirror edition where live features run; the line is built in one shared place, never appears on the mirror itself, and Retry behaviour is unchanged. Nothing else changed.",
     status:["ok","APPLIED"], landed:"Hub v47" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — For You — recommendations from your own taste, kept in your browser: the Entertainment tab gains a For You section below Live Search. Visitors keep Favourites (at most 10) and Watched (at most 30) as removable chips, stored only in their own browser with nothing uploaded or shared, restored on load, with a one-tap Clear everything. Recommendations aggregate the source's own recommendation data across all Favourites — scored by how many Favourites point to a title, ties broken by the source's rating weight — excluding Favourites, Watched, and anything already rendered; the top 12 render as standard cards, each with a “Because you like: X, Y” Why line. The Owner's full version, seeded from the private library, ratings, and history across all media kinds, stays in the Owner's local hub only. The same build spreads Anime search results across franchises (at most 2 per franchise, backfilled from up to 3 pages, with honest counts) and adds a “go deeper” strip under Anime results routing to the Characters search for the same words and to the top result's own “More like this” lookup.",
@@ -3995,6 +4008,177 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   }
   function musicCardAppend(title, lines){ resEl.appendChild(musicCard(title, lines)); }
 
+  /* ── Everything search (Hub v48) ─────────────────
+     One query runs against all five sources — Anime,
+     Manga, Characters, Books, Music — reusing each
+     kind's existing fetch path and card renderer:
+     animeCard for Anime, mangaCard for Manga (the
+     rail's renderer — no where-to-watch row and no
+     “More like this”), characterCard with “Find alike”
+     for Characters, the book card renderer for Books,
+     and musicCard for Music. The Anime lookup here is
+     a plain single-page fetch: no franchise spread and
+     no go-deeper strip — those belong to the dedicated
+     Anime mode, which is untouched. The five lookups
+     run one after another with small delays between
+     them (and Music keeps its own spaced pair of
+     calls), the tab's established pacing, never a
+     parallel burst. Results render grouped by kind in
+     the order Anime, Manga, Characters, Books, Music,
+     up to 6 per group. A kind with no matches shows
+     “No <kind> matches.” under its heading; a kind
+     whose lookup fails shows its own error through
+     the shared errorBox renderer — mirror-edition
+     pointer line included where it applies — with a
+     Retry that re-runs only that kind, while the
+     other kinds still render. The summary line at the
+     top counts what actually rendered in each group. */
+  function evAnime(q, grid){
+    var query = 'query ($search: String) { Page(page: 1, perPage: 6) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { ' + MEDIA_FIELDS + ' } } }';
+    return anilist(query, { search: q }).then(function(data){
+      var list = (data && data.Page && data.Page.media) || [];
+      var shown = 0, seen = {};
+      list.forEach(function(m){
+        if (shown >= 6 || !m || m.id == null || seen[m.id] || renderedMediaIds[m.id]) return;
+        seen[m.id] = true;
+        renderedMediaIds[m.id] = true;
+        grid.appendChild(animeCard(m));
+        shown++;
+      });
+      return shown;
+    });
+  }
+  function evManga(q, grid){
+    var query = 'query ($search: String) { Page(page: 1, perPage: 6) { media(search: $search, type: MANGA, sort: SEARCH_MATCH) { ' + MANGA_FIELDS + ' } } }';
+    return anilist(query, { search: q }).then(function(data){
+      var list = (data && data.Page && data.Page.media) || [];
+      var shown = 0, seen = {};
+      list.forEach(function(m){
+        if (shown >= 6 || !m || m.id == null || seen[m.id] || renderedMediaIds[m.id]) return;
+        seen[m.id] = true;
+        renderedMediaIds[m.id] = true;
+        grid.appendChild(mangaCard(m));
+        shown++;
+      });
+      return shown;
+    });
+  }
+  function evCharacters(q, grid){
+    return anilist(CHAR_SEARCH_Q, { search: q }).then(function(data){
+      var list = (data && data.Page && data.Page.characters) || [];
+      var shown = 0;
+      list.forEach(function(c){
+        if (shown >= 6 || !c || c.id == null || renderedCharIds[c.id]) return;
+        renderedCharIds[c.id] = true;
+        grid.appendChild(characterCard(c, 'Find alike', runFindAlike));
+        shown++;
+      });
+      return shown;
+    });
+  }
+  function evBooks(q, grid){
+    return fetch('https://openlibrary.org/search.json?q=' + encodeURIComponent(q) + '&limit=6')
+      .then(function(res){
+        if (!res.ok) throw httpError('Open Library', res);
+        return res.json();
+      })
+      .then(function(json){
+        var docs = (json && json.docs) || [];
+        var shown = 0, seen = {};
+        docs.forEach(function(d){
+          if (shown >= 6 || !d) return;
+          var key = d.key || d.title;
+          if (!key || seen[key]) return;
+          seen[key] = true;
+          grid.appendChild(railBookCard(d));
+          shown++;
+        });
+        return shown;
+      })
+      .catch(function(e){
+        if (e && e.message && e.message.indexOf('Open Library answered') === 0) throw e;
+        throw netError('Open Library', e);
+      });
+  }
+  async function evMusic(q, grid){
+    var enc = encodeURIComponent(q);
+    var artists = await mbGet('https://musicbrainz.org/ws/2/artist/?query=' + enc + '&fmt=json&limit=6');
+    await sleep(1100); /* MusicBrainz asks callers to space requests about a second apart */
+    var groups = await mbGet('https://musicbrainz.org/ws/2/release-group/?query=' + enc + '&fmt=json&limit=6');
+    var aList = (artists && artists.artists) || [];
+    var gList = (groups && groups['release-groups']) || [];
+    var shown = 0, seen = {};
+    aList.forEach(function(a){
+      if (shown >= 6 || !a) return;
+      var akey = a.id || a.name;
+      if (!akey || seen['a:' + akey]) return;
+      seen['a:' + akey] = true;
+      var life = a['life-span'] || {};
+      var dates = (life.begin || life.end) ? ('Active: ' + (life.begin || '…') + (life.end ? ' – ' + life.end : ' – present')) : '';
+      grid.appendChild(musicCard(a.name || 'Unknown artist', [a.type ? 'Artist · ' + a.type : 'Artist', a.country ? 'Area: ' + a.country : '', dates]));
+      shown++;
+    });
+    gList.forEach(function(g){
+      if (shown >= 6 || !g) return;
+      var gkey = g.id || g.title;
+      if (!gkey || seen['g:' + gkey]) return;
+      seen['g:' + gkey] = true;
+      var credit = (g['artist-credit'] || []).map(function(ac){ return ac.name; }).filter(Boolean).join(', ');
+      grid.appendChild(musicCard(g.title || 'Untitled', [g['primary-type'] ? 'Release group · ' + g['primary-type'] : 'Release group', credit ? 'by ' + credit : '', g['first-release-date'] ? 'First released ' + g['first-release-date'] : '']));
+      shown++;
+    });
+    return shown;
+  }
+  function searchEverything(q){
+    return (async function(){
+      var summaryEl = el('p', 'ent-ev-summary', 'Searching everything for “' + q + '”…');
+      resEl.appendChild(summaryEl);
+      var kinds = [
+        { name: 'Anime', run: evAnime },
+        { name: 'Manga', run: evManga },
+        { name: 'Characters', run: evCharacters },
+        { name: 'Books', run: evBooks },
+        { name: 'Music', run: evMusic }
+      ];
+      var counts = {};
+      function updateSummary(){
+        summaryEl.textContent = "Everything for '" + q + "': " + kinds.map(function(k){ return k.name + ' ' + (counts[k.name] || 0); }).join(' · ');
+      }
+      var groups = kinds.map(function(k){
+        var wrap = el('div', 'ent-group');
+        wrap.appendChild(el('h3', null, k.name));
+        var grid = el('div', 'ent-results');
+        wrap.appendChild(grid);
+        var slot = el('div', null);
+        wrap.appendChild(slot);
+        resEl.appendChild(wrap);
+        return { kind: k, grid: grid, slot: slot };
+      });
+      async function runKind(g){
+        g.grid.innerHTML = '';
+        g.slot.innerHTML = '';
+        try {
+          var n = await g.kind.run(q, g.grid);
+          counts[g.kind.name] = n;
+          if (!n) g.slot.appendChild(el('p', 'ent-none', 'No ' + g.kind.name + ' matches.'));
+        } catch (e) {
+          counts[g.kind.name] = 0;
+          g.slot.appendChild(errorBox((e && e.message) || 'This lookup could not be completed.', function(){
+            runKind(g).then(updateSummary);
+          }));
+        }
+        updateSummary();
+      }
+      for (var i = 0; i < groups.length; i++){
+        setStatus('Searching everything — ' + groups[i].kind.name + '…');
+        await runKind(groups[i]);
+        if (i < groups.length - 1) await sleep(250); /* polite pacing between kinds */
+      }
+      updateSummary();
+      return '';
+    })();
+  }
+
   /* ── Search dispatch ───────────────────────────── */
   function runSearch(){
     var q = qEl.value.trim();
@@ -4009,11 +4193,12 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     clearError();
     goBtn.disabled = true;
     var names = { anime: 'AniList', characters: 'AniList', books: 'Open Library', music: 'MusicBrainz' };
-    setStatus('Searching ' + names[source] + '…');
+    setStatus(source === 'everything' ? 'Searching everything…' : 'Searching ' + names[source] + '…');
     var p;
     if (source === 'anime') p = searchAnime(q);
     else if (source === 'characters') p = searchCharacters(q);
     else if (source === 'books') p = searchBooks(q);
+    else if (source === 'everything') p = searchEverything(q);
     else p = searchMusic(q);
     Promise.resolve(p).then(function(summary){
       setStatus(summary || '');
