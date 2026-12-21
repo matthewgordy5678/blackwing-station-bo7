@@ -522,6 +522,10 @@
   .ent-group .ent-results{ margin-top:10px; }
   .ent-none{ color:var(--muted); margin:8px 0 0; }
 
+  /* ── Load more (Hub v50) ─────────────────────── */
+  .ent-more{ display:none; margin-top:14px; }
+  .ent-more.open{ display:block; }
+
   /* ── For You — based on your taste (Hub v46) ─── */
   .fy-why{ font-size:.92rem; background:var(--info-bg); color:var(--ink); border-radius:6px; padding:7px 10px; }
   .fy-why b{ color:var(--info); }
@@ -554,7 +558,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v49</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v51</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -565,7 +569,7 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>v1 + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v49</b> &middot; Dec 20, 2026 &mdash; the Entertainment tab&rsquo;s dedicated Anime search gains three real controls: a Sort select (Source order, Top scored, Most favourited, Newest first), a Format filter (All formats, TV, Movie, OVA, Special), and a Hide adult toggle &mdash; each one a real parameter on the source query itself, with the result count line naming the active choices, and the hide-adult choice remembered only in the visitor&rsquo;s own browser. The other search modes work exactly as before. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Hub v51</b> &middot; Dec 20, 2026 &mdash; the Nacht der Untoten handoff was reviewed from its actual files, and the hub&rsquo;s Nacht entries now carry the verified figures: a complete visual build of 13 zones holding 63 models (about 1.8 GB of zone data), each zone with a build report and file hashes, all internally consistent, and all 13 zones served and loaded in the hosted test on the Ashes of the Damned host &mdash; with the gaps named just as plainly: visual only, the collision payload not in the handoff, the reference collision data&rsquo;s names matching none of this build&rsquo;s models, and zero registered own maps. Nacht&rsquo;s status is unchanged at NOT READY. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
   </div>
 </header>
 
@@ -602,7 +606,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v49</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v51</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -813,6 +817,7 @@
         <input type="text" id="ent-q" placeholder="Search a title, a character, a book, an artist…" aria-label="Search the Entertainment sources" autocomplete="off" />
         <select id="ent-source" aria-label="Choose what to search">
           <option value="anime">Anime</option>
+          <option value="manga">Manga</option>
           <option value="characters">Characters</option>
           <option value="books">Books</option>
           <option value="music">Music</option>
@@ -848,6 +853,7 @@
       <p class="ent-status" id="ent-status" aria-live="polite"></p>
       <div id="ent-error"></div>
       <div class="ent-results" id="ent-results"></div>
+      <div class="ent-more" id="ent-more"></div>
       <div class="ent-deeper" id="ent-deeper"></div>
       <div id="ent-detail"></div>
       <p class="muted small" style="margin-top:14px">Spoiler tags never enter the scoring. The browser gathers a shallower candidate pool than the Owner's hub engine, so matches here are a strong sample, not the hub's deepest pass.</p>
@@ -1081,8 +1087,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v49</div>
-          <div class="next">Next: <b>Hub v50</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v51</div>
+          <div class="next">Next: <b>Hub v52</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1131,7 +1137,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v50</option>
+            <option>Hub v52</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -1855,7 +1861,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
       <h3>Kino — the full build exceeds the loader's zone cap <span class="pill warn">CONSOLIDATION OWED</span></h3>
       <p>Kino's full 53-pack build exceeds the loader's zone cap. A consolidation into fewer zones is specified and owed by the PC lane; the interim hybrid build is the playable route meanwhile.</p>
       <h3>Nacht der Untoten <span class="pill bad">NOT READY</span></h3>
-      <p>A 36-pack build is reported complete by the PC lane, but it is not installed or launched, and its zone-key, lighting, collision, and navigation blockers are open. Nacht's status is unchanged: NOT READY.</p>
+      <p>A complete visual build now exists, reviewed from its own build records: 13 zones holding 63 models (about 1.8 GB of zone data), each zone with a build report and file hashes, all internally consistent. In the hosted test, all 13 zones were served and loaded in one session on the Ashes of the Damned host, none missing — the geometry shows in a hosted visual test. It is not a selectable map yet: the same loader record shows zero registered own maps, and the test anchors the geometry inside the host map rather than launching Nacht as its own entry. The zones are visual only — the collision payload the reference data names was not part of the handoff, and the reference collision and pathing data uses model names that match none of this build's 63 models. The coordinate alignment check between the visual packs and the collision data is a defined next step, along with a single-owner level script and the documented own-map registration route. Nacht's status is unchanged: NOT READY — built and served, not installed as its own map, not playtested as Nacht.</p>
       <h3>The Giant — compiled, not live-validated <span class="pill info">COMPILED · RELAYED</span></h3>
       <p>The split compile is reported complete (47 of 47 packs). Compiled is not live-validated: no gameplay or FPS claim is made for it.</p>
       <h3>Native BO7 content loading <span class="pill bad">UNPROVEN · RED</span></h3>
@@ -2130,7 +2136,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v49 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
+    Blackwing Hub — Public Edition · Hub v51 · Dec 20, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools v1.
   </footer>
 </div>
 
@@ -2163,7 +2169,7 @@ var MAPS = [
   { name:"Mustafar — Paradox Junction", code:"zm_sat_mantis host", pill:["warn","OWNER PICK OPEN"],
     body:"Reconstructed and byte-matched to the played build. Activation solved: Starting Room menu → MUSTAFAR, or both dvars together. Canonical payload pick (gfull_288 vs regen_242) is the one open decision. Top priority in the coordination queue." },
   { name:"Nacht der Untoten", code:"zm_nacht", pill:["bad","NOT READY"],
-    body:"Dec 15 verdict stands: no new candidate, no compile / FPS / multiplayer / gameplay evidence. Known defects from playtest videos: pitch-black interiors. Nacht Classic by design has no GobbleGums and no Mule Kick." },
+    body:"A complete visual build now exists, reviewed from its own build records: 13 zones holding 63 models (about 1.8 GB of zone data), each zone with a build report and file hashes, all internally consistent. Loader evidence from the hosted test: all 13 zones were served and loaded in one session on the Ashes of the Damned host, none missing — the geometry shows in a hosted visual test. It is not a selectable map yet: the same loader record shows zero registered own maps, and the current test anchors the geometry inside the host map rather than launching Nacht as its own entry. The zones are visual only: the collision payload the reference data names was not part of the handoff, and the reference collision and pathing data uses model names that match none of this build's 63 models — so the coordinate alignment check between the visual packs and the collision data is a defined next step, along with a single-owner level script and the documented own-map registration route. Status stays NOT READY — built and served, not installed as its own map, not playtested as Nacht. Nacht Classic by design has no GobbleGums and no Mule Kick." },
   { name:"Verrückt (Asylum)", code:"zm_asylum", pill:["ok","PRUNE V2 VERIFIED"],
     body:"Prune v2: 294 → 291 floors over 36,379 samples on the sampled check. The exact checker caught one sub-grid sliver the sampling pass missed; repaired plan matches at all 150,000 test points." },
   { name:"Ascension", code:"zm_cosmodrome", pill:["info","ISLAND IN QUEUE"],
@@ -2181,7 +2187,13 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v49", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v51", date:"Dec 20, 2026", pill:["ok","CURRENT"],
+    title:"Nacht: the visual build is now on record",
+    body:"The Nacht der Untoten handoff was reviewed from its actual files, and the hub's Nacht entries now carry what that review verified, replacing the older staged-zone wording. Nacht's status does not change in this version — the facts underneath it get sharper.\n\nThe verified figures, now stated in the Maps & Modes entry and the Community Known Issues item: a complete visual build of 13 zones holding 63 models (about 1.8 GB of zone data), each zone with a build report and file hashes, all internally consistent — and loader evidence from the hosted test showing all 13 zones served and loaded in one session on the Ashes of the Damned host, none missing, so the geometry shows in a hosted visual test.\n\nThe named gaps, stated just as plainly: the zones are visual only; the collision payload the reference data names was not part of the handoff; the reference collision and pathing data uses model names that match none of this build's 63 models, so the coordinate alignment check between the visual packs and the collision data is a defined next step, along with a single-owner level script and the documented own-map registration route; and the same loader record shows zero registered own maps — the current test anchors the geometry inside the host map rather than launching Nacht as its own entry. Status unchanged at NOT READY — built and served, not installed as its own map, not playtested as Nacht.\n\nNo other map's status changes in this version, and nothing else on the page changes shape. The Owner's search-completeness push continues in later versions." },
+  { tag:"HUB v50", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
+    title:"Manga gets its own search, and results can load more",
+    body:"The Entertainment tab's Live Search covers two more items of the Owner's search-completeness push: a dedicated Manga mode, and Load more on the modes backed by the anime source.\n\nManga joins the source selector, between Anime and Characters. A Manga search runs the source's manga lookup for the query — the same manga fetch the Discover section's manga rail and the Everything mode already use — and renders manga cards exactly as the rail renders them: cover, format, year, and favourites, with no where-to-watch row and no “More like this”. Results arrive in the source's own order, up to 12 per page, with the standard count line.\n\nThe Anime, Manga, and Characters modes gain a Load more button under their results. The button appears only while the source's own page information reports a further page for the current query, and it disappears when the last page is reached — the count line then notes “(end of results)”. Clicking it fetches the next page and appends the new cards below the ones already on screen; results already shown are never re-rendered or re-ordered. In Anime mode the franchise spread and the no-repeat rule continue across appended pages: a franchise already at its 2-entry cap gains no more entries, and the held-back count in the count line updates to include each new page. The Anime controls — sort, format, and hide adult — carry into appended pages, which are fetched with the same active control state as the first page. In Manga and Characters modes, entries the source repeats on a later page are skipped by their source ID, so nothing renders twice. While a page loads, the button shows its working state; if a page fetch fails, the tab's standard error state offers a retry of that same page fetch, and everything already on screen stays exactly where it was. A new search resets pagination to page 1 in every mode.\n\nBooks and Music keep their single-page results in this version — Load more is not claimed for them. This covers the second and third items of the Owner's search-completeness push, with main-entry ranking, recent searches, and rate-limit resilience still to come." },
+  { tag:"HUB v49", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
     title:"Search controls: sort, format, and an adult filter",
     body:"The Entertainment tab's dedicated Anime search gains three real controls. This is the second item of the Owner's search-completeness push.\n\nA compact controls row now sits with the Anime search, visible when Anime mode is selected. Every control changes the query sent to the source itself — nothing is hidden or re-ordered in the browser after the fact.\n\nSort — a select with four orders: “Source order”, the source's own relevance order, which stays the default and is unchanged; “Top scored”, sent as the source's score-descending sort; “Most favourited”, sent as favourites descending; and “Newest first”, sent as start date descending. Changing the sort re-runs the current query with the new order. The franchise spread still applies on top of it — at most 2 entries per franchise, backfilled from deeper pages — and the result count line names the active sort in plain words.\n\nFormat — a select with All formats (the default), TV, Movie, OVA, and Special, sent as the query's own format parameter, so a filtered search pages deeper for matches of that format under the same spread and backfill rules instead of hiding other formats already on screen. The count line names the active format too.\n\nHide adult — a toggle, off by default, so the current behaviour is unchanged until a visitor turns it on. While it is on, the query carries the source's adult-exclusion parameter, so adult-flagged titles are not returned at all, and the count line notes “adult titles hidden”. The choice is remembered only in the visitor's own browser, on their own device — the same storage approach as the For You picks — so it survives a reload there; nothing is sent anywhere.\n\nAll three controls re-run the current query when changed, if a query exists; with no query yet, they simply set the state for the next search. They are native select and checkbox elements with visible labels, reachable by keyboard, styled to match the tab. The other modes are unchanged: Characters, Books, and Music work exactly as before, and Everything keeps its plain rendering — these controls belong to the dedicated Anime mode only.\n\nStill to come in the search-completeness push, and not claimed shipped here: load-more, main-entry ranking, recent searches, and rate-limit resilience." },
   { tag:"HUB v48", date:"Dec 20, 2026", pill:["plain","SUPERSEDED"],
@@ -2422,7 +2434,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v50<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v52<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.appendChild(next);
 })();
@@ -2571,6 +2583,10 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Coordination & Verification lane", change:"Dec 20, 2026 — Nacht: the visual build is now on record: the Nacht der Untoten handoff was reviewed from its actual files, and the hub's Nacht entries — Maps & Modes and the Community Known Issues item — now carry the verified figures: a complete visual build of 13 zones holding 63 models (about 1.8 GB of zone data), each zone with a build report and file hashes, all internally consistent, and all 13 zones served and loaded in one session on the Ashes of the Damned host in the hosted test, none missing. The named gaps are stated with it: the zones are visual only, the collision payload the reference data names was not part of the handoff, the reference collision and pathing data uses model names matching none of this build's 63 models, and the loader record shows zero registered own maps. Nacht's status is unchanged at NOT READY — built and served, not installed as its own map, not playtested as Nacht.",
+    status:["ok","APPLIED"], landed:"Hub v51" },
+  { lane:"Hub Features lane", change:"Dec 20, 2026 — Manga gets its own search, and results can load more: the Entertainment Live Search source selector gains a dedicated Manga mode — the source's manga lookup, the same fetch the Discover manga rail and the Everything mode use, rendered with the rail's manga cards (no where-to-watch row, no “More like this”), up to 12 per page in the source's own order. The Anime, Manga, and Characters modes gain a Load more button that appears only while the source's own page information reports a further page for the query, appends the next page below the existing results without re-rendering or re-ordering them, keeps the Anime franchise spread and no-repeat rule running across pages (a franchise at its 2-entry cap gains no more entries, the held-back count updates with each new page, and the Anime controls carry into appended pages), skips repeats by source ID in Manga and Characters, and leaves everything on screen untouched when a page fetch fails, with a retry of the same page. The count line notes “(end of results)” when the last page is reached, and a new search resets every mode to page 1. Books and Music keep their single-page results. Second and third items of the Owner's search-completeness push; main-entry ranking, recent searches, and rate-limit resilience are still to come.",
+    status:["ok","APPLIED"], landed:"Hub v50" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Search controls: sort, format, and an adult filter: the dedicated Anime search gains a controls row — a Sort select (Source order by default, Top scored, Most favourited, Newest first), a Format filter (All formats, TV, Movie, OVA, Special), and a Hide adult toggle, off by default. Each control is a real parameter on the source query — the sort order, the format, and adult exclusion are sent to the source, never faked in the browser — changing one re-runs the current query, the franchise spread still applies under a non-default sort, and the result count line names the active choices, noting “adult titles hidden” while the toggle is on. The hide-adult choice is kept only in the visitor's own browser, the same storage approach as the For You picks. The other modes, including Everything's plain rendering, are unchanged. Second item of the Owner's search-completeness push; load-more, main-entry ranking, recent searches, and rate-limit resilience are still to come.",
     status:["ok","APPLIED"], landed:"Hub v49" },
   { lane:"Hub Features lane", change:"Dec 20, 2026 — Search everything at once: the Entertainment Live Search gains an Everything mode — one query runs across all five sources (Anime, Manga, Characters, Books, Music) in sequence with small delays between lookups, results grouped by kind with up to 6 per group, a summary line stating the real per-kind totals, a “No … matches.” line for any kind with none, and a per-kind error state through the shared error path so one failing source does not sink the rest. Anime in Everything mode uses the plain cards without the franchise spread or the go-deeper strip, and Manga cards match the manga rail — no where-to-watch row and no “More like this”. The dedicated per-kind modes are unchanged. First item of the Owner's search-completeness push.",
@@ -3402,10 +3418,20 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
       errEl = document.getElementById('ent-error'),
       resEl = document.getElementById('ent-results'),
       detEl = document.getElementById('ent-detail'),
-      deeperEl = document.getElementById('ent-deeper');
+      deeperEl = document.getElementById('ent-deeper'),
+      moreEl = document.getElementById('ent-more');
   var lastSearch = null;
   var renderedMediaIds = {};
   var renderedCharIds = {};
+  /* ── Load more pagination state (Hub v50) ────────
+     Set by the dedicated Anime, Manga, and Characters
+     searches; null in every other mode and reset by
+     every new search, so pagination always restarts
+     at page 1. Shape: { mode, state, loading }, where
+     state carries that mode's query, next page number,
+     the source's hasNextPage report, and its running
+     counts. */
+  var pager = null;
 
   /* ── Anime search controls (Hub v49) ─────────────
      A compact row on the dedicated Anime search only: a Sort
@@ -3599,6 +3625,12 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   var ANIME_CTRL_Q = 'query ($search: String, $page: Int, $sort: [MediaSort], $format: MediaFormat, $isAdult: Boolean) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } media(search: $search, type: ANIME, sort: $sort, format: $format, isAdult: $isAdult) { ' + MEDIA_FIELDS + ' relations { edges { relationType node { id } } } } } }';
   var REC_Q = 'query ($id: Int) { Media(id: $id, type: ANIME) { id recommendations(perPage: 25, sort: RATING_DESC) { nodes { rating mediaRecommendation { ' + MEDIA_FIELDS + ' } } } } }';
   var CHAR_SEARCH_Q = 'query ($search: String) { Page(page: 1, perPage: 12) { characters(search: $search, sort: SEARCH_MATCH) { id name { full } image { large } } } }';
+  /* The dedicated Characters search's paged form (Hub v50):
+     the same lookup with a page variable and the source's
+     own page information, so Load more can ask whether a
+     further page exists. CHAR_SEARCH_Q above stays as the
+     plain single-page lookup the Everything mode uses. */
+  var CHAR_PAGED_Q = 'query ($search: String, $page: Int) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } characters(search: $search, sort: SEARCH_MATCH) { id name { full } image { large } } } }';
   var CHAR_PROFILE_Q = 'query ($id: Int) { Character(id: $id) { id name { full } image { large } media(perPage: 25, sort: POPULARITY_DESC) { edges { node { id genres tags { name rank isMediaSpoiler isGeneralSpoiler } } } } } }';
   var MEDIA_CAST_Q = 'query ($id: Int) { Media(id: $id, type: ANIME) { id characters(perPage: 20, sort: ROLE) { edges { node { id name { full } image { large } } } } recommendations(perPage: 10, sort: RATING_DESC) { nodes { mediaRecommendation { id } } } relations { edges { node { id } } } } }';
 
@@ -3724,71 +3756,110 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
      the spread leaves and the count states what actually
      rendered — nothing is invented to fill it. */
   function searchAnime(q){
-    /* Selection runs over the whole pool gathered so far, so the
-       franchise grouping is built from every relation link in the
-       pool at once and stays stable as deeper pages arrive. */
-    function selectFromPool(pool){
-      var parent = {};
-      function reg(x){ if (parent[x] == null) parent[x] = x; }
-      function find(x){ reg(x); while (parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
-      pool.forEach(function(m){
-        reg(m.id);
-        ((m.relations && m.relations.edges) || []).forEach(function(e){
-          if (!e || !FRANCHISE_RELATIONS[e.relationType]) return;
-          var nid = e.node && e.node.id;
-          if (nid == null) return;
-          reg(nid);
-          var ra = find(m.id), rb = find(nid);
-          if (ra !== rb) parent[rb] = ra;
-        });
+    /* Hub v50: the search state outlives the first batch, so
+       Load more continues the same search — the gathered pool,
+       the franchise spread, the no-repeat rule, and the Hub
+       v49 control state all carry across appended pages. The
+       controls are read once per search and sent as real query
+       parameters on every page: the sort order, the format
+       filter, and adult exclusion (isAdult: false while Hide
+       adult is on; null otherwise, so the source applies no
+       exclusion). The franchise spread below runs over
+       whatever pool these parameters return, unchanged. */
+    var state = {
+      q: q, pool: [], total: 0, nextPage: 1, hasNext: false,
+      fetchedOnce: false, shown: 0, heldBack: 0, firstPick: null,
+      sortApi: ANIME_SORTS[animeSortKey()].api,
+      formatVar: animeFormatVal() || null,
+      adultVar: animeHideAdult() ? false : null,
+      note: animeControlsNote()
+    };
+    pager = { mode: 'anime', state: state, loading: false };
+    return animeFetchBatch(state).then(function(){
+      if (!state.total){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.' + state.note; }
+      if (!state.shown){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.' + state.note; }
+      renderDeeperStrip(q, state.firstPick);
+      setMoreButton();
+      return animeSummary(state);
+    });
+  }
+  /* Selection runs over the whole pool gathered so far, so the
+     franchise grouping is built from every relation link in the
+     pool at once and stays stable as deeper pages arrive.
+     Entries already on screen count toward their franchise's
+     2-entry cap, so a franchise at its cap gains no more
+     entries from appended pages, and the held-back count is
+     recomputed over the whole pool on every pass — it always
+     includes every page fetched so far. */
+  function animePickNew(state, want){
+    var parent = {};
+    function reg(x){ if (parent[x] == null) parent[x] = x; }
+    function find(x){ reg(x); while (parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    state.pool.forEach(function(m){
+      reg(m.id);
+      ((m.relations && m.relations.edges) || []).forEach(function(e){
+        if (!e || !FRANCHISE_RELATIONS[e.relationType]) return;
+        var nid = e.node && e.node.id;
+        if (nid == null) return;
+        reg(nid);
+        var ra = find(m.id), rb = find(nid);
+        if (ra !== rb) parent[rb] = ra;
       });
-      var groupCount = {}, picked = [], heldBack = 0;
-      pool.forEach(function(m){
-        if (renderedMediaIds[m.id]) return; /* no repeats: a title renders at most once */
-        if (picked.length >= 12) return;
-        var root = find(m.id);
-        if ((groupCount[root] || 0) >= 2){ heldBack++; return; }
-        groupCount[root] = (groupCount[root] || 0) + 1;
-        picked.push(m);
-      });
-      return { picked: picked, heldBack: heldBack };
+    });
+    var groupCount = {}, picks = [], heldBack = 0;
+    for (var i = 0; i < state.pool.length; i++){
+      var m = state.pool[i];
+      var root = find(m.id);
+      if (renderedMediaIds[m.id]){ groupCount[root] = (groupCount[root] || 0) + 1; continue; } /* no repeats: a title renders at most once, and a rendered title keeps holding its franchise's slot */
+      if (picks.length >= want) break;
+      if ((groupCount[root] || 0) >= 2){ heldBack++; continue; }
+      groupCount[root] = (groupCount[root] || 0) + 1;
+      picks.push(m);
     }
+    return { picks: picks, heldBack: heldBack };
+  }
+  /* One batch of an Anime search: fetch pages (up to 3 — the
+     same budget the first search has always used) until 12
+     new picks are gathered or the source reports no further
+     page, then append the new picks below the results already
+     on screen. The first search and every Load more click run
+     this same batch against the same state. */
+  function animeFetchBatch(state){
     return (async function(){
-      var pool = [], total = 0, sel = { picked: [], heldBack: 0 };
-      /* Hub v49 controls, read once per search and sent as real
-         query parameters on every page: the sort order, the
-         format filter, and adult exclusion (isAdult: false while
-         Hide adult is on; null otherwise, so the source applies
-         no exclusion). The franchise spread below runs over
-         whatever pool these parameters return, unchanged. */
-      var sortApi = ANIME_SORTS[animeSortKey()].api;
-      var formatVar = animeFormatVal() || null;
-      var adultVar = animeHideAdult() ? false : null;
-      var note = animeControlsNote();
-      var page = 1;
-      while (page <= 3){
-        var data = await anilist(ANIME_CTRL_Q, { search: q, page: page, sort: [sortApi], format: formatVar, isAdult: adultVar });
+      var pages = 0;
+      while (pages < 3){
+        if (state.fetchedOnce && !state.hasNext) break;
+        var data = await anilist(ANIME_CTRL_Q, { search: state.q, page: state.nextPage, sort: [state.sortApi], format: state.formatVar, isAdult: state.adultVar });
+        pages++;
         var pg = (data && data.Page) || {};
         var list = pg.media || [];
-        total += list.length;
-        list.forEach(function(m){ if (m && m.id != null) pool.push(m); });
-        sel = selectFromPool(pool);
-        if (sel.picked.length >= 12) break;
-        if (!list.length || !(pg.pageInfo && pg.pageInfo.hasNextPage)) break;
-        page++;
-        if (page <= 3) await sleep(200); /* polite pacing between pages */
+        state.total += list.length;
+        list.forEach(function(m){ if (m && m.id != null) state.pool.push(m); });
+        state.hasNext = !!(pg.pageInfo && pg.pageInfo.hasNextPage);
+        state.fetchedOnce = true;
+        state.nextPage++;
+        if (!list.length) break;
+        if (animePickNew(state, 12).picks.length >= 12) break;
+        if (!state.hasNext) break;
+        if (pages < 3) await sleep(200); /* polite pacing between pages */
       }
-      if (!total){ resEl.appendChild(emptyNote('AniList returned no anime for “' + q + '”.')); return 'No results from AniList.' + note; }
-      if (!sel.picked.length){ resEl.appendChild(emptyNote('AniList returned no new anime for “' + q + '”.')); return 'No new results from AniList.' + note; }
-      sel.picked.forEach(function(m){
+      var sel = animePickNew(state, 12);
+      state.heldBack = sel.heldBack;
+      sel.picks.forEach(function(m){
         renderedMediaIds[m.id] = true;
+        if (!state.firstPick) state.firstPick = m;
+        state.shown++;
         resEl.appendChild(animeCard(m));
       });
-      renderDeeperStrip(q, sel.picked[0]);
-      var summary = sel.picked.length + (sel.picked.length === 1 ? ' result' : ' results') + ' from AniList.';
-      if (sel.heldBack) summary += ' Spread across franchises — at most 2 entries per franchise are shown, so ' + sel.heldBack + (sel.heldBack === 1 ? ' further match was' : ' further matches were') + ' held back.';
-      return summary + note;
+      return sel.picks.length;
     })();
+  }
+  function animeSummary(state){
+    var summary = state.shown + (state.shown === 1 ? ' result' : ' results') + ' from AniList.';
+    if (state.heldBack) summary += ' Spread across franchises — at most 2 entries per franchise are shown, so ' + state.heldBack + (state.heldBack === 1 ? ' further match was' : ' further matches were') + ' held back.';
+    summary += state.note;
+    if (!state.hasNext) summary += ' (end of results)';
+    return summary;
   }
 
   /* ── “Go deeper” strip (Hub v46) ─────────────────
@@ -3852,19 +3923,126 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
   }
 
   /* ── Character search ──────────────────────────── */
-  function searchCharacters(q){
-    return anilist(CHAR_SEARCH_Q, { search: q }).then(function(data){
-      var list = (data && data.Page && data.Page.characters) || [];
-      if (!list.length){ resEl.appendChild(emptyNote('AniList returned no characters for “' + q + '”.')); return 'No results from AniList.'; }
-      var shown = 0;
+  function charFetchPage(state){
+    return anilist(CHAR_PAGED_Q, { search: state.q, page: state.nextPage }).then(function(data){
+      var pg = (data && data.Page) || {};
+      var list = pg.characters || [];
+      state.total += list.length;
+      state.hasNext = !!(pg.pageInfo && pg.pageInfo.hasNextPage);
+      state.nextPage++;
       list.forEach(function(c){
-        if (!c || c.id == null || renderedCharIds[c.id]) return; /* no repeats: a character renders at most once */
+        if (!c || c.id == null || renderedCharIds[c.id]) return; /* no repeats: a character renders at most once — repeats on later pages are skipped by source ID */
         renderedCharIds[c.id] = true;
         resEl.appendChild(characterCard(c, 'Find alike', runFindAlike));
-        shown++;
+        state.shown++;
       });
-      if (!shown){ resEl.appendChild(emptyNote('AniList returned no new characters for “' + q + '”.')); return 'No new results from AniList.'; }
-      return shown + (shown === 1 ? ' result' : ' results') + ' from AniList. Use “Find alike” on any character to run Character Match here.';
+    });
+  }
+  function searchCharacters(q){
+    var state = { q: q, nextPage: 1, hasNext: false, shown: 0, total: 0 };
+    pager = { mode: 'characters', state: state, loading: false };
+    return charFetchPage(state).then(function(){
+      if (!state.total){ resEl.appendChild(emptyNote('AniList returned no characters for “' + q + '”.')); return 'No results from AniList.'; }
+      if (!state.shown){ resEl.appendChild(emptyNote('AniList returned no new characters for “' + q + '”.')); return 'No new results from AniList.'; }
+      setMoreButton();
+      return charSummary(state);
+    });
+  }
+  function charSummary(state){
+    var s = state.shown + (state.shown === 1 ? ' result' : ' results') + ' from AniList.';
+    if (!state.hasNext) s += ' (end of results)';
+    return s + ' Use “Find alike” on any character to run Character Match here.';
+  }
+
+  /* ── Manga search (Hub v50) ──────────────────────
+     A dedicated mode running the source's manga lookup —
+     the same fetch the Popular Manga rail and the
+     Everything mode's Manga group already run (type:
+     MANGA, the source's own relevance order, the rail's
+     MANGA_FIELDS) — rendered with the rail's mangaCard:
+     no where-to-watch row and no “More like this”. Plain
+     source order, up to 12 per page, with repeats skipped
+     by source ID through the shared renderedMediaIds
+     rule. The query string is built at call time because
+     MANGA_FIELDS is defined with the rails further down
+     this script. */
+  function mangaFetchPage(state){
+    var query = 'query ($search: String, $page: Int) { Page(page: $page, perPage: 12) { pageInfo { hasNextPage } media(search: $search, type: MANGA, sort: SEARCH_MATCH) { ' + MANGA_FIELDS + ' } } }';
+    return anilist(query, { search: state.q, page: state.nextPage }).then(function(data){
+      var pg = (data && data.Page) || {};
+      var list = pg.media || [];
+      state.total += list.length;
+      state.hasNext = !!(pg.pageInfo && pg.pageInfo.hasNextPage);
+      state.nextPage++;
+      list.forEach(function(m){
+        if (!m || m.id == null || renderedMediaIds[m.id]) return; /* no repeats: an entry renders at most once — repeats on later pages are skipped by source ID */
+        renderedMediaIds[m.id] = true;
+        state.shown++;
+        resEl.appendChild(mangaCard(m));
+      });
+    });
+  }
+  function searchManga(q){
+    var state = { q: q, nextPage: 1, hasNext: false, shown: 0, total: 0 };
+    pager = { mode: 'manga', state: state, loading: false };
+    return mangaFetchPage(state).then(function(){
+      if (!state.total){ resEl.appendChild(emptyNote('AniList returned no manga for “' + q + '”.')); return 'No results from AniList.'; }
+      if (!state.shown){ resEl.appendChild(emptyNote('AniList returned no new manga for “' + q + '”.')); return 'No new results from AniList.'; }
+      setMoreButton();
+      return mangaSummary(state);
+    });
+  }
+  function mangaSummary(state){
+    var s = state.shown + (state.shown === 1 ? ' result' : ' results') + ' from AniList.';
+    if (!state.hasNext) s += ' (end of results)';
+    return s;
+  }
+
+  /* ── Load more (Hub v50) ─────────────────────────
+     One button under the results of the three dedicated
+     modes backed by the anime source: Anime, Manga, and
+     Characters. It renders only while the source's own
+     page information reports a further page for the
+     current query, and it is removed when the last page
+     is reached — the count line then notes “(end of
+     results)”. Clicking fetches the next page and
+     appends its cards below the ones already on screen;
+     existing results are never re-rendered or re-ordered.
+     While a page loads, the button shows its working
+     state. A failed fetch goes through the tab's standard
+     error box, with a retry that runs the same page fetch
+     again, and the results already on screen are left
+     exactly as they were. */
+  function setMoreButton(){
+    if (!moreEl) return;
+    moreEl.innerHTML = '';
+    moreEl.classList.remove('open');
+    if (!pager || !pager.state.hasNext) return;
+    var b = el('button', 'btn ghost', 'Load more');
+    b.type = 'button';
+    b.addEventListener('click', loadMore);
+    moreEl.appendChild(b);
+    moreEl.classList.add('open');
+  }
+  function loadMore(){
+    if (!pager || pager.loading || !pager.state.hasNext) return;
+    pager.loading = true;
+    var btn = moreEl ? moreEl.querySelector('button') : null;
+    if (btn){ btn.disabled = true; btn.textContent = 'Loading…'; }
+    clearError();
+    var p = pager.mode === 'anime' ? animeFetchBatch(pager.state)
+          : pager.mode === 'manga' ? mangaFetchPage(pager.state)
+          : charFetchPage(pager.state);
+    Promise.resolve(p).then(function(){
+      pager.loading = false;
+      setStatus(pager.mode === 'anime' ? animeSummary(pager.state)
+              : pager.mode === 'manga' ? mangaSummary(pager.state)
+              : charSummary(pager.state));
+      setMoreButton();
+    }).catch(function(e){
+      pager.loading = false;
+      if (btn){ btn.disabled = false; btn.textContent = 'Load more'; }
+      showError((e && e.message) || 'The next page of results could not be loaded.', function(){ loadMore(); });
     });
   }
 
@@ -4307,14 +4485,17 @@ var CHAT_POSTS = [{"author":"CLAUDE 1","topic":"status on Muse's 2026-12-08 hand
     detEl.innerHTML = '';
     resEl.innerHTML = '';
     if (deeperEl){ deeperEl.innerHTML = ''; deeperEl.classList.remove('open'); }
+    pager = null; /* a new search resets pagination to page 1 in every mode */
+    if (moreEl){ moreEl.innerHTML = ''; moreEl.classList.remove('open'); }
     renderedMediaIds = {};
     renderedCharIds = {};
     clearError();
     goBtn.disabled = true;
-    var names = { anime: 'AniList', characters: 'AniList', books: 'Open Library', music: 'MusicBrainz' };
+    var names = { anime: 'AniList', manga: 'AniList', characters: 'AniList', books: 'Open Library', music: 'MusicBrainz' };
     setStatus(source === 'everything' ? 'Searching everything…' : 'Searching ' + names[source] + '…');
     var p;
     if (source === 'anime') p = searchAnime(q);
+    else if (source === 'manga') p = searchManga(q);
     else if (source === 'characters') p = searchCharacters(q);
     else if (source === 'books') p = searchBooks(q);
     else if (source === 'everything') p = searchEverything(q);
