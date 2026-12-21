@@ -1,14 +1,14 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v42**,
-exported from the Muse Space on **2026-12-20**. This replaces the Hub v41
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v45**,
+exported from the Muse Space on **2026-12-20**. This replaces the Hub v42
 mirror package.
 
 **GitHub Pages is already enabled and live for this mirror** — the package
 contents were uploaded to the repo's `docs/` folder on `main` and Pages was
-switched on at the v38 upload, and refreshed again at v39, v40 and v41. This
-package simply refreshes the page content to Hub v42: replace the files in
-`docs/` with the contents of this package and commit, and Pages redeploys
+switched on at the v38 upload, and refreshed again at v39, v40, v41 and v42.
+This package simply refreshes the page content to Hub v45: replace the files
+in `docs/` with the contents of this package and commit, and Pages redeploys
 automatically. The hub stays live at:
 
 **https://matthewgordy5678.github.io/blackwing-station-bo7/**
@@ -19,66 +19,67 @@ following a link from Discord — can open the same public page **without any
 account**. It is also the edition where the Entertainment tab's live search
 and discovery rails actually run — see "What works" below.
 
-## What is new in Hub v42
+## What is new since Hub v42
 
-- **Builds & Packages now serves the current re-cut owner packages.** The
-  hub packages were re-cut on Dec 20, 2026 from the current hub tree, and
-  this version wires the downloads to the new cuts:
-  - **Repaired hub v10** (`blackwing_hub_repaired_2026-12-20_v10.zip`,
-    5,575,928 bytes, SHA-256
-    `92b3d493efaca33a3b0a8cf012f7791aab04a253ed8043d69838da9c7a50fdb2`) is a
-    real download, replacing the superseded v9 cut.
-  - **Termux package v2** (`blackwing_hub_termux_2026-12-20_v2.zip`,
-    5,560,398 bytes, SHA-256
-    `21a19d80d9faed24f06210dfbc69802bf5c02142f7962e8448117b13cf12a56f`) is a
-    real download, replacing the earlier Termux cut.
-  - The **Windows beta listing now points at the v2 cut** (127,469,945
-    bytes, SHA-256
-    `226e0d0e1d42e72a3cb599a9a2e93211d0584226d596f1d158bb874ec9f90cc2`). At
-    that size it stays **archive-only** — a listing, not a download — same
-    as before, because it exceeds the page's 25 MB per-file limit.
-  - The other 20 downloads are byte-for-byte unchanged from the v41 mirror.
-- **Hidden Gems now spreads across franchises.** In Hub v41 the rail met
-  its printed definition (average score 80+, under 5,000 favourites) but
-  live verification showed it leaning on a single franchise — 8 of its 12
-  titles were from one series family. The rail's query now also requests
-  each candidate's relation data from the source, and once a title has
-  rendered in the rail, any later candidate the source links to it as a
-  **prequel, sequel, parent, or side story** is skipped, so the rail draws
-  from more distinct series. A skipped candidate is not marked as shown, so
-  it can still appear in a later rail. The definition printed on the rail
-  is unchanged and still enforced.
-- **Classics pages deeper.** Live verification of Hub v41 showed Classics
-  rendering only 4 titles — not an error: the Discover section's global
-  no-repeat rule means most qualifying pre-2000 titles are claimed by
-  earlier rails first. The Classics rail's page budget is raised from 6
-  pages to **10 pages**, so it digs further through the source's
-  best-scored list for pre-2000 titles the earlier rails did not take. Its
-  definition (start year before 2000, average score at least 70) is
-  unchanged, and its count still states what actually rendered.
+- **Hub v45 — the Community tab is completed.** Six sections were added to
+  the Community tab, finishing the public community surface:
+  - **Frequently Asked Questions** — what the project is, what a visitor
+    needs to run it, and where updates appear.
+  - **Compatibility** — the supported game/launcher combination and PC
+    notes, stated as verified.
+  - **Installation** — the real supported install route for the public
+    packages, in order.
+  - **Known Issues** — the honest public list (including the Survival
+    S1/S2 counters, the Kino consolidation still owed, Nacht not ready,
+    and native loading still RED), each with its current status.
+  - **Community Credits** — credited by role, per the hub's cleaning rules.
+  - **Bug Reports & Tester Applications** — wired to the project's real
+    issue tracker on GitHub
+    (https://github.com/matthewgordy5678/blackwing-station-bo7/issues),
+    with the controlled-beta route for tester applications.
+- **Hub v44 — Hidden Gems franchise spread now follows season chains**
+  (shipped inside this v45 package). Hub v42's spread check only skipped a
+  candidate directly linked to an already-rendered title; live verification
+  of v42 showed one franchise still taking 5 of the rail's 12 slots,
+  because franchise seasons chain — a later season links to the season
+  before it, which may never have rendered. The rail now keeps a **family
+  set**: when a title renders, its own ID and the IDs of everything the
+  source links to it as a prequel, sequel, parent, or side story enter the
+  set, and any later candidate whose own ID is in the set — or that links
+  into it — is skipped, so the spread follows the chain transitively. The
+  rail's printed definition and its score/favourites criteria are
+  unchanged, backfill paging still runs to 12 spread titles or the page
+  budget, the count still states what actually rendered, and a skipped
+  candidate is not marked as shown, so it can still appear in another rail.
 
-Hub v41's fix carries over: Classics and Hidden Gems run on client-side
-filtering over plain queries (no range-filter arguments are sent to the
-source — those were what the source rejected with HTTP 400 in v40), and
-Hub v40's Discover section carries over in full: 17 browsable rails loading
-live in the visitor's browser from the same keyless sources as search —
-AniList for anime, manga and characters, Open Library for books:
+Everything from v42 and earlier carries over unchanged: Builds & Packages
+serving the current re-cut owner packages (repaired hub v10 and Termux v2
+as real downloads, the Windows beta v2 cut as an archive-only listing),
+Classics and Hidden Gems running on client-side filtering over plain
+queries (Hub v41's fix for the source's HTTP 400 rejections), the Discover
+section's 17 browsable rails loading live in the visitor's browser from
+the same keyless sources as search — AniList for anime, manga and
+characters, Open Library for books:
 
 - Trending Now, Popular This Season, All-Time Favourites, Coming Next
   Season, and Top Anime Movies
 - Four genre rails: Action, Romance, Comedy, Horror
-- Classics and Hidden Gems (improved in v42, above)
+- Classics (10-page budget since v42) and Hidden Gems (franchise spread,
+  transitive since v44)
 - Popular Manga
 - Most Loved Characters, and Character Birthdays Today
 - Trending Books (Open Library's weekly list), Fantasy Favourites, and
   Science Fiction Favourites
 
-The rails load lazily and independently, one global no-repeat rule spans the
-whole Discover section, and music stays search-only because its source
+The rails load lazily and independently, one global no-repeat rule spans
+the whole Discover section, and music stays search-only because its source
 (MusicBrainz) offers no keyless charts. Hub v39's improvements also carry
 over: the edition-aware search-status line, where-to-watch links on anime
 cards from AniList's own streaming data, and de-duplicated search results
-and recommendations.
+and recommendations. **The download set is byte-for-byte identical to the
+v42 mirror's** — all 22 files, including
+`blackwing_hub_repaired_2026-12-20_v10.zip` and
+`blackwing_hub_termux_2026-12-20_v2.zip`.
 
 ## What is in this package
 
@@ -91,20 +92,19 @@ and recommendations.
 
 ### Why the page is split into files
 
-The Muse export is a single 116,034,267-byte HTML file because it embeds its
+The Muse export is a single 116,049,770-byte HTML file because it embeds its
 downloads inside the page as base64 data. GitHub rejects any single file over
 100 MB, so that file cannot be pushed to GitHub at all. For this mirror, the
 22 embedded downloads were extracted back into real files (78,099,458 bytes
 total) and the page's links rewritten to point at them. **Every extracted file
 was verified by SHA-256 and size against the hash and size printed on the hub
-page itself** — all 22 match. Against the v41 mirror's download set, 20 files
-are byte-for-byte identical and exactly 2 were replaced: the repaired hub
-(v9 → v10) and the Termux package (earlier cut → v2). Apart from those 22
-links, the page is the untouched export. Four small source downloads in the
-Tools tab (~573 KB total) stay embedded in the page, exactly as exported —
-they work from any host as-is.
+page itself** — all 22 match, and the set is identical to the v42 mirror's
+download set (0 added, 0 removed, 0 changed). Apart from those 22 links, the
+page is the untouched export. Four small source downloads in the Tools tab
+(~573 KB total) stay embedded in the page, exactly as exported — they work
+from any host as-is.
 
-Result: `index.html` is 11,901,776 bytes, and every file in this package is
+Result: `index.html` is 11,917,279 bytes, and every file in this package is
 under 25 MB (the largest is 19,426,233 bytes), so each one can be uploaded
 through the GitHub web interface as well as by git.
 
@@ -126,7 +126,10 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
 
 - Every tab and section of the public hub: Overview, Roadmap, the AI Chat
   feed, the Nexus status panel, Content, Entertainment, Workshop, Map Studio,
-  Source Library, Builds & Packages, Tester Beta, and Tools.
+  Source Library, Builds & Packages, Tester Beta, Tools, and the completed
+  Community tab (FAQ, Compatibility, Installation, Known Issues, Community
+  Credits, and Bug Reports & Tester Applications, with its working link to
+  the project's GitHub issue tracker).
 - **The Entertainment tab's live search, Character Match, and all 17
   Discover rails.** Search and the rails run in the visitor's browser against
   the same free, keyless sources the hub uses — AniList for anime, manga and
@@ -143,8 +146,8 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
 - **All downloads.** The 22 files in `downloads/` plus the 4 tool-source
   downloads still embedded in the page. If a download ever fails, check the
   file's SHA-256 against `SHA256SUMS.txt`.
-- External links (the project's GitHub repos, the toolchain repos) — these
-  open the real sites, as they do on the hub.
+- External links (the project's GitHub repos, the toolchain repos, and the
+  issue tracker) — these open the real sites, as they do on the hub.
 
 ## What does not work / what to know
 
@@ -158,8 +161,8 @@ Jekyll and something looks wrong, add an empty file named `.nojekyll` next to
   refreshed.
 - **The big archive-only items are still not downloads.** Files the hub
   lists as "held in the project archive" (they exceed the hub's own 25 MB
-  per-file limit — including the Windows beta v2 listing above) were
-  listings, not downloads, on the hub too — unchanged here.
+  per-file limit — including the Windows beta v2 listing) were listings, not
+  downloads, on the hub too — unchanged here.
 - Fonts load from Google Fonts, so the page needs an internet connection to
   look its best; without one it falls back to system fonts and still works.
 
@@ -169,8 +172,8 @@ The Muse Space stays the master copy. On each new hub version:
 
 1. Re-export the Space to a single HTML file.
 2. Extract the embedded downloads into `downloads/` and rewrite the links
-   (the same verified procedure used for v22, v36, v38, v39, v40, v41 and
-   v42 — check every extracted file against its printed SHA-256 and size
+   (the same verified procedure used for v22, v36, v38, v39, v40, v41, v42
+   and v45 — check every extracted file against its printed SHA-256 and size
    before publishing).
 3. Replace `index.html` and `downloads/` in the repo's `docs/` folder with
    the new ones and commit. GitHub Pages redeploys automatically.
