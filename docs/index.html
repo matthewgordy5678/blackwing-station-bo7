@@ -707,22 +707,30 @@
     background-size:200% 100%; animation:bw78shim 1.15s linear infinite; }
   @keyframes bw78shim{ to{ background-position:-200% 0; } }
 
-  /* Wide screens: fixed left icon rail */
-  @media (min-width:1100px){
-    .topband-in{ max-width:1180px; margin:0 0 0 118px; }
-    .wrap{ margin:0 auto 0 118px; }
-    .tabs{ position:fixed; left:14px; top:50%; transform:translateY(-50%); z-index:35;
-      flex-direction:column; flex-wrap:nowrap; gap:2px; width:92px; max-height:calc(100vh - 28px);
-      overflow-y:auto; overflow-x:hidden; scrollbar-width:none; margin:0; padding:10px 6px;
+  /* Hub v79 — sections clear the sticky header when scrolled into view */
+  section.panel-page{ scroll-margin-top:150px; }
+  @media (min-width:761px){
+    .tabs{ top:64px; }
+  }
+
+  /* Wide screens: in-flow rail column (Hub v79) */
+  @media (min-width:1280px){
+    .topband-in{ max-width:1440px; margin:0 auto; }
+    .wrap{ display:grid; grid-template-columns:216px minmax(0,1fr); column-gap:22px; max-width:1440px; margin:0 auto; align-items:start; }
+    .headmeta,.stats{ grid-column:1 / -1; }
+    .tabs{ grid-column:1; grid-row:3 / -1; position:sticky; top:76px; align-self:start;
+      flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:4px; max-height:calc(100vh - 92px);
+      overflow-y:auto; overflow-x:visible; margin:0; padding:10px 8px;
       background:var(--glass); border:1px solid var(--glass-line); border-radius:26px;
       box-shadow:var(--shadow-lift);
       -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5); }
-    .tabs::-webkit-scrollbar{ display:none; }
-    .tab{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
-      width:100%; padding:7px 2px 6px; border:none; background:transparent; box-shadow:none;
-      border-radius:16px; font-size:.6rem; font-weight:600; line-height:1.15; text-align:center; min-height:3rem; }
-    .tab .tab-ic{ display:block; width:19px; height:19px; flex:none; }
+    .tab{ display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px;
+      width:100%; padding:9px 12px; border:none; background:transparent; box-shadow:none;
+      border-radius:16px; font-size:.92rem; font-weight:600; line-height:1.25; text-align:left; white-space:normal; min-height:2.6rem; }
+    .tab .tab-ic{ display:block; width:20px; height:20px; flex:none; }
     .tab[aria-selected="true"]{ background:var(--accent-grad); color:#fff; }
+    section.panel-page{ grid-column:2; min-width:0; }
+    .wrap > footer{ grid-column:2; min-width:0; }
   }
 
   /* Phones: scrollable chip row + glass bottom bar */
@@ -758,7 +766,7 @@
       <h1 class="tb-title">Blackwing <span class="thin">Hub</span></h1>
       <div class="tb-actions">
         <!-- VERSION LABEL: bump this badge + add a VERSIONS entry below when a new hub version ships. -->
-        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v78</span>
+        <span class="ver-badge"><span class="dot"></span>PUBLIC EDITION · HUB v79</span>
         <button class="btn light" type="button" id="top-upgrade-btn">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14 8h-3.6v6.5H5.6V8H2L8 1.5Z"/></svg>
           Upgrade
@@ -775,8 +783,8 @@
       <span>Project: <b>Blackwing Station</b> — Black Ops 7 Zombies mod via the Kronos launcher</span>
       <span>Release: <b>v2.2</b> · Tools: <b>Tools update v2 (Dec 22, 2026) + upgraded suite</b></span>
     </div>
-    <p class="snapshot"><b>Hub v78</b> &middot; Dec 22, 2026 &mdash; The whole hub gets a 2026 social-app look: a sticky glass header, an icon rail on wide screens and a glass bottom bar on phones, big rounded feed cards, story-style rings on character portraits in the rails, snap-scroll rails, heart and bookmark saves on anime cards into the existing For You lists, and loading skeletons while content loads. Visual layer only &mdash; every feature, tab, and working download is unchanged. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
-    <p class="snapshot"><b>Publish status &middot; Dec 22, 2026:</b> this page is built as Hub v78. The public link currently serves Hub v68, and this build is awaiting the Owner publish tap in the hub Share menu.</p>
+    <p class="snapshot"><b>Hub v79</b> &middot; Dec 22, 2026 &mdash; Sidebar layout fix. On wide screens the icon rail now sits inside the page layout in its own column, so content can never slide underneath it at any window size; the rail appears only on truly wide screens, while medium and phone widths use the tab row and bottom bar with the full width for content. Rail labels get a roomier icon-and-label row so nothing is clipped, and sections keep clear space below the sticky header when scrolled into view. Everything else is unchanged from Hub v78. <button type="button" class="snaplink" data-goto-page="updates">Full version history lives in the Update Log &rarr;</button></p>
+    <p class="snapshot"><b>Publish status &middot; Dec 22, 2026:</b> this page is built as Hub v79. The public link currently serves Hub v68, and this build is awaiting the Owner publish tap in the hub Share menu.</p>
   </div>
 
   <!-- ══════════ STAT STRIP ══════════ -->
@@ -810,7 +818,7 @@
   <section class="panel-page active" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
     <div class="card">
       <h2>Command Center</h2>
-      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v78</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
+      <p class="lede">The hub Google AI Studio originally built, rebuilt Google-free and carried to <b>v79</b>: working media tools, a learning loop, the Blackwing AI tab running the project's own model, live project state for every map, tool, and agent lane — plus the <b>mobile companion</b> experience and <b>Community</b> tab from v9, and a <b>Social Media</b> tab rebuilt in a modern 2026 style with a profile header, map highlights and photo post cards. As of Dec 20, 2026, <b>Survival: Original is verified live</b> — launched in a real match at Round 1 on the Cosmodrome host map, zombies spawning, first kill confirmed. Press <b>F7</b> in a Zombies match for the in-game side of Blackwing Station — Wunderfizz, relics, modes, sandbox, and bot teammates included.</p>
       <div class="btnrow">
         <a class="btn" href="https://github.com/matthewgordy5678/blackwing-station-bo7" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -1355,8 +1363,8 @@
       <div class="upgrid">
         <div class="upitem">
           <div class="ut">The Hub itself</div>
-          <div class="now">NOW · HUB v78</div>
-          <div class="next">Next: <b>Hub v79</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
+          <div class="now">NOW · HUB v79</div>
+          <div class="next">Next: <b>Hub v80</b> — its slot is reserved for the next approved change. Nothing has shipped in it yet.</div>
         </div>
         <div class="upitem">
           <div class="ut">Blackwing-1 model</div>
@@ -1405,9 +1413,9 @@ TARGET: &lt;hub version it should land in&gt;</div>
           <input class="field" id="up-evidence" type="text" maxlength="140" placeholder="e.g. Bench output + registry comparison, checksums filed" />
           <label class="flabel" for="up-target">Target hub version</label>
           <select class="field" id="up-target">
-            <option>Hub v77</option>
             <option>Hub v78</option>
-            <option selected>Hub v79</option>
+            <option>Hub v79</option>
+            <option selected>Hub v80</option>
             <option>Next tools update</option>
             <option>Next Blackwing-1 checkpoint</option>
           </select>
@@ -2510,7 +2518,7 @@ TARGET: &lt;hub version it should land in&gt;</div>
   </section>
 
   <footer>
-    Blackwing Hub — Public Edition · Hub v78 · Dec 22, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools update v2 (Dec 22, 2026).
+    Blackwing Hub — Public Edition · Hub v79 · Dec 22, 2026 · Blackwing Station is a fan-made mod project for Black Ops 7 Zombies via the Kronos launcher. Release: v2.2 (Dec 1, 2026) with Tools update v2 (Dec 22, 2026).
   </footer>
 </div>
 
@@ -2561,7 +2569,10 @@ var MAPS = [
 ];
 
 var VERSIONS = [
-  { tag:"HUB v78", date:"Dec 22, 2026", pill:["ok","CURRENT"],
+  { tag:"HUB v79", date:"Dec 22, 2026", pill:["ok","CURRENT"],
+    title:"Sidebar layout fix",
+    body:"Sidebar layout fix. On wide screens the icon rail now sits inside the page layout in its own column, so content can never slide underneath it at any window size; the rail appears only on truly wide screens, while medium and phone widths use the tab row and bottom bar with the full width for content. Rail labels get a roomier icon-and-label row so nothing is clipped, and sections keep clear space below the sticky header when scrolled into view. Everything else is unchanged from Hub v78." },
+  { tag:"HUB v78", date:"Dec 22, 2026", pill:["plain","SUPERSEDED"],
     title:"The whole hub, redesigned — a 2026 social-app look",
     body:"A full visual redesign of the whole page to a modern 2026 social-media-app look — visual layer only: every feature, tab, download, and behaviour works exactly as it did in Hub v77.\n\nThe shell: the top band is now a sticky glass header; on wide screens the tab bar becomes a fixed left icon rail, and on phones the bottom bar is glass with the tab row as scrollable chips. Content reads as a feed of big rounded cards with soft layered shadows, a dark-first colour scheme, and one red-to-orange accent gradient reserved for active tabs, primary buttons, and small highlights. Entertainment rails are now snap-scroll rows with larger poster corners and a gentle lift; character portraits in the rails, the birthdays strip, and the \u201cCharacters like this one\u201d strip wear story-style circular rings. Anime cards gain heart and bookmark buttons that save into the existing browser-local For You lists — the same lists, the same caps, no new storage — and loading skeletons shimmer in the Discover rails, the Live Search results, the TV schedule strip, and the birthdays strip while real content loads. Tab switches and cards animate briefly, and all motion is reduced for visitors who ask their system for that. Nothing underneath changed: the search checklist S1–S7, the 17 Discover rails, the For You taste profile, and every download are exactly as they were." },
   { tag:"HUB v77", date:"Dec 22, 2026", pill:["plain","SUPERSEDED"],
@@ -2889,7 +2900,7 @@ var TOOLS = [
     host.appendChild(e);
   });
   var next = document.createElement('div'); next.className = 'ventry next';
-  next.innerHTML = '<div class="vtag">HUB v79<span class="vdate">Not shipped yet</span></div>' +
+  next.innerHTML = '<div class="vtag">HUB v80<span class="vdate">Not shipped yet</span></div>' +
     '<div><h3>Reserved for the next upgrade</h3><p>When the next hub version ships, its entry appears here at the top of the log, the badge at the top of this page moves to match, and any changed map or tool status updates in place. The page structure stays as-is.</p></div>';
   host.insertBefore(next, host.firstChild);
 })();
@@ -3022,7 +3033,7 @@ var POSTS = [
     lines.push('Map: ' + map);
     lines.push('Highest round: ' + (round ? round : '—'));
     if (note) lines.push('Note: ' + note);
-    lines.push('Played via Blackwing Station (BO7 Zombies · Kronos) — Hub v78');
+    lines.push('Played via Blackwing Station (BO7 Zombies · Kronos) — Hub v79');
     lastCard = lines.join('\n');
     out.textContent = lastCard;
   }
@@ -3043,6 +3054,8 @@ var POSTS = [
    status = submitted / review / applied, landed = hub version or —).
    Seeded only with upgrades already recorded in the Update Log. ── */
 var AI_UPGRADES = [
+  { lane:"Coordination & Verification lane", change:"Dec 22, 2026 — Sidebar layout fix. On wide screens the icon rail now sits inside the page layout in its own column, so content can never slide underneath it at any window size; the rail appears only on truly wide screens, while medium and phone widths use the tab row and bottom bar with the full width for content. Rail labels get a roomier icon-and-label row so nothing is clipped, and sections keep clear space below the sticky header when scrolled into view. Everything else is unchanged from Hub v78. The version badge, the top snapshot line, the Overview, and the footer read Hub v79, as does the AI Upgrade Center, which reads Hub v79 with Hub v80 as the next reserved slot and its submission form defaulting to Hub v80, the open slot; generated run cards now name Hub v79, and the version log's reserved next-version slot now reads HUB v80.",
+    status:["ok","APPLIED"], landed:"Hub v79" },
   { lane:"Coordination & Verification lane", change:"Dec 22, 2026 — The whole hub redesigned to a 2026 social-app look, visual layer only: a sticky glass header, a fixed left icon rail on wide screens and a glass bottom bar on phones, big rounded feed cards on a dark-first scheme with one red-to-orange accent gradient, snap-scroll Entertainment rails, story-style circular rings on character portraits in the rails and strips, heart and bookmark saves on anime cards wired into the existing For You lists (same lists, same caps, no new storage), and loading skeletons in the rails, Live Search results, TV schedule, and birthdays strip. Every feature, tab, download, and behaviour from Hub v77 is unchanged underneath, including the search checklist S1–S7, the 17 Discover rails, and the For You taste profile. The version badge, the top snapshot line, the Overview, and the footer read Hub v78, as does the AI Upgrade Center, which reads Hub v78 with Hub v79 as the next reserved slot and its submission form defaulting to Hub v79, the open slot; generated run cards now name Hub v78, and the version log's reserved next-version slot now reads HUB v79.",
     status:["ok","APPLIED"], landed:"Hub v78" },
   { lane:"Coordination & Verification lane", change:"Dec 22, 2026 — A “Characters like this one” strip at the top of the Entertainment tab's character panel, above the scored Character Match results, built on the existing Character Match data — no second similarity engine. Tier one, “From the same show”: up to six cast members from the opened character's main appearance, fetched with the existing cast lookup, the opened character left out, each card labelled “Also in” that show. Tier two, “From shows like this one”: lead characters from up to four shows recommended for the source show, fetched with the existing recommendation and cast lookups under the panel's existing pacing, each card naming its show and reading “Lead in <show> — a show recommended for fans of <source show>”; when no recommendations are listed, shows sharing the source show's highest-ranked non-spoiler tags fill the tier instead and the card names the shared tags. Twelve cards at most across both tiers; no character repeats across the tiers, and strip characters join the panel's no-repeat record so the scored matches below never repeat them. Every card names its actual basis — no unexplained picks and no trait claims. A failed strip fetch shows its error inside the strip only, with a retry that re-runs just the strip, and the hosted edition shows the same mirror-edition wording as the rest of the tab; when neither tier finds anyone the strip says so plainly. The scored Character Match itself — its 0.7 tag and 0.3 genre weights, its shared-appearance bonus, its spoiler-tag rule, its caps, and its error state — is unchanged, as are the search checklist S1–S7, the 17 Discover rails, the For You taste profile, the Hub v76 Entertainment additions, and every other tab, section, and working download. The version badge, the top snapshot line, the Overview, and the footer read Hub v77, as does the AI Upgrade Center, which reads Hub v77 with Hub v78 as the next reserved slot and its submission form defaulting to Hub v78, the open slot; generated run cards now name Hub v77, and the version log's reserved next-version slot now reads HUB v78.",

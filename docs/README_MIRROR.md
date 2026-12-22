@@ -1,14 +1,14 @@
 # Blackwing Station Ultimate — Public Edition (GitHub Mirror)
 
-A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v78**,
-exported from the Muse Space on **2026-12-22**. This replaces the Hub v76
+A static, no-login mirror of the **Blackwing Hub — Public Edition, Hub v79**,
+exported from the Muse Space on **2026-12-22**. This replaces the Hub v78
 mirror package.
 
 **GitHub Pages is already enabled and live for this mirror** — the package
 contents were uploaded to the repo's `docs/` folder on `main` and Pages was
 switched on at the v38 upload, and refreshed again at v39, v40, v41, v42,
-v45, v46, v47, v48, v49, v50, v51, v52 and v53. This package
-simply refreshes the page content to Hub v78: replace the files in `docs/` with the
+v45, v46, v47, v48, v49, v50, v51, v52, v53 and v78. This package
+simply refreshes the page content to Hub v79: replace the files in `docs/` with the
 contents of this package and commit, and Pages redeploys automatically. The
 hub stays live at:
 
@@ -22,6 +22,24 @@ discovery rails and For You recommendations actually run — see "What works"
 below.
 
 ## What is new in this package
+
+### Hub v79 — Sidebar layout fix
+
+Hub v79 fixes one layout problem from the v78 redesign and changes nothing
+else:
+
+- On wide screens the icon rail no longer floats over the page. It now sits
+  **inside the page layout in its own column** (a two-column grid: rail on
+  the left, content on the right), so content can never slide underneath it
+  at any window size.
+- The rail appears only on truly wide screens (1280px and up). Medium and
+  phone widths keep the full width for content, using the tab row and the
+  glass bottom bar instead.
+- Rail labels get a roomier icon-and-label row so nothing is clipped, and
+  sections keep clear space below the sticky header when scrolled into
+  view.
+
+Every feature, tab, download and behaviour from Hub v78 is unchanged.
 
 ### Hub v78 — The whole hub, redesigned: a 2026 social-app look
 
