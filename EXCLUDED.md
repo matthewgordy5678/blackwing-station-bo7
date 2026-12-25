@@ -31,4 +31,4 @@ This repository is public. It holds only work made by the Blackwing Station team
 - No secrets were found: tokens, API keys, passwords, cookies and .env files were all checked. The only e-mail addresses left are inside the unmodified third-party licence texts in `tools/THIRD_PARTY_exe/`.
 
 ## Note
-The filtered tool source moved out of this repository on 2026-12-22. It is in `tools_src/` of https://github.com/matthewgordy5678/blackwing-station-dev, together with the mod source (`mods/`), and as a zip on the `tools-v4-2026-12-22` release. Paths above that start with `tools/` mean that folder.
+The filtered tool source moved out of this repository on 2026-12-22. It is in `tools_src/` of https://github.com/matthewgordy5678/blackwing-station-dev, together with the mod source (`mods/`), and as a zip on the `tools-v5-2026-12-24` release. Paths above that start with `tools/` mean that folder.
